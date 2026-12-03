@@ -22,6 +22,7 @@ Deno.serve(async (req: Request) => {
           "dua",
           "letter",
           "voucher",
+          "sign",
         ];
         if (
           !body.preferences || typeof body.preferences !== "object" ||
@@ -40,7 +41,7 @@ Deno.serve(async (req: Request) => {
       }
       const { data, error } = await admin.from(
         "wedding_notification_preferences",
-      ).select("enabled,thought,memory,dua,letter,voucher").eq(
+      ).select("enabled,thought,memory,dua,letter,voucher,sign").eq(
         "user_id",
         user.id,
       )
@@ -55,6 +56,7 @@ Deno.serve(async (req: Request) => {
             dua: true,
             letter: true,
             voucher: true,
+            sign: true,
           },
       });
     }

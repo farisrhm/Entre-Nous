@@ -69,6 +69,7 @@ class _NotificationSettingsPanelState
               ('dua', 'Dou‘as pour moi'),
               ('letter', 'Lettres et ouvertures'),
               ('voucher', 'Bons et petites attentions'),
+              ('sign', 'Nos petits signes'),
             ])
               if (service.preferences.containsKey(item.$1))
                 SwitchListTile(

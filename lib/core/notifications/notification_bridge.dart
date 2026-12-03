@@ -62,6 +62,10 @@ class _NotificationBridgeState extends ConsumerState<NotificationBridge>
     opening = true;
     service?.consume();
     try {
+      if (target.kind == 'sign') {
+        widget.router.go(target.path);
+        return;
+      }
       if (target.kind == 'voucher') {
         ref.invalidate(attentionsProvider);
         final vouchers = await ref.read(attentionsProvider.future);

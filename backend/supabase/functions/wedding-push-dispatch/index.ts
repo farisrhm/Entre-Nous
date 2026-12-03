@@ -40,7 +40,15 @@ Deno.serve(async (req: Request) => {
         fields: Record<string, any>;
       } | null = null;
       let coupleId = "couple";
-      if (job.event === "voucher") {
+      if (job.event === "sign" || job.event === "sign_reply") {
+        const { data: sign, error: signError } = await admin.from("little_signs")
+          .select("id,sender_id,recipient_id,replied_at").eq("id", job.sign_id).maybeSingle();
+        if (signError) throw signError;
+        const isReply = job.event === "sign_reply";
+        if (sign && (!isReply || sign.replied_at) && job.recipient_id === (isReply ? sign.sender_id : sign.recipient_id)) {
+          entry = { id: sign.id, entry_id: sign.id, kind: "sign", author_id: isReply ? sign.recipient_id : sign.sender_id, fields: {} };
+        }
+      } else if (job.event === "voucher") {
         const { data: event, error: eventError } = await admin.from(
           "couple_voucher_events",
         )
@@ -116,7 +124,7 @@ Deno.serve(async (req: Request) => {
         "wedding_notification_preferences",
       ).select("*").eq("user_id", recipient.user_id).maybeSingle();
       if (prefError) throw prefError;
-      const category = job.event === "letter_ready" ? "letter" : job.event;
+      const category = job.event === "letter_ready" ? "letter" : job.event === "sign_reply" ? "sign" : job.event;
       if (!preference?.enabled || preference[category] !== true) {
         await finish("skipped", "Disabled by recipient");
         continue;

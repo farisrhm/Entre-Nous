@@ -35,7 +35,14 @@ class PushTarget {
     if (recipient is! String ||
         id is! String ||
         entry is! String ||
-        !['thought', 'memory', 'dua', 'letter', 'voucher'].contains(kind) ||
+        ![
+          'thought',
+          'memory',
+          'dua',
+          'letter',
+          'voucher',
+          'sign',
+        ].contains(kind) ||
         !RegExp(r'^[a-zA-Z0-9_-]{1,100}$').hasMatch(entry)) {
       return null;
     }
@@ -47,6 +54,7 @@ class PushTarget {
     'dua' => '/universe/dua',
     'letter' => '/letters',
     'voucher' => '/universe/attentions',
+    'sign' => '/universe/signs/$entryId',
     _ => '/universe',
   };
 }
@@ -67,6 +75,7 @@ class PushService extends ChangeNotifier {
     'dua': true,
     'letter': true,
     'voucher': true,
+    'sign': true,
   };
   String? error;
   PushTarget? pending;
@@ -269,7 +278,10 @@ class PushService extends ChangeNotifier {
   Future<void> _register(String user) async {
     final messaging = FirebaseMessaging.instance;
     // Called only after explicit consent; also starts native APNs registration.
-    await _wait(messaging.setAutoInitEnabled(true), 'Enregistrement Apple APNs');
+    await _wait(
+      messaging.setAutoInitEnabled(true),
+      'Enregistrement Apple APNs',
+    );
     // APNs must be available before requesting an FCM token on iOS.
     String? apns = await _wait(
       messaging.getAPNSToken(),
@@ -348,7 +360,14 @@ class PushService extends ChangeNotifier {
     }
   });
   Future<void> setCategory(String category, bool enabled) => _run(() async {
-    if (!['thought', 'memory', 'dua', 'letter', 'voucher'].contains(category)) {
+    if (![
+      'thought',
+      'memory',
+      'dua',
+      'letter',
+      'voucher',
+      'sign',
+    ].contains(category)) {
       return;
     }
     await _loadPreferences();

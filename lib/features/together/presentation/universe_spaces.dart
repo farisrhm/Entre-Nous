@@ -18,6 +18,29 @@ class UniverseSpaces extends ConsumerWidget {
       children: [
         const Eyebrow('CE QUI NOUS RAPPROCHE'),
         const SizedBox(height: 18),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Paper(
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(
+                Icons.gesture,
+                color: Palette.forest,
+                size: 30,
+              ),
+              title: Text(
+                'Nos petits signes',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              subtitle: const Text(
+                'Ta main, la mienne. Un langage à nous.',
+                style: TextStyle(fontSize: 12),
+              ),
+              trailing: const Icon(Icons.arrow_forward, size: 18),
+              onTap: () => context.push('/universe/signs'),
+            ),
+          ),
+        ),
         for (final s in [
           TogetherSpace.happiness,
           TogetherSpace.dua,

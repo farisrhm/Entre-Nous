@@ -32,6 +32,10 @@ export function pushMessage(event: string, name: string, gender: string) {
         title: "Le moment est arrivé",
         body: `Tu peux maintenant ouvrir la lettre ${from}.`,
       };
+    case "sign":
+      return { title: "Un petit signe pour toi", body: `${name} t’a confié un geste. Découvre-le dans votre espace.` };
+    case "sign_reply":
+      return { title: "Vos deux gestes se rejoignent", body: `${name} a posé son geste sur le tien.` };
     case "voucher":
       return {
         title: "Les petites attentions",

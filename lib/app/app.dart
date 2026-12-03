@@ -1,3 +1,4 @@
+import '../features/signs/presentation/signs_page.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -54,6 +55,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/universe/attentions',
         builder: (_, _) => const AttentionsPage(),
+      ),
+      GoRoute(path: '/universe/signs', builder: (_, _) => const SignsPage()),
+      GoRoute(
+        path: '/universe/signs/:id',
+        builder: (_, state) => SignDetailPage(id: state.pathParameters['id']!),
       ),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
     ],
