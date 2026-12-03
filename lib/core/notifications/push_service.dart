@@ -51,6 +51,11 @@ class PushTarget {
   };
 }
 
+class PushSetupException implements Exception {
+  final String message;
+  const PushSetupException(this.message);
+}
+
 class PushService extends ChangeNotifier {
   final SupabaseClient client;
   final Duration requestTimeout;
@@ -70,11 +75,15 @@ class PushService extends ChangeNotifier {
   Future<void>? _initializing;
   Future<void>? _refreshing;
   bool _listening = false;
+  bool _activationRequested = false;
   final List<StreamSubscription<dynamic>> _subscriptions = [];
   Future<void> _tail = Future.value();
   String? _registeredToken;
   String? _registeredUser;
   String? _lastOpened;
+  bool get deviceRegistered =>
+      _registeredToken != null &&
+      _registeredUser == client.auth.currentUser?.id;
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -113,7 +122,7 @@ class PushService extends ChangeNotifier {
     _subscriptions.add(FirebaseMessaging.onMessageOpenedApp.listen(_opened));
     _subscriptions.add(
       FirebaseMessaging.instance.onTokenRefresh.listen((token) {
-        if (token != _registeredToken) unawaited(refresh());
+        if (token != _registeredToken) unawaited(refresh(background: true));
       }),
     );
     _subscriptions.add(
@@ -122,7 +131,7 @@ class PushService extends ChangeNotifier {
           pending = null;
           _notify();
         }
-        unawaited(refresh());
+        unawaited(refresh(background: true));
       }),
     );
     // An optional launch notification must never block permission controls.
@@ -179,6 +188,14 @@ class PushService extends ChangeNotifier {
       } on TimeoutException catch (e) {
         error =
             '${e.message} : délai dépassé. Le chargement a été arrêté. Réessaie dans un instant.';
+      } on PushSetupException catch (e) {
+        error = e.message;
+      } on FunctionException catch (e) {
+        error =
+            'Le service Supabase n’a pas pu enregistrer les notifications (code ${e.status}). Réessaie ; si cela persiste, indique-nous ce code.';
+      } on FirebaseException catch (e) {
+        error =
+            'L’enregistrement Firebase de cet iPhone a échoué (${e.code}). Réessaie et conserve ce code si le problème persiste.';
       } catch (_) {
         error =
             'Notifications indisponibles. Vérifie ta connexion et les autorisations dans les réglages de l’iPhone, puis réessaie.';
@@ -191,8 +208,16 @@ class PushService extends ChangeNotifier {
     return next;
   }
 
-  Future<void> refresh() =>
-      _refreshing ??= _run(_refresh).whenComplete(() => _refreshing = null);
+  Future<void> refresh({bool background = false}) {
+    // Returning from Apple's permission sheet triggers a lifecycle refresh.
+    // It must not erase a failed activation or queue behind that activation.
+    if (background && (busy || _activationRequested)) return Future.value();
+    return _refreshing ??= _run(
+      _refresh,
+    ).whenComplete(() => _refreshing = null);
+  }
+
+  Future<void> retry() => _activationRequested ? setEnabled(true) : refresh();
 
   Future<void> _refresh() async {
     final user = client.auth.currentUser?.id;
@@ -230,8 +255,11 @@ class PushService extends ChangeNotifier {
     );
     if (_allowed(settings)) {
       await _register(user);
-    } else if (_registeredToken != null) {
-      await _unregister();
+    } else {
+      if (_registeredToken != null) await _unregister();
+      throw const PushSetupException(
+        'L’autorisation iOS est désactivée. Active les notifications dans Réglages iPhone, puis réessaie ici.',
+      );
     }
   }
 
@@ -240,6 +268,8 @@ class PushService extends ChangeNotifier {
       settings.authorizationStatus == AuthorizationStatus.provisional;
   Future<void> _register(String user) async {
     final messaging = FirebaseMessaging.instance;
+    // Called only after explicit consent; also starts native APNs registration.
+    await _wait(messaging.setAutoInitEnabled(true), 'Enregistrement Apple APNs');
     // APNs must be available before requesting an FCM token on iOS.
     String? apns = await _wait(
       messaging.getAPNSToken(),
@@ -249,10 +279,18 @@ class PushService extends ChangeNotifier {
       await Future<void>.delayed(const Duration(seconds: 1));
       apns = await _wait(messaging.getAPNSToken(), 'Enregistrement Apple APNs');
     }
-    if (apns == null) throw StateError('APNs is not ready');
+    if (apns == null) {
+      throw const PushSetupException(
+        'Apple n’a pas encore fourni l’identifiant de cet iPhone. Vérifie les notifications dans Réglages iOS, puis reviens ici et réessaie.',
+      );
+    }
     final token = await _wait(messaging.getToken(), 'Enregistrement Firebase');
     if (client.auth.currentUser?.id != user || _disposed) return;
-    if (token == null) throw StateError('FCM token unavailable');
+    if (token == null) {
+      throw const PushSetupException(
+        'Firebase n’a pas fourni l’identifiant nécessaire à la réception. Réessaie dans un instant.',
+      );
+    }
     if (_registeredToken == token && _registeredUser == user) return;
     await _call({'action': 'register', 'token': token});
     if (_registeredToken != null && _registeredToken != token) {
@@ -268,6 +306,10 @@ class PushService extends ChangeNotifier {
       await _call({'action': 'unregister', 'token': _registeredToken});
     }
     await _wait(
+      FirebaseMessaging.instance.setAutoInitEnabled(false),
+      'Désactivation Firebase',
+    );
+    await _wait(
       FirebaseMessaging.instance.deleteToken(),
       'Suppression du jeton',
     );
@@ -276,6 +318,7 @@ class PushService extends ChangeNotifier {
   }
 
   Future<void> setEnabled(bool enabled) => _run(() async {
+    _activationRequested = enabled;
     await _initialize();
     final user = client.auth.currentUser?.id;
     if (user == null) throw StateError('Sign in first');
@@ -290,10 +333,15 @@ class PushService extends ChangeNotifier {
         'Autorisation iOS',
         timeout: const Duration(minutes: 1),
       );
-      if (!_allowed(settings)) throw StateError('Permission denied');
+      if (!_allowed(settings)) {
+        throw const PushSetupException(
+          'Les notifications sont refusées par iOS. Active-les dans Réglages iPhone → Notifications → Jusqu’à Nous, puis réessaie ici.',
+        );
+      }
       await _register(user);
       if (client.auth.currentUser?.id != user) return;
       await _savePreferences({...preferences, 'enabled': true});
+      _activationRequested = false;
     } else {
       await _savePreferences({...preferences, 'enabled': false});
       await _unregister();

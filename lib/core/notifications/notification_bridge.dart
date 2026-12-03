@@ -33,13 +33,15 @@ class _NotificationBridgeState extends ConsumerState<NotificationBridge>
     WidgetsBinding.instance.addObserver(this);
     service = ref.read(pushServiceProvider);
     service?.addListener(changed);
-    unawaited(service?.refresh());
+    unawaited(service?.refresh(background: true));
     WidgetsBinding.instance.addPostFrameCallback((_) => changed());
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) unawaited(service?.refresh());
+    if (state == AppLifecycleState.resumed) {
+      unawaited(service?.refresh(background: true));
+    }
   }
 
   void changed() {

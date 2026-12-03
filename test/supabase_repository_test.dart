@@ -98,7 +98,7 @@ void main() {
     'upload keeps original bytes and saves only a private reference',
     () async {
       await repository.login('person@example.com', 'password');
-  final original = await File('assets/images/home_1.jpg').readAsBytes();
+      final original = await File('assets/images/home_1.jpg').readAsBytes();
       final source = await repository.uploadPhoto(original, 'jpeg');
       expect(PrivatePhotos.path(source), startsWith('$uid/'));
       final upload = requests.singleWhere(
@@ -137,7 +137,7 @@ void main() {
   );
   test('legacy inline photo migrates when the memory is edited', () async {
     await repository.login('person@example.com', 'password');
-  final oldBytes = await File('assets/images/home_1.jpg').readAsBytes();
+    final oldBytes = await File('assets/images/home_1.jpg').readAsBytes();
     await repository.save(
       Entry(
         id: 'old',

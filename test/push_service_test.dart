@@ -109,4 +109,33 @@ void main() {
       expect(service.busy, false);
     },
   );
+  test(
+    'server rejection exposes its status instead of blaming iOS permission',
+    () async {
+      preferences = () async => http.Response(
+        '{"error":"Unavailable"}',
+        403,
+        headers: {'content-type': 'application/json'},
+      );
+      await service.refresh();
+      expect(service.error, contains('Supabase'));
+      expect(service.error, contains('403'));
+      expect(service.deviceRegistered, false);
+      expect(service.busy, false);
+    },
+  );
+  test('background resume cannot erase an activation failure', () async {
+    // Native Firebase is unavailable in this test: activation must fail visibly.
+    await service.setEnabled(true);
+    final activationError = service.error;
+    expect(activationError, isNotNull);
+    final callsBefore = calls;
+    await service.refresh(background: true);
+    expect(service.error, activationError);
+    expect(calls, callsBefore);
+    await service.retry();
+    expect(service.error, isNotNull);
+    expect(service.preferences['enabled'], false);
+    expect(service.busy, false);
+  });
 }

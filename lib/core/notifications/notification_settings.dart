@@ -17,7 +17,7 @@ class _NotificationSettingsPanelState
   @override
   void initState() {
     super.initState();
-    unawaited(ref.read(pushServiceProvider)?.refresh());
+    unawaited(ref.read(pushServiceProvider)?.refresh(background: true));
   }
 
   @override
@@ -79,6 +79,22 @@ class _NotificationSettingsPanelState
                       ? null
                       : (value) => service.setCategory(item.$1, value),
                 ),
+          if (service.preferences['enabled'] == true &&
+              !service.busy &&
+              service.error == null)
+            Text(
+              service.deviceRegistered
+                  ? 'Cet iPhone est enregistré pour recevoir ses notifications.'
+                  : 'Cet iPhone n’est pas encore enregistré. Appuie sur Réessayer.',
+            ),
+          if (service.preferences['enabled'] == true &&
+              !service.deviceRegistered &&
+              !service.busy &&
+              service.error == null)
+            TextButton(
+              onPressed: service.refresh,
+              child: const Text('Réessayer'),
+            ),
           if (service.busy) const LinearProgressIndicator(),
           if (service.error != null) ...[
             Text(
@@ -86,7 +102,7 @@ class _NotificationSettingsPanelState
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
             TextButton(
-              onPressed: service.busy ? null : service.refresh,
+              onPressed: service.busy ? null : service.retry,
               child: const Text('Réessayer'),
             ),
           ],

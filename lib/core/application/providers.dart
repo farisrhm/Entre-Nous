@@ -114,7 +114,7 @@ class SettingsController extends Notifier<Settings> {
       p.setString('firstName', s.firstName),
       p.setString('secondName', s.secondName),
       p.setString('heroPhoto', s.heroPhoto),
-  p.setStringList('heroPhotos', s.heroPhotos),
+      p.setStringList('heroPhotos', s.heroPhotos),
       p.setString('phase', s.phase),
       p.setBool('demo', s.demo),
       p.setBool('reduceMotion', s.reduceMotion),

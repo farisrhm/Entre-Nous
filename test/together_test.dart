@@ -88,10 +88,7 @@ void main() {
       () => MemoryAlbum.validate(List.filled(9, 'photo')),
       throwsFormatException,
     );
-    expect(
-      () => MemoryAlbum.validate(['x' * 50000001]),
-      throwsFormatException,
-    );
+    expect(() => MemoryAlbum.validate(['x' * 50000001]), throwsFormatException);
   });
   test('only shared intentions allow the partner to edit a personal note', () {
     for (final s in TogetherSpace.all) {
@@ -211,6 +208,9 @@ void main() {
       ],
     );
     container.read(routerProvider).go('/story');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('memory-cover-m')));
+    await tester.tap(find.byKey(const ValueKey('memory-cover-m')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byType(AlbumCover));
     await tester.tap(find.byType(AlbumCover));
