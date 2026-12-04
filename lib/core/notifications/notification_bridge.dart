@@ -1,3 +1,4 @@
+import '../../features/universe/domain/thought_kind.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -117,10 +118,10 @@ class _NotificationBridgeState extends ConsumerState<NotificationBridge>
         await showReading(
           navigatorContext,
           entry.kind == EntryKind.thought
-              ? 'Une pensée pour toi'
+              ? ThoughtKind.fromCode(entry.text('variant')).label
               : entry.text('title'),
           entry.kind == EntryKind.thought
-              ? 'Une petite pensée, juste pour toi.'
+              ? ThoughtKind.fromCode(entry.text('variant')).description
               : entry.text('body'),
         );
       }

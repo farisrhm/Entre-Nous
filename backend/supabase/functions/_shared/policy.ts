@@ -1,3 +1,4 @@
+import { thoughtLabels, thoughtVariant } from "./thoughts.ts";
 export type Member = { id: string; name: string };
 export type WeddingEntry = {
   id: string;
@@ -166,7 +167,9 @@ export function validate(
     clean.title = members.find((m) => m.id === userId)?.name ?? "Promesse";
   }
   if (kind === "thought") {
-    clean.title = "Je pense à toi";
+    const variant = thoughtVariant(source.variant);
+    clean.variant = variant;
+    clean.title = thoughtLabels[variant];
     clean.sentAt = now.toISOString();
   }
 

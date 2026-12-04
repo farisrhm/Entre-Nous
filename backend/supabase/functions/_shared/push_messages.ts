@@ -1,13 +1,11 @@
-export function pushMessage(event: string, name: string, gender: string) {
+import { thoughtMessage } from "./thoughts.ts";
+export function pushMessage(event: string, name: string, gender: string, variant?: unknown) {
   const from = /^[aeiouyhàâéèêëîïôùûü]/i.test(name)
     ? `d’${name}`
     : `de ${name}`;
   switch (event) {
     case "thought":
-      return {
-        title: `${name} pense à toi 🤍`,
-        body: "Une petite pensée, juste pour toi.",
-      };
+      return thoughtMessage(variant, name, gender);
     case "memory":
       return {
         title: "Un nouveau souvenir à deux",

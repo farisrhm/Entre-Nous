@@ -164,6 +164,7 @@ Deno.serve(async (req: Request) => {
           job.event,
           author.display_name,
           author.notification_gender,
+          entry.fields.variant,
         );
         const response = await fetch(
           `https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`,

@@ -1,3 +1,5 @@
+import '../domain/thought_kind.dart';
+import 'thought_action.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -15,7 +17,6 @@ class UniversePage extends ConsumerStatefulWidget {
 }
 
 class _UniversePageState extends ConsumerState<UniversePage> {
-  bool sending = false;
   Future<void> save(Entry e) async {
     try {
       await ref.read(entriesProvider.notifier).save(e);
@@ -90,44 +91,7 @@ class _UniversePageState extends ConsumerState<UniversePage> {
                 ).textTheme.headlineMedium!.copyWith(color: Palette.ivory),
               ),
               const SizedBox(height: 22),
-              FilledButton.tonal(
-                onPressed: sending
-                    ? null
-                    : () async {
-                        setState(() => sending = true);
-                        try {
-                          if (repo.isCloud) {
-                            await ref
-                                .read(entriesProvider.notifier)
-                                .save(
-                                  Entry(
-                                    id: DateTime.now().microsecondsSinceEpoch
-                                        .toString(),
-                                    kind: EntryKind.thought,
-                                    fields: {
-                                      'title': 'Je pense à toi',
-                                      'sentAt': DateTime.now()
-                                          .toUtc()
-                                          .toIso8601String(),
-                                    },
-                                  ),
-                                );
-                          }
-                          if (context.mounted) {
-                            await showReading(
-                              context,
-                              'Je pense à toi',
-                              'Ta pensée est déposée avec amour dans notre espace.',
-                            );
-                          }
-                        } catch (e) {
-                          if (context.mounted) showError(context, e);
-                        } finally {
-                          if (mounted) setState(() => sending = false);
-                        }
-                      },
-                child: Text(sending ? 'Envoi…' : 'Je pense à toi  ♡'),
-              ),
+              ThoughtAction(key: ValueKey('thought-${repo.userId ?? 'local'}')),
               const SizedBox(height: 16),
               Text(
                 'Un petit mot d’amour, déposé rien que pour nous.',
@@ -234,15 +198,11 @@ class _UniversePageState extends ConsumerState<UniversePage> {
             ListTile(
               leading: const Icon(Icons.favorite_outline),
               title: Text(
-                repo.members
-                        .where((m) => m.id == e.authorId)
-                        .firstOrNull
-                        ?.name ??
-                    'Nous',
+                '${ThoughtKind.fromCode(e.text('variant')).label} · ${repo.members.where((m) => m.id == e.authorId).firstOrNull?.name ?? 'Nous'}',
               ),
               subtitle: Text(
                 e.date('sentAt') == null
-                    ? 'Je pense à toi'
+                    ? ThoughtKind.fromCode(e.text('variant')).label
                     : DateFormat(
                         'dd MMM à HH:mm',
                         'fr',
