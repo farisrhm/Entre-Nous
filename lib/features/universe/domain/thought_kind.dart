@@ -4,7 +4,7 @@ enum ThoughtKind {
   reunion(
     'reunion',
     'Hâte de te retrouver',
-    'L’impatience de vous retrouver, tout simplement.',
+    'L’impatience de nous retrouver, tout simplement.',
   ),
   courage(
     'courage',

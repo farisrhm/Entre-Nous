@@ -1,3 +1,4 @@
+import 'memory_comments.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/application/providers.dart';
@@ -83,6 +84,7 @@ class MemoryDetailPage extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  MemoryComments(key: ValueKey(memoryId), memoryId: memoryId),
                 ],
               ),
       ),
