@@ -24,6 +24,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Enregistrez le film de vos souvenirs dans votre photothèque.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choisissez vos photos pour garder vos souvenirs à deux.</string>
 	<key>LSRequiresIPhoneOS</key>

@@ -48,8 +48,11 @@ dependencies:
     sdk: flutter
   firebase_core: ^4.0.0
   firebase_messaging: ^16.7.0
+  video_player: ^2.14.1
 
 dev_dependencies:
+  integration_test:
+    sdk: flutter
   flutter_test:
     sdk: flutter
 
@@ -106,6 +109,7 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/audio/
     - assets/fonts/CormorantGaramond-OFL.txt
     - assets/fonts/DMSans-OFL.txt
   fonts:

@@ -11,6 +11,7 @@ enum ThoughtKind {
     'Un peu de courage',
     'Un peu de douceur et de courage pour ta journée.',
   ),
+  annoyed('annoyed', 'Tu m’énerves', 'Notre petite façon de nous taquiner.'),
   goodnight('goodnight', 'Bonne nuit', 'Une dernière pensée avant de dormir.');
 
   final String code, label, description;

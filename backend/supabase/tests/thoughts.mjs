@@ -15,4 +15,6 @@ assert.equal(pushMessage('thought','Alyssa','feminine','missing').body,'Alyssa a
 assert.equal(pushMessage('thought','Alyssa','feminine','goodnight').body,'Une dernière pensée d’Alyssa avant de dormir.');
 assert.equal(pushMessage('thought','Faris','masculine','goodnight').body,'Une dernière pensée de Faris avant de dormir.');
 assert.deepEqual(pushMessage('thought','Faris','masculine'),pushMessage('thought','Faris','masculine','unknown'));
-console.log('PASS: five validated variants, legacy clients, invalid input, gender and notification copy.');
+assert.equal(pushMessage('thought','Faris','masculine','annoyed').body,'Faris : tu m’énerves');
+assert.equal(pushMessage('thought','Alyssa','feminine','annoyed').body,'Alyssa : tu m’énerves');
+console.log('PASS: six validated variants, legacy clients, invalid input, gender and notification copy.');

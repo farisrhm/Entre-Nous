@@ -1,4 +1,5 @@
 import 'memory_comments.dart';
+import '../film/memory_film_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/application/providers.dart';
@@ -84,6 +85,25 @@ class MemoryDetailPage extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  if (MemoryAlbum.photosOf(entry).isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: OutlinedButton.icon(
+                        icon: const Icon(
+                          Icons.movie_creation_outlined,
+                          size: 20,
+                        ),
+                        label: const Text('Le film de nous'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => MemoryFilmPage(
+                              title: entry.text('title'),
+                              photos: MemoryAlbum.photosOf(entry),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   MemoryComments(key: ValueKey(memoryId), memoryId: memoryId),
                 ],
               ),

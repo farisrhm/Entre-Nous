@@ -1,4 +1,5 @@
 export const thoughtLabels: Record<string, string> = {
+  annoyed: "Tu m’énerves",
   thinking: "Je pense à toi",
   missing: "Tu me manques",
   reunion: "Hâte de te retrouver",
@@ -13,6 +14,7 @@ export function thoughtVariant(value: unknown): string {
 export function thoughtMessage(value: unknown, name: string, gender: string) {
   const variant = typeof value === "string" && Object.hasOwn(thoughtLabels, value) ? value : "thinking";
   switch (variant) {
+    case "annoyed": return {title:"Tu m’énerves",body:`${name} : tu m’énerves`};
     case "missing": return {title:"Tu me manques",body:gender === "feminine" ? `${name} aimerait t’avoir près d’elle.` : gender === "masculine" ? `${name} aimerait t’avoir près de lui.` : `${name} aimerait être à tes côtés.`};
     case "reunion": return {title:"Hâte de te retrouver",body:`${name} a hâte de te revoir.`};
     case "courage": return {title:"Un peu de courage",body:`${name} t’envoie de la douceur pour ta journée.`};
