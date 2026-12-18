@@ -41,6 +41,60 @@ class UniverseSpaces extends ConsumerWidget {
             ),
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Paper(
+            color: Palette.forest,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(
+                Icons.local_movies_outlined,
+                color: Palette.gold,
+                size: 30,
+              ),
+              title: Text(
+                'Notre cinéma',
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(color: Palette.ivory),
+              ),
+              subtitle: const Text(
+                'Deux places. Mille histoires.',
+                style: TextStyle(color: Palette.ivory, fontSize: 12),
+              ),
+              trailing: const Icon(
+                Icons.arrow_forward,
+                color: Palette.gold,
+                size: 18,
+              ),
+              onTap: () => context.push('/universe/cinema'),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Paper(
+            color: Palette.cream,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(
+                Icons.style_outlined,
+                color: Palette.forest,
+                size: 30,
+              ),
+              title: Text(
+                'Notre quiz du jour',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              subtitle: const Text(
+                'Cinq questions. Deux regards.',
+                style: TextStyle(fontSize: 12),
+              ),
+              trailing: const Icon(Icons.arrow_forward, size: 18),
+              onTap: () => context.push('/universe/quiz'),
+            ),
+          ),
+        ),
         for (final s in [
           TogetherSpace.happiness,
           TogetherSpace.dua,

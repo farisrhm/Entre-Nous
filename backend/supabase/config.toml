@@ -15,3 +15,7 @@ verify_jwt = false
 # Cron-only: separate server secret, never accepted from a mobile client.
 [functions.wedding-push-dispatch]
 verify_jwt = false
+
+# Authenticated couple members only; TMDB credentials stay on the server.
+[functions.wedding-cinema]
+verify_jwt = false

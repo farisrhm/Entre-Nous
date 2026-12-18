@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "v1-01",
+    "position": 0,
+    "title": "Notre complicité",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quel petit moment nous rapprocherait le plus aujourd’hui ?",
+        "options": [
+          "Une balade sans téléphone",
+          "Un fou rire improvisé",
+          "Une longue conversation",
+          "Un silence confortable"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Si nous inventions notre signe secret, ce serait…",
+        "options": [
+          "Un geste de la main",
+          "Un mot inventé",
+          "Un dessin minuscule",
+          "Un regard accompagné d’un sourire"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quand je te manque, qu’aimerais-tu recevoir ?",
+        "options": [
+          "Une photo de mon instant",
+          "Un message vocal",
+          "Une phrase toute simple",
+          "Un petit dessin"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Notre complicité, tu aimerais la cultiver avec…",
+        "options": [
+          "De nouvelles découvertes",
+          "Des habitudes rien qu’à nous",
+          "Plus de confidences",
+          "Des défis amusants"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Quel souvenir aimerais-tu fabriquer ce mois-ci ?",
+        "options": [
+          "Une première fois ensemble",
+          "Une journée sans programme",
+          "Une surprise préparée à deux",
+          "Une photo dans un lieu inattendu"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-02",
+    "position": 1,
+    "title": "Cinéma et séries",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Si notre prochaine soirée était un genre de film, lequel choisirais-tu ?",
+        "options": [
+          "Comédie romantique",
+          "Aventure",
+          "Mystère",
+          "Animation"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Devant un film, ton plaisir préféré serait…",
+        "options": [
+          "Deviner la suite",
+          "Commenter les détails",
+          "Se laisser émouvoir",
+          "En parler après le générique"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quel duo de personnages aimerais-tu que nous inventions ?",
+        "options": [
+          "Deux explorateurs",
+          "Deux détectives",
+          "Deux voisins qui se découvrent",
+          "Deux voyageurs dans le temps"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Pour choisir un film, tu fais plutôt confiance…",
+        "options": [
+          "Au synopsis",
+          "À une recommandation",
+          "À l’affiche et à l’ambiance",
+          "Au hasard"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "La série idéale à partager aurait…",
+        "options": [
+          "Des épisodes courts",
+          "Un univers immense",
+          "Des personnages attachants",
+          "Un suspense à chaque fin"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-03",
+    "position": 2,
+    "title": "Notre soirée idéale",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Ce soir, si tout était possible, tu choisirais…",
+        "options": [
+          "Un dîner avec vue",
+          "Un film sous un plaid",
+          "Une promenade sous les étoiles",
+          "Une soirée de jeux"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Quelle lumière donnerait le ton ?",
+        "options": [
+          "Des bougies",
+          "Une guirlande douce",
+          "Les lumières de la ville",
+          "Le coucher du soleil"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quelle petite surprise ouvrirait la soirée ?",
+        "options": [
+          "Un mot sur la table",
+          "Mon plat préféré",
+          "Une playlist préparée",
+          "Une destination révélée au dernier moment"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Après le repas, on ferait quoi ?",
+        "options": [
+          "Une balade",
+          "Un jeu de questions",
+          "Un dessert à préparer",
+          "Une discussion sans regarder l’heure"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Le détail qui rendrait la soirée parfaite serait…",
+        "options": [
+          "Aucune notification",
+          "Une attention inattendue",
+          "Un endroit nouveau",
+          "Du temps sans contrainte"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-04",
+    "position": 3,
+    "title": "Connais-tu ton partenaire ?",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "À ton avis, quelle surprise ton partenaire choisirait-il ?",
+        "options": [
+          "Un voyage improvisé",
+          "Une lettre personnelle",
+          "Une activité créative",
+          "Une journée de repos"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Selon toi, quelle ambiance l’aiderait à se détendre ?",
+        "options": [
+          "Le calme de la nature",
+          "Un endroit vivant",
+          "Un cocon à la maison",
+          "Une activité qui bouge"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quelle aventure penses-tu qu’il ou elle aimerait essayer ?",
+        "options": [
+          "Un cours de cuisine",
+          "Une randonnée au lever du soleil",
+          "Un atelier de poterie",
+          "Une escapade en train"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "À ton avis, quel souvenir aimerait-il ou elle garder ?",
+        "options": [
+          "Un album photo",
+          "Un carnet de nos mots",
+          "Un objet rapporté",
+          "Une vidéo de nos instants"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Quel compliment penses-tu lui ferait le plus plaisir ?",
+        "options": [
+          "Tu me fais rire",
+          "Je me sens bien avec toi",
+          "J’admire ta façon de penser",
+          "Je suis fier ou fière de toi"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-05",
+    "position": 4,
+    "title": "Voyages et aventures",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Demain, où aimerais-tu partir avec moi ?",
+        "options": [
+          "Au Japon",
+          "En Italie",
+          "En Norvège",
+          "Aux Maldives"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Pour un premier matin ailleurs, tu choisirais…",
+        "options": [
+          "Un marché local",
+          "Une vue au lever du soleil",
+          "Un café au hasard",
+          "Une promenade sans carte"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quel rythme de voyage te ressemble ?",
+        "options": [
+          "Tout découvrir",
+          "Prendre le temps",
+          "Alterner visites et repos",
+          "Improviser chaque jour"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Quel trajet deviendrait une aventure en lui-même ?",
+        "options": [
+          "Un train panoramique",
+          "Une route côtière",
+          "Une traversée en bateau",
+          "Une randonnée de village en village"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Quel petit souvenir rapporterais-tu ?",
+        "options": [
+          "Une recette",
+          "Un carnet rempli",
+          "Une œuvre artisanale",
+          "Une photo imprimée"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-06",
+    "position": 5,
+    "title": "Culture générale",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quelle planète est surnommée la planète rouge ?",
+        "options": [
+          "Vénus",
+          "Mars",
+          "Jupiter",
+          "Saturne"
+        ],
+        "kind": "trivia",
+        "correct": 1,
+        "explanation": "Mars doit sa couleur rougeâtre aux oxydes de fer présents à sa surface."
+      },
+      {
+        "id": "q2",
+        "prompt": "Quel océan est le plus vaste ?",
+        "options": [
+          "Atlantique",
+          "Indien",
+          "Arctique",
+          "Pacifique"
+        ],
+        "kind": "trivia",
+        "correct": 3,
+        "explanation": "Le Pacifique est le plus grand océan de la Terre."
+      },
+      {
+        "id": "q3",
+        "prompt": "Combien de côtés possède un hexagone ?",
+        "options": [
+          "Cinq",
+          "Six",
+          "Sept",
+          "Huit"
+        ],
+        "kind": "trivia",
+        "correct": 1,
+        "explanation": "Le préfixe « hexa » signifie six : un hexagone a six côtés."
+      },
+      {
+        "id": "q4",
+        "prompt": "Qui a écrit Le Petit Prince ?",
+        "options": [
+          "Victor Hugo",
+          "Jules Verne",
+          "Antoine de Saint-Exupéry",
+          "Albert Camus"
+        ],
+        "kind": "trivia",
+        "correct": 2,
+        "explanation": "Le Petit Prince est un conte d’Antoine de Saint-Exupéry, publié en 1943."
+      },
+      {
+        "id": "q5",
+        "prompt": "À quelle famille appartient le dauphin ?",
+        "options": [
+          "Aux poissons",
+          "Aux reptiles",
+          "Aux amphibiens",
+          "Aux mammifères"
+        ],
+        "kind": "trivia",
+        "correct": 3,
+        "explanation": "Le dauphin respire avec des poumons et allaite ses petits : c’est un mammifère."
+      }
+    ]
+  },
+  {
+    "id": "v1-07",
+    "position": 6,
+    "title": "Gastronomie",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quel plat aimerais-tu que nous apprenions à préparer ?",
+        "options": [
+          "Des pâtes fraîches",
+          "Un couscous",
+          "Des sushis",
+          "Une paella"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Pour un dessert à partager, tu choisis…",
+        "options": [
+          "Un fondant au chocolat",
+          "Une tarte aux fruits",
+          "Une glace artisanale",
+          "Des pâtisseries orientales"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Au marché, quel stand t’attire en premier ?",
+        "options": [
+          "Les fruits de saison",
+          "Les épices",
+          "Le pain encore chaud",
+          "Les spécialités à découvrir"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Un petit déjeuner préparé avec amour, ce serait…",
+        "options": [
+          "Des crêpes",
+          "Du pain et de la confiture",
+          "Un petit déjeuner salé",
+          "Des fruits et une boisson chaude"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Notre défi cuisine idéal serait…",
+        "options": [
+          "Une recette d’un autre pays",
+          "Un dîner avec trois ingrédients",
+          "Reproduire un plat de restaurant",
+          "Inventer notre propre dessert"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-08",
+    "position": 7,
+    "title": "Notre avenir",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quel projet aimerais-tu imaginer ensemble en premier ?",
+        "options": [
+          "Un voyage marquant",
+          "Un foyer accueillant",
+          "Une tradition à nous",
+          "Une aventure créative"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Dans quelques années, quel rituel aimerais-tu préserver ?",
+        "options": [
+          "Un moment pour discuter chaque soir",
+          "Une sortie régulière à deux",
+          "Un album de chaque année",
+          "Une surprise de temps en temps"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quelle place aimerais-tu donner à la découverte ?",
+        "options": [
+          "Un nouveau lieu chaque mois",
+          "Une nouvelle activité par saison",
+          "Des petits essais au quotidien",
+          "Un grand projet par an"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Quelle image d’un futur jour heureux te plaît le plus ?",
+        "options": [
+          "Une maison pleine de rires",
+          "Une promenade paisible",
+          "Un départ en voyage",
+          "Une réussite célébrée ensemble"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Si nous écrivions une promesse pour demain, elle parlerait de…",
+        "options": [
+          "Notre écoute",
+          "Notre curiosité",
+          "Notre soutien",
+          "Notre tendresse"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-09",
+    "position": 8,
+    "title": "Tu préfères ?",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Pour une escapade à deux, tu préfères…",
+        "options": [
+          "La mer en hiver",
+          "La montagne en été",
+          "La campagne au printemps",
+          "Une ville en automne"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Pour une surprise, tu préfères…",
+        "options": [
+          "Ne rien savoir",
+          "Avoir un petit indice",
+          "Choisir entre deux options",
+          "La préparer ensemble"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Pour garder un moment, tu préfères…",
+        "options": [
+          "Une photo spontanée",
+          "Quelques lignes écrites",
+          "Un enregistrement sonore",
+          "Un objet symbolique"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Pour une journée libre, tu préfères…",
+        "options": [
+          "Un programme ambitieux",
+          "Une seule belle activité",
+          "Suivre nos envies",
+          "Ne rien prévoir du tout"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Pour apprendre ensemble, tu préfères…",
+        "options": [
+          "Un cours pratique",
+          "Un documentaire",
+          "Un livre à partager",
+          "Des essais et des erreurs"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-10",
+    "position": 9,
+    "title": "Notre quotidien",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quel petit rituel donnerait de la douceur au matin ?",
+        "options": [
+          "Un mot gentil",
+          "Un petit déjeuner tranquille",
+          "Une chanson",
+          "Quelques minutes pour se raconter nos rêves"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Après une journée chargée, tu aurais envie de…",
+        "options": [
+          "Parler tout de suite",
+          "Prendre un moment calme",
+          "Sortir marcher",
+          "Faire quelque chose de léger ensemble"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quel moment ordinaire aimerais-tu transformer en rendez-vous ?",
+        "options": [
+          "Les courses",
+          "Le trajet du retour",
+          "La préparation du repas",
+          "Le rangement en musique"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Une pause de dix minutes à deux, ce serait…",
+        "options": [
+          "Un thé et une discussion",
+          "Une petite promenade",
+          "Un jeu rapide",
+          "Juste se poser ensemble"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Quel détail rend un lieu accueillant pour toi ?",
+        "options": [
+          "Une lumière douce",
+          "Une bonne odeur",
+          "Des objets qui racontent une histoire",
+          "Un espace calme et ordonné"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-11",
+    "position": 10,
+    "title": "Les petites attentions",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quelle attention te ferait sourire aujourd’hui ?",
+        "options": [
+          "Une lettre manuscrite",
+          "Ton dessert préféré",
+          "Une photo accompagnée d’un mot",
+          "Une aide inattendue"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Une surprise sans rien acheter, ce serait…",
+        "options": [
+          "Une playlist",
+          "Un dessin",
+          "Un itinéraire de promenade",
+          "Un petit déjeuner préparé"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quand tu es stressé ou stressée, tu préfères recevoir…",
+        "options": [
+          "Des mots rassurants",
+          "Une aide concrète",
+          "Un moment de calme",
+          "Une diversion amusante"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Quel message aimerais-tu trouver au réveil ?",
+        "options": [
+          "Je pense à toi",
+          "J’ai hâte de te voir",
+          "Je crois en toi",
+          "Raconte-moi ton rêve"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Quelle attention aimerais-tu offrir plus souvent ?",
+        "options": [
+          "Dire ce que j’apprécie",
+          "Préparer une surprise",
+          "Prendre du temps pour écouter",
+          "Faciliter une tâche du quotidien"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-12",
+    "position": 11,
+    "title": "Personnalité",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Face à un lieu inconnu, ton premier réflexe est…",
+        "options": [
+          "Observer tranquillement",
+          "Explorer tout de suite",
+          "Poser des questions",
+          "Chercher un coin accueillant"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Quel type de défi te motive le plus ?",
+        "options": [
+          "Créer quelque chose",
+          "Résoudre une énigme",
+          "Apprendre un geste",
+          "Oser une première fois"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quand une idée te plaît, tu as tendance à…",
+        "options": [
+          "La tester immédiatement",
+          "Faire un plan",
+          "En discuter",
+          "La laisser mûrir"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Dans un groupe, tu aimes plutôt…",
+        "options": [
+          "Lancer les conversations",
+          "Écouter les histoires",
+          "Faire rire",
+          "Créer des liens entre les personnes"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Quelle qualité aimerais-tu développer ?",
+        "options": [
+          "La patience",
+          "L’audace",
+          "La créativité",
+          "La sérénité"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-13",
+    "position": 12,
+    "title": "Situations imaginaires",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Nous trouvons une porte magique. Elle mène…",
+        "options": [
+          "À une ville flottante",
+          "À une bibliothèque infinie",
+          "À un jardin secret",
+          "À notre souvenir préféré"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Nous ouvrons un petit lieu ensemble. Ce serait…",
+        "options": [
+          "Une librairie-café",
+          "Une maison d’hôtes",
+          "Un atelier créatif",
+          "Une petite salle de cinéma"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Un talent nous est offert pour une journée. Tu choisis…",
+        "options": [
+          "Parler toutes les langues",
+          "Jouer tous les instruments",
+          "Dessiner ce que tu imagines",
+          "Cuisiner sans recette"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Nous avons une île pour nous deux pendant une journée. On commence par…",
+        "options": [
+          "Explorer la côte",
+          "Installer un coin confortable",
+          "Préparer un repas",
+          "Regarder l’horizon"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Si un objet pouvait raconter notre journée, tu choisirais…",
+        "options": [
+          "Un carnet",
+          "Un appareil photo",
+          "Une tasse",
+          "Une paire de chaussures"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-14",
+    "position": 13,
+    "title": "Romantisme",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quel décor donnerais-tu à une déclaration ?",
+        "options": [
+          "Un bord de mer",
+          "Un coin familier",
+          "Une rue illuminée",
+          "Un jardin tranquille"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Quel geste exprime le mieux la tendresse pour toi ?",
+        "options": [
+          "Un mot sincère",
+          "Une présence attentive",
+          "Une surprise personnelle",
+          "Un moment réservé à deux"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Une lettre idéale parlerait surtout…",
+        "options": [
+          "D’un souvenir précis",
+          "De ce que tu admires",
+          "De nos rêves",
+          "Des petits détails que tu remarques"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Quel rendez-vous simple te ferait le plus plaisir ?",
+        "options": [
+          "Regarder le ciel",
+          "Partager un dessert",
+          "Marcher sans destination",
+          "Relire nos premiers messages"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Pour symboliser notre histoire, tu choisirais…",
+        "options": [
+          "Une constellation",
+          "Un chemin",
+          "Un jardin",
+          "Une mélodie"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-15",
+    "position": 14,
+    "title": "Musique",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quelle musique accompagnerait une route à deux ?",
+        "options": [
+          "Des chansons à reprendre ensemble",
+          "Une ambiance douce",
+          "Des découvertes",
+          "Nos souvenirs musicaux"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Une playlist offerte devrait surtout…",
+        "options": [
+          "Raconter une histoire",
+          "Donner le sourire",
+          "Apaiser",
+          "Faire découvrir mon univers"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quel instrument aimerais-tu essayer ?",
+        "options": [
+          "Le piano",
+          "La guitare",
+          "Le violon",
+          "Les percussions"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Pour un concert à deux, tu choisirais…",
+        "options": [
+          "Une petite salle intimiste",
+          "Un festival en plein air",
+          "Un orchestre",
+          "Un concert acoustique"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Quel moment mérite sa propre bande-son ?",
+        "options": [
+          "Un départ en voyage",
+          "Un repas préparé ensemble",
+          "Un coucher de soleil",
+          "Une journée de pluie"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-16",
+    "position": 15,
+    "title": "Enfance et nostalgie",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quel souvenir d’enfance aimerais-tu me raconter ?",
+        "options": [
+          "Une fête de famille",
+          "Une aventure dehors",
+          "Une découverte marquante",
+          "Un petit bonheur quotidien"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Quelle activité aimerais-tu retrouver avec moi ?",
+        "options": [
+          "Faire un puzzle",
+          "Jouer à un jeu de société",
+          "Construire une cabane",
+          "Préparer un goûter"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Pour créer une capsule de souvenirs, tu y glisserais…",
+        "options": [
+          "Une photo",
+          "Une lettre",
+          "Une petite création",
+          "Une liste de nos envies"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Quelle sensation te semble la plus nostalgique ?",
+        "options": [
+          "L’odeur d’un gâteau",
+          "Une chanson ancienne",
+          "Un lieu familier",
+          "Un objet retrouvé"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Si tu pouvais me montrer un seul endroit de ton enfance, ce serait…",
+        "options": [
+          "Un lieu de vacances",
+          "Un parc ou une rue",
+          "Un endroit familial",
+          "Un lieu où tu as appris quelque chose"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-17",
+    "position": 16,
+    "title": "Organisation de notre foyer",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quel coin aimerais-tu imaginer dans notre foyer ?",
+        "options": [
+          "Un coin lecture",
+          "Un espace pour cuisiner",
+          "Un coin créatif",
+          "Un balcon ou jardin accueillant"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Pour une tâche à partager, tu préfères…",
+        "options": [
+          "La faire ensemble",
+          "Alterner à chaque fois",
+          "Choisir selon nos goûts",
+          "Décider selon notre énergie du jour"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quelle ambiance aimerais-tu créer ?",
+        "options": [
+          "Épurée et calme",
+          "Chaleureuse et vivante",
+          "Naturelle et lumineuse",
+          "Créative et personnelle"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Pour recevoir des proches, tu imagines…",
+        "options": [
+          "Un grand repas",
+          "Un goûter tranquille",
+          "Une soirée de jeux",
+          "Un moment improvisé"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Quel petit principe faciliterait notre quotidien ?",
+        "options": [
+          "Se dire ce dont on a besoin",
+          "Garder du temps libre",
+          "Prévoir les essentiels ensemble",
+          "Revoir régulièrement notre organisation"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-18",
+    "position": 17,
+    "title": "Nos valeurs",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quelle valeur aimerais-tu rendre visible dans nos petits gestes ?",
+        "options": [
+          "La générosité",
+          "La sincérité",
+          "La patience",
+          "La gratitude"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Quand nos avis diffèrent, qu’aimerais-tu privilégier ?",
+        "options": [
+          "Prendre le temps d’écouter",
+          "Expliquer calmement nos besoins",
+          "Faire une pause puis en reparler",
+          "Chercher une solution ensemble"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Quelle façon de remercier te touche le plus ?",
+        "options": [
+          "Des mots précis",
+          "Un geste attentionné",
+          "Du temps consacré",
+          "Une aide en retour"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Quelle action commune aimerais-tu essayer ?",
+        "options": [
+          "Donner du temps à une association",
+          "Aider un proche",
+          "Soutenir un projet local",
+          "Partager un savoir"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Qu’aimerais-tu que notre foyer inspire ?",
+        "options": [
+          "La paix",
+          "L’accueil",
+          "La confiance",
+          "La joie"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-19",
+    "position": 18,
+    "title": "Rêves et ambitions",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quel rêve aimerais-tu explorer sans pression ?",
+        "options": [
+          "Apprendre un art",
+          "Découvrir un pays",
+          "Créer un projet",
+          "Maîtriser une nouvelle compétence"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Pour soutenir une ambition, tu apprécierais surtout…",
+        "options": [
+          "Des encouragements",
+          "Une aide pratique",
+          "Une écoute régulière",
+          "Du temps pour avancer"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Une réussite à célébrer ensemble, ce peut être…",
+        "options": [
+          "Un grand objectif atteint",
+          "Une peur dépassée",
+          "Une habitude qui tient",
+          "Un premier petit pas"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Quel apprentissage commun te tente ?",
+        "options": [
+          "Une langue",
+          "La photographie",
+          "La cuisine",
+          "Une activité sportive"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "Si nous avions une semaine pour un projet à deux, nous pourrions…",
+        "options": [
+          "Créer un carnet de voyage",
+          "Réaliser un court film",
+          "Aménager un petit espace",
+          "Apprendre quelque chose puis le partager"
+        ],
+        "kind": "preference"
+      }
+    ]
+  },
+  {
+    "id": "v1-20",
+    "position": 19,
+    "title": "Nos prochaines aventures",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Quelle première fois aimerais-tu vivre bientôt ?",
+        "options": [
+          "Un atelier à deux",
+          "Un lieu près de chez nous",
+          "Une randonnée",
+          "Une expérience culinaire"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q2",
+        "prompt": "Pour une aventure d’une demi-journée, tu choisirais…",
+        "options": [
+          "Un village à découvrir",
+          "Un musée",
+          "Une promenade au bord de l’eau",
+          "Un marché puis un pique-nique"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q3",
+        "prompt": "Comment aimerais-tu choisir notre prochaine sortie ?",
+        "options": [
+          "Tirer une idée au hasard",
+          "Préparer chacun une proposition",
+          "Suivre une recommandation",
+          "Choisir sur place"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q4",
+        "prompt": "Quel petit défi rendrait la sortie mémorable ?",
+        "options": [
+          "Prendre une photo originale",
+          "Goûter quelque chose de nouveau",
+          "Trouver un endroit calme",
+          "Rapporter une histoire à raconter"
+        ],
+        "kind": "preference"
+      },
+      {
+        "id": "q5",
+        "prompt": "À la fin de notre prochaine aventure, tu aimerais garder…",
+        "options": [
+          "Une photo imprimée",
+          "Quelques mots dans l’app",
+          "Un dessin commun",
+          "Une idée pour la suivante"
+        ],
+        "kind": "preference"
+      }
+    ]
+  }
+]

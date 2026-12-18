@@ -1,3 +1,5 @@
+import '../features/daily_quiz/presentation/quiz_home.dart';
+import '../features/cinema/presentation/cinema_page.dart';
 import '../features/signs/presentation/signs_page.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -61,6 +63,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/universe/signs/:id',
         builder: (_, state) => SignDetailPage(id: state.pathParameters['id']!),
       ),
+      GoRoute(path: '/universe/cinema', builder: (_, _) => const CinemaPage()),
+      GoRoute(path: '/universe/quiz', builder: (_, _) => const QuizHome()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
     ],
   );
