@@ -22,7 +22,7 @@ Les brouillons permettent de poursuivre un quiz déjà chargé hors connexion ; 
 
 ## Déploiement
 
-Migrations `009` à `012` déjà appliquées sur le projet existant : ne pas les rejouer manuellement. `wedding-cinema` déployée et secret TMDB configuré. Aucune notification supplémentaire ajoutée.
+Migrations `009` à `013` déjà appliquées sur le projet existant : ne pas les rejouer manuellement. `wedding-cinema` déployée et secret TMDB configuré. Les notifications et rappels sont décrits ci-dessous.
 
 Depuis `backend`, pour redéployer la fonction :
 
@@ -40,3 +40,25 @@ PGLITE_MODULE=/chemin/node_modules/@electric-sql/pglite/dist/index.js node backe
 ```
 
 Les tests SQL utilisent une base éphémère : contrôles d’accès, votes, réponses cachées, conflits, soumissions répétées, historique. Les tests Flutter couvrent petit écran, texte agrandi, mouvements réduits et reprise réseau. Avant diffusion, essayer la recherche et une session commune sur deux téléphones ; la validation sur appareils physiques reste nécessaire.
+
+
+## Séries et notifications
+
+Films et séries partagent la collection, les filtres, les votes, les avis et les statuts à voir / déjà vus. La recherche propose deux onglets. Pour une série, la durée désigne un épisode ; les nombres de saisons et épisodes sont affichés lorsqu’ils sont fournis par TMDB. Il n’y a pas de suivi épisode par épisode.
+
+Les identifiants historiques des films sont conservés. Une série utilise un identifiant interne négatif, le film un positif ; `source_id` expose l’identifiant TMDB absolu et `media_type` distingue `movie` de `tv`. Cette convention évite les collisions sans réécrire les anciennes références. Ne jamais envoyer l’identifiant négatif à TMDB directement.
+
+Les déclencheurs SQL alimentent la file transactionnelle existante :
+- Ajout d’un film ou d’une série : notification au partenaire.
+- Nouvelle sélection à deux : invitation au partenaire.
+- Accord sur une histoire : révélation aux deux partenaires, sans dévoiler le titre dans la notification.
+- Premier quiz terminé : invitation au partenaire encore en attente.
+- Second quiz terminé : révélation au partenaire qui attendait ; aucune réponse dans le message.
+
+Dans les paramètres de notifications, les catégories Quiz et Cinéma sont indépendantes. Les deux rappels quotidiens sont désactivés par défaut et configurables séparément pour chaque compte, en heure de Paris. Le rappel Quiz est ignoré lorsque la personne a terminé ; le rappel Cinéma exige au moins une envie non visionnée. Ils ne dépendent pas de l’ouverture de l’application.
+
+Le planificateur existant s’exécute chaque minute. Une contrainte unique garantit au maximum un rappel de chaque type par compte et par jour de Paris, y compris au changement d’heure. Pas de rattrapage des minutes manquées. Un rappel expire après vingt minutes ; l’heure choisie et la participation sont revérifiées à l’envoi. Les anciens contenus ne sont pas notifiés à l’installation.
+
+La réponse des préférences conserve uniquement des booléens dans `preferences`, pour rester compatible avec les anciens builds ; les horaires sont transmis séparément dans `reminder_times`. Il faut un nouveau build pour régler les horaires, rechercher des séries et ouvrir les notifications vers les nouveaux écrans.
+
+Fonctions à déployer après migration : `wedding-push-dispatch`, `wedding-push-device`, `wedding-cinema`. Tests supplémentaires : `node --experimental-strip-types backend/supabase/tests/activity_push.mjs` et tests des réglages Flutter. Aucun test de cette implémentation n’envoie de notification réelle.

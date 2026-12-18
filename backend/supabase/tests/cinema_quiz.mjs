@@ -4,7 +4,9 @@ const a='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',b='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbb
 await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to authenticated,anon;insert into auth.users values('${a}'),('${b}'),('${c}');`);
 await db.exec((await readFile(new URL('../migrations/001_init_wedding.sql',import.meta.url),'utf8')).replace('create extension if not exists pgcrypto;',''));
 const sql=await readFile(new URL('../migrations/002_private_storage_atomic.sql',import.meta.url),'utf8');await db.exec(sql.slice(sql.indexOf('create or replace function public.is_wedding_member()'),sql.indexOf('insert into storage.buckets')));
+for (const migration of ['003_notifications','005_couple_vouchers','007_little_signs']) await db.exec(await readFile(new URL('../migrations/'+migration+'.sql',import.meta.url),'utf8'));
 await db.exec(await readFile(new URL('../migrations/009_cinema.sql',import.meta.url),'utf8'));await db.exec(await readFile(new URL('../migrations/011_daily_quiz.sql',import.meta.url),'utf8'));await db.exec(await readFile(new URL('../migrations/012_quiz_retry.sql',import.meta.url),'utf8'));
+await db.exec(await readFile(new URL('../migrations/013_cinema_series_notifications.sql',import.meta.url),'utf8'));
 await db.exec(`insert into public.couple_members(couple_id,user_id,display_name) values('couple','${a}','Faris'),('couple','${b}','Alyssa');insert into public.cinema_movies(tmdb_id,metadata,added_by) values(1,'{}','${a}'),(2,'{}','${b}');`);
 async function user(id,sql,args=[]){await db.exec('begin;set local role authenticated');try{await db.query("select set_config('request.jwt.claim.sub',$1,true)",[id]);const r=await db.query(sql,args);await db.exec('commit');return r.rows;}catch(e){await db.exec('rollback');throw e;}}
 const rpc=async(who,name,args=[])=>{const r=await user(who,`select public.${name}(${args.map((_,i)=>'$'+(i+1)).join(',')}) as value`,args);return r[0].value;};
@@ -31,5 +33,49 @@ try{
  await rpc(a,'daily_quiz_save',[triviaDay,'[1,3,1,2,3]',0,true]);trivia=await rpc(b,'daily_quiz_get',[triviaDay]);assert(trivia.questions.every(q=>q.correct===undefined));
  trivia=await rpc(b,'daily_quiz_save',[triviaDay,'[0,0,0,0,0]',0,true]);assert(trivia.questions.every(q=>Number.isInteger(q.correct)&&q.explanation));
  const history=await rpc(a,'daily_quiz_history',[0]);assert.equal(history.days.length,20);assert.equal(history.has_more,true);assert.equal((await rpc(a,'daily_quiz_history',[1])).days.length,6);
+ // The transactional outbox emits only real transitions, never retries.
+ const queue=async(event)=> (await db.query('select * from public.wedding_notification_queue where event=$1',[event])).rows;
+ assert.equal((await queue('cinema_added')).length,2);
+ assert.equal((await queue('cinema_invite')).length,2);
+ assert.equal((await queue('cinema_match')).length,2);
+ const turn=(await queue('quiz_turn')).find(q=>q.activity_key===day);
+ assert.equal(turn.recipient_id,b);
+ const ready=(await queue('quiz_ready')).find(q=>q.activity_key===day);
+ assert.equal(ready.recipient_id,a);
+ assert.equal((await db.query('select public.wedding_resolve_activity($1) as value',[turn.id])).rows[0].value,null);
+ assert.equal((await db.query('select public.wedding_resolve_activity($1) as value',[ready.id])).rows[0].value.kind,'quiz');
+ await assert.rejects(user(a,'select * from public.wedding_notification_queue'));
+ await assert.rejects(rpc(a,'wedding_schedule_activity_reminders'));
+ await assert.rejects(rpc(a,'wedding_resolve_activity',[ready.id]));
+ // A TV show and film with identical TMDB source ids remain independent.
+ await db.exec(`insert into public.cinema_movies(tmdb_id,metadata,added_by) values(-1,'{"title":"Série"}','${a}');`);
+ const media=(await db.query('select tmdb_id,media_type,source_id from public.cinema_movies where source_id=1 order by tmdb_id')).rows;
+ assert.deepEqual(media.map(m=>m.media_type),['tv','movie']);
+ await rpc(a,'cinema_watch',[-1,true]);await rpc(a,'cinema_review',[-1,5,'La série']);
+ assert.equal((await user(a,'select rating from public.cinema_reviews where tmdb_id=1 and user_id=$1',[a]))[0].rating,4);
+ await rpc(a,'cinema_watch',[-1,false]);
+ const seriesRound=await rpc(a,'cinema_start_round',[crypto.randomUUID(),[-1]]);
+ await rpc(a,'cinema_vote',[seriesRound,-1,true]);await rpc(b,'cinema_vote',[seriesRound,-1,true]);
+ assert.equal((await user(a,'select selected_id from public.cinema_rounds where id=$1',[seriesRound]))[0].selected_id,-1);
+ // No reminders by default. Configure a time equal to the current Paris minute.
+ await db.exec(`insert into public.wedding_notification_preferences(user_id,enabled) values('${a}',true),('${b}',true);`);
+ await db.query('select public.wedding_schedule_activity_reminders()');
+ assert.equal((await queue('cinema_reminder')).length,0);
+ await db.exec(`update public.wedding_notification_preferences set quiz_reminder=true,cinema_reminder=true,quiz_reminder_time=to_char(now() at time zone 'Europe/Paris','HH24:MI'),cinema_reminder_time=to_char(now() at time zone 'Europe/Paris','HH24:MI');`);
+ await db.query('select public.wedding_schedule_activity_reminders()');
+ await db.query('select public.wedding_schedule_activity_reminders()');
+ assert.equal((await queue('cinema_reminder')).length,2);
+ assert.equal((await queue('quiz_reminder')).length,0); // Both already finished today.
+ const reminder=(await queue('cinema_reminder'))[0];
+ assert.equal((await db.query('select public.wedding_resolve_activity($1) as value',[reminder.id])).rows[0].value.kind,'cinema');
+ await db.exec(`update public.wedding_notification_preferences set cinema_reminder_time=to_char((now() at time zone 'Europe/Paris')+interval '1 minute','HH24:MI');`);
+ assert.equal((await db.query('select public.wedding_resolve_activity($1) as value',[reminder.id])).rows[0].value,null);
+ await db.exec("update public.wedding_notification_queue set created_at=now()-interval '21 minutes' where event='cinema_reminder'");
+ assert.equal((await db.query('select public.wedding_resolve_activity($1) as value',[reminder.id])).rows[0].value,null);
+ // Fresh unfinished quiz: only the unfinished user receives a reminder.
+ await db.exec(`delete from public.daily_quiz_answers where day='${day}' and user_id='${b}'`);
+ await db.query('select public.wedding_schedule_activity_reminders()');
+ assert.equal((await queue('quiz_reminder')).length,1);assert.equal((await queue('quiz_reminder'))[0].recipient_id,b);
+ console.log('PASS: series id isolation; notification recipients, idempotency, privacy, skipped stale events, opt-in reminders, Paris time, reminder deduplication and completion suppression.');
  console.log('PASS: cinema RLS, shared rounds, idempotent votes, watched filters, private reviews; 100 questions, server privacy, answer-key secrecy, version conflicts, single submission, missed-day history.');
 }finally{await db.close();}

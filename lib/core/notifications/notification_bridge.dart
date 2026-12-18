@@ -63,7 +63,7 @@ class _NotificationBridgeState extends ConsumerState<NotificationBridge>
     opening = true;
     service?.consume();
     try {
-      if (target.kind == 'sign') {
+      if (['sign', 'cinema', 'quiz'].contains(target.kind)) {
         widget.router.go(target.path);
         return;
       }

@@ -4,7 +4,7 @@ class CinemaMovie {
   final int id;
   final String title, overview, year;
   final String? poster, backdrop;
-  final int? runtime;
+  final int? runtime, seasons, episodes;
   final List<String> genres;
   final String? addedBy;
   final DateTime? watchedAt;
@@ -16,14 +16,18 @@ class CinemaMovie {
     this.poster,
     this.backdrop,
     this.runtime,
+    this.seasons,
+    this.episodes,
     this.genres = const [],
     this.addedBy,
     this.watchedAt,
   });
+  bool get isSeries => id < 0;
+  String get mediaLabel => isSeries ? "Série" : "Film";
   bool get watched => watchedAt != null;
   String get duration => runtime == null
       ? 'Durée inconnue'
-      : '${runtime! ~/ 60}h${(runtime! % 60).toString().padLeft(2, '0')}';
+      : '${runtime! ~/ 60}h${(runtime! % 60).toString().padLeft(2, '0')}${isSeries ? ' / épisode' : ''}';
   factory CinemaMovie.fromJson(Map<String, dynamic> row) {
     final j = row['metadata'] is Map
         ? Map<String, dynamic>.from(row['metadata'])
@@ -32,12 +36,14 @@ class CinemaMovie {
       id: (row['tmdb_id'] ?? j['id']) as int,
       title: (j['title'] as String?)?.isNotEmpty == true
           ? j['title']
-          : 'Un film à retrouver',
+          : 'Une histoire à retrouver',
       overview: j['overview'] ?? '',
       year: j['year'] ?? '',
       poster: j['poster_path'],
       backdrop: j['backdrop_path'],
       runtime: j['runtime'],
+      seasons: j['seasons'],
+      episodes: j['episodes'],
       genres: (j['genres'] as List? ?? []).cast<String>(),
       addedBy: row['added_by'],
       watchedAt: DateTime.tryParse(row['watched_at'] ?? ''),
@@ -55,6 +61,9 @@ class CinemaMovie {
       'poster_path': poster,
       'backdrop_path': backdrop,
       'runtime': runtime,
+      'media_type': isSeries ? 'tv' : 'movie',
+      'seasons': seasons,
+      'episodes': episodes,
       'genres': genres,
     },
   };
@@ -114,11 +123,13 @@ enum CinemaStatus { toWatch, watched, all }
 class CinemaFilter {
   final String query;
   final String? genre;
+  final bool? series;
   final int? maxMinutes;
   final CinemaStatus status;
   const CinemaFilter({
     this.query = '',
     this.genre,
+    this.series,
     this.maxMinutes,
     this.status = CinemaStatus.toWatch,
   });
@@ -128,6 +139,7 @@ class CinemaFilter {
             (status == CinemaStatus.all ||
                 (status == CinemaStatus.watched) == m.watched) &&
             (genre == null || m.genres.contains(genre)) &&
+            (series == null || m.isSeries == series) &&
             (maxMinutes == null ||
                 (m.runtime != null && m.runtime! <= maxMinutes!)) &&
             _normalize(m.title).contains(_normalize(query.trim())),
@@ -161,7 +173,7 @@ class CinemaFilter {
 CinemaMovie surpriseMovie(List<CinemaMovie> candidates, Random random) {
   final unseen = candidates.where((m) => !m.watched).toList();
   if (unseen.isEmpty) {
-    throw StateError('Aucun film à voir dans cette sélection.');
+    throw StateError('Aucun titre à voir dans cette sélection.');
   }
   return unseen[random.nextInt(unseen.length)];
 }

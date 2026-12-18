@@ -156,7 +156,12 @@ class _CinemaDetailState extends ConsumerState<CinemaDetail> {
                     const SizedBox(height: 12),
                     Text(
                       [
+                        movie.mediaLabel,
                         movie.year,
+                        if (movie.isSeries && movie.seasons != null)
+                          "${movie.seasons} saison${movie.seasons == 1 ? '' : 's'}",
+                        if (movie.isSeries && movie.episodes != null)
+                          "${movie.episodes} épisodes",
                         movie.duration,
                       ].where((s) => s.isNotEmpty).join('  ·  '),
                       style: const TextStyle(color: CinemaColors.muted),
@@ -190,7 +195,7 @@ class _CinemaDetailState extends ConsumerState<CinemaDetail> {
                     const SizedBox(height: 24),
                     Text(
                       movie.overview.isEmpty
-                          ? 'Le synopsis de ce film n’est pas encore disponible.'
+                          ? 'Le synopsis de cette histoire n’est pas encore disponible.'
                           : movie.overview,
                       style: const TextStyle(
                         height: 1.75,
@@ -227,8 +232,8 @@ class _CinemaDetailState extends ConsumerState<CinemaDetail> {
                             : () => act(
                                 () => store.watch(movie.id, !movie.watched),
                                 movie.watched
-                                    ? 'Ce film rejoint vos envies.'
-                                    : 'Un film de plus dans votre histoire.',
+                                    ? 'Cette histoire rejoint vos envies.'
+                                    : 'Une histoire de plus à partager.',
                               ),
                         icon: Icon(
                           movie.watched

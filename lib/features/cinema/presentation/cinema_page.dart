@@ -20,6 +20,7 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
   Timer? timer;
   String query = '';
   String? genre;
+  bool? series;
   int? maxMinutes;
   CinemaStatus status = CinemaStatus.toWatch;
   bool starting = false;
@@ -95,12 +96,14 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
     final filtered = CinemaFilter(
       query: query,
       genre: genre,
+      series: series,
       maxMinutes: maxMinutes,
       status: status,
     ).apply(data.movies);
     final candidates = CinemaFilter(
       query: query,
       genre: genre,
+      series: series,
       maxMinutes: maxMinutes,
     ).apply(data.movies);
     final genres = data.movies.expand((m) => m.genres).toSet().toList()..sort();
@@ -115,7 +118,7 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
             title: const Text('Notre cinéma'),
             actions: [
               IconButton(
-                tooltip: 'Ajouter un film',
+                tooltip: 'Ajouter un film ou une série',
                 onPressed: () => search(context),
                 icon: const Icon(Icons.add),
               ),
@@ -148,7 +151,7 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
                           ),
                           const SizedBox(height: 14),
                           Text(
-                            '${data.movies.where((m) => !m.watched).length} envies à partager  ·  ${data.movies.where((m) => m.watched).length} films déjà vécus',
+                            '${data.movies.where((m) => !m.watched).length} envies à partager  ·  ${data.movies.where((m) => m.watched).length} histoires déjà vécues',
                             style: const TextStyle(
                               color: CinemaColors.muted,
                               fontSize: 12,
@@ -157,7 +160,7 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
                           if (data.offline) ...[
                             const SizedBox(height: 12),
                             const Text(
-                              'Votre collection hors connexion. Actualise pour choisir ou ajouter un film.',
+                              'Votre collection hors connexion. Actualise pour choisir ou ajouter un titre.',
                               style: TextStyle(
                                 color: Palette.gold,
                                 fontSize: 12,
@@ -237,7 +240,7 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
                                           ),
                                           const SizedBox(height: 6),
                                           Text(
-                                            '${feature.year}  ·  ${feature.duration}',
+                                            '${feature.mediaLabel} · ${feature.year}  ·  ${feature.duration}',
                                             style: const TextStyle(
                                               color: CinemaColors.muted,
                                               fontSize: 12,
@@ -325,11 +328,11 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
                     SliverToBoxAdapter(
                       child: CinemaEmpty(
                         'Votre salle, vos histoires.',
-                        'Un film dont vous parliez, une affiche qui vous intrigue…\nGardez vos envies au même endroit.',
+                        'Un film, une série dont vous parliez, une affiche qui vous intrigue…\nGardez vos envies au même endroit.',
                         action: FilledButton.icon(
                           onPressed: () => search(context),
                           icon: const Icon(Icons.add),
-                          label: const Text('Notre premier film'),
+                          label: const Text('Notre première envie'),
                         ),
                       ),
                     ),
@@ -344,7 +347,7 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
                               onChanged: (value) =>
                                   setState(() => query = value),
                               decoration: const InputDecoration(
-                                hintText: 'Retrouver un film chez nous',
+                                hintText: 'Retrouver une envie chez nous',
                                 prefixIcon: Icon(Icons.search),
                               ),
                             ),
@@ -374,6 +377,26 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
                             Wrap(
                               spacing: 12,
                               children: [
+                                DropdownButton<bool>(
+                                  value: series,
+                                  hint: const Text('Films et séries'),
+                                  dropdownColor: CinemaColors.card,
+                                  items: const [
+                                    DropdownMenuItem<bool>(
+                                      value: null,
+                                      child: Text('Films et séries'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: false,
+                                      child: Text('Films'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: true,
+                                      child: Text('Séries'),
+                                    ),
+                                  ],
+                                  onChanged: (v) => setState(() => series = v),
+                                ),
                                 DropdownButton<String>(
                                   value: genres.contains(genre) ? genre : null,
                                   hint: const Text('Tous les genres'),
@@ -423,7 +446,7 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
                       const SliverToBoxAdapter(
                         child: CinemaEmpty(
                           'Une autre envie ?',
-                          'Aucun film ne correspond à ces filtres.',
+                          'Aucun titre ne correspond à ces filtres.',
                         ),
                       ),
                     SliverPadding(
@@ -489,7 +512,7 @@ class _CinemaPageState extends ConsumerState<CinemaPage>
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    '${movie.year} · ${movie.duration}',
+                                    '${movie.mediaLabel} · ${movie.year} · ${movie.duration}',
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(

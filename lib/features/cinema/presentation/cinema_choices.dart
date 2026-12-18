@@ -150,7 +150,7 @@ class _CinemaSurpriseState extends ConsumerState<CinemaSurprise> {
                         onPressed: revealed
                             ? () => openCinemaMovie(context, chosen!)
                             : null,
-                        child: const Text('Découvrir notre film'),
+                        child: const Text('Découvrir notre choix'),
                       ),
                       TextButton(
                         onPressed: revealed ? play : null,
@@ -286,7 +286,7 @@ class _CinemaTogetherState extends ConsumerState<CinemaTogether>
     return CinemaShell(
       child: Builder(
         builder: (context) => Scaffold(
-          appBar: AppBar(title: const Text('Deux envies, un film')),
+          appBar: AppBar(title: const Text('Deux envies, une histoire')),
           body: SafeArea(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
@@ -348,7 +348,7 @@ class _CinemaTogetherState extends ConsumerState<CinemaTogether>
                   const SizedBox(height: 24),
                   FilledButton(
                     onPressed: () => openCinemaMovie(context, selected),
-                    child: const Text('Voici notre film'),
+                    child: const Text('Voici notre choix'),
                   ),
                 ] else if (round?.status == 'closed') ...[
                   CinemaEmpty(
@@ -376,7 +376,7 @@ class _CinemaTogetherState extends ConsumerState<CinemaTogether>
                   const SizedBox(height: 10),
                   Text(
                     movie == null
-                        ? 'Les choix de $partner vous rapprocheront d’un film.'
+                        ? 'Les choix de $partner vous rapprocheront d’une histoire.'
                         : 'Glisse à droite pour oui, à gauche pour passer.',
                     textAlign: TextAlign.center,
                     style: const TextStyle(

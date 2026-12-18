@@ -138,4 +138,36 @@ void main() {
     expect(service.preferences['enabled'], false);
     expect(service.busy, false);
   });
+  test(
+    'reminder times are separate from legacy boolean preferences and validate before sending',
+    () async {
+      preferences = () async => http.Response(
+        jsonEncode({
+          'preferences': {
+            'enabled': false,
+            'quiz': true,
+            'cinema': true,
+            'quiz_reminder': true,
+            'cinema_reminder': false,
+          },
+          'reminder_times': {
+            'quiz_reminder_time': '21:15',
+            'cinema_reminder_time': '20:30',
+          },
+        }),
+        200,
+        headers: {'content-type': 'application/json'},
+      );
+      await service.setReminderTime('quiz', '21:15');
+      expect(service.error, isNull);
+      expect(service.reminderTimes['quiz_reminder_time'], '21:15');
+      expect(service.preferences['quiz_reminder'], true);
+      final before = calls;
+      await service.setReminderTime('quiz', '25:90');
+      await service.setReminderTime('unknown', '21:15');
+      expect(calls, before);
+      await service.setCategory('cinema_reminder', true);
+      expect(service.error, isNull);
+    },
+  );
 }

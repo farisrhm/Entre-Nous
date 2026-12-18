@@ -149,10 +149,15 @@ class CinemaStore {
     }
   }
 
-  Future<CinemaSearchResult> search(String query, int page) async {
+  Future<CinemaSearchResult> search(
+    String query,
+    int page, {
+    bool series = false,
+  }) async {
     final data = await _call({
       'action': 'search',
       'query': query,
+      'media_type': series ? 'tv' : 'movie',
       'page': page,
     });
     return CinemaSearchResult(

@@ -70,6 +70,8 @@ class _NotificationSettingsPanelState
               ('letter', 'Lettres et ouvertures'),
               ('voucher', 'Bons et petites attentions'),
               ('sign', 'Nos petits signes'),
+              ('quiz', 'Notre quiz : participation et révélation'),
+              ('cinema', 'Notre cinéma : ajouts et choix à deux'),
             ])
               if (service.preferences.containsKey(item.$1))
                 SwitchListTile(
@@ -80,6 +82,63 @@ class _NotificationSettingsPanelState
                       ? null
                       : (value) => service.setCategory(item.$1, value),
                 ),
+          if (service.preferences['enabled'] == true) ...[
+            const Divider(height: 32),
+            Text(
+              'Vos rendez-vous quotidiens',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const Text(
+              'À l’heure de Paris. Le quiz ne te rappelle rien si tu as déjà terminé ; le cinéma attend qu’il reste une envie à voir.',
+            ),
+            for (final item in const [
+              ('quiz', 'Rappel du quiz'),
+              ('cinema', 'Rappel du cinéma'),
+            ]) ...[
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(item.$2),
+                value: service.preferences['${item.$1}_reminder'] == true,
+                onChanged: service.busy
+                    ? null
+                    : (value) =>
+                          service.setCategory('${item.$1}_reminder', value),
+              ),
+              if (service.preferences['${item.$1}_reminder'] == true)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.schedule_outlined),
+                  title: Text(
+                    service.reminderTimes['${item.$1}_reminder_time'] ??
+                        '20:00',
+                  ),
+                  subtitle: const Text('Heure de Paris'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: service.busy
+                      ? null
+                      : () async {
+                          final parts =
+                              (service.reminderTimes['${item.$1}_reminder_time'] ??
+                                      '20:00')
+                                  .split(':');
+                          final picked = await showTimePicker(
+                            context: context,
+                            initialTime: TimeOfDay(
+                              hour: int.parse(parts[0]),
+                              minute: int.parse(parts[1]),
+                            ),
+                            helpText: item.$2,
+                          );
+                          if (picked != null) {
+                            await service.setReminderTime(
+                              item.$1,
+                              '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}',
+                            );
+                          }
+                        },
+                ),
+            ],
+          ],
           if (service.preferences['enabled'] == true &&
               !service.busy &&
               service.error == null)

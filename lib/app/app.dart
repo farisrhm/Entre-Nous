@@ -1,4 +1,5 @@
 import '../features/daily_quiz/presentation/quiz_home.dart';
+import '../features/daily_quiz/presentation/quiz_play.dart';
 import '../features/cinema/presentation/cinema_page.dart';
 import '../features/signs/presentation/signs_page.dart';
 import 'dart:async';
@@ -64,7 +65,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => SignDetailPage(id: state.pathParameters['id']!),
       ),
       GoRoute(path: '/universe/cinema', builder: (_, _) => const CinemaPage()),
-      GoRoute(path: '/universe/quiz', builder: (_, _) => const QuizHome()),
+      GoRoute(
+        path: '/universe/quiz',
+        builder: (_, state) {
+          final day = state.uri.queryParameters['day'];
+          return day != null && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day)
+              ? QuizPlay(day: day)
+              : const QuizHome();
+        },
+      ),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
     ],
   );

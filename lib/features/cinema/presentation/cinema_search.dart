@@ -16,7 +16,7 @@ class _CinemaSearchPageState extends ConsumerState<CinemaSearchPage> {
   final query = TextEditingController();
   Timer? timer;
   int ticket = 0, page = 1;
-  bool busy = false, more = false;
+  bool busy = false, more = false, series = false;
   String? error;
   List<CinemaMovie> movies = [];
   @override
@@ -50,7 +50,9 @@ class _CinemaSearchPageState extends ConsumerState<CinemaSearchPage> {
       error = null;
     });
     try {
-      final result = await ref.read(cinemaStoreProvider).search(q, target);
+      final result = await ref
+          .read(cinemaStoreProvider)
+          .search(q, target, series: series);
       if (!mounted || request != ticket) return;
       setState(() {
         movies = next
@@ -94,6 +96,33 @@ class _CinemaSearchPageState extends ConsumerState<CinemaSearchPage> {
           body: SafeArea(
             child: CustomScrollView(
               slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 22,
+                      vertical: 8,
+                    ),
+                    child: SegmentedButton<bool>(
+                      segments: const [
+                        ButtonSegment(
+                          value: false,
+                          label: Text('Films'),
+                          icon: Icon(Icons.movie_outlined),
+                        ),
+                        ButtonSegment(
+                          value: true,
+                          label: Text('Séries'),
+                          icon: Icon(Icons.tv),
+                        ),
+                      ],
+                      selected: {series},
+                      onSelectionChanged: (value) {
+                        setState(() => series = value.first);
+                        changed(query.text);
+                      },
+                    ),
+                  ),
+                ),
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 22),
                   sliver: SliverToBoxAdapter(
@@ -107,9 +136,11 @@ class _CinemaSearchPageState extends ConsumerState<CinemaSearchPage> {
                         timer?.cancel();
                         search();
                       },
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         counterText: '',
-                        hintText: 'Le titre d’un film…',
+                        hintText: series
+                            ? 'Le titre d’une série…'
+                            : 'Le titre d’un film…',
                         prefixIcon: Icon(Icons.search),
                       ),
                     ),
@@ -119,7 +150,7 @@ class _CinemaSearchPageState extends ConsumerState<CinemaSearchPage> {
                   const SliverToBoxAdapter(
                     child: CinemaEmpty(
                       'Une affiche, une envie.',
-                      'Retrouve ce film dont vous parliez.\nDeux lettres suffisent pour commencer.',
+                      'Retrouve cette histoire dont vous parliez.\nDeux lettres suffisent pour commencer.',
                     ),
                   ),
                 if (error != null)
@@ -201,7 +232,7 @@ class _CinemaSearchPageState extends ConsumerState<CinemaSearchPage> {
                               ),
                             ),
                             Text(
-                              m.year,
+                              '${m.mediaLabel} · ${m.year}',
                               style: const TextStyle(
                                 fontSize: 11,
                                 color: CinemaColors.muted,
@@ -221,7 +252,7 @@ class _CinemaSearchPageState extends ConsumerState<CinemaSearchPage> {
                         : more
                         ? TextButton(
                             onPressed: () => search(next: true),
-                            child: const Text('Voir d’autres films'),
+                            child: const Text('Voir d’autres titres'),
                           )
                         : const SizedBox.shrink(),
                   ),

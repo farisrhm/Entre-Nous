@@ -32,6 +32,20 @@ void main() {
         isNull,
       );
       expect(PushTarget.parse({}), isNull);
+      for (final (kind, id, path) in [
+        ('quiz', '2026-12-18', '/universe/quiz?day=2026-12-18'),
+        ('cinema', '-123', '/universe/cinema'),
+      ]) {
+        expect(
+          PushTarget.parse({
+            'recipientId': 'faris',
+            'notificationId': 'new-event',
+            'kind': kind,
+            'entryId': id,
+          })!.path,
+          path,
+        );
+      }
     },
   );
 }

@@ -40,13 +40,31 @@ Deno.serve(async (req: Request) => {
         fields: Record<string, any>;
       } | null = null;
       let coupleId = "couple";
-      if (job.event === "sign" || job.event === "sign_reply") {
-        const { data: sign, error: signError } = await admin.from("little_signs")
-          .select("id,sender_id,recipient_id,replied_at").eq("id", job.sign_id).maybeSingle();
+      if (job.activity_key != null) {
+        const { data, error } = await admin.rpc("wedding_resolve_activity", {
+          p_job: job.id,
+        });
+        if (error) throw error;
+        entry = data;
+      } else if (job.event === "sign" || job.event === "sign_reply") {
+        const { data: sign, error: signError } = await admin.from(
+          "little_signs",
+        )
+          .select("id,sender_id,recipient_id,replied_at").eq("id", job.sign_id)
+          .maybeSingle();
         if (signError) throw signError;
         const isReply = job.event === "sign_reply";
-        if (sign && (!isReply || sign.replied_at) && job.recipient_id === (isReply ? sign.sender_id : sign.recipient_id)) {
-          entry = { id: sign.id, entry_id: sign.id, kind: "sign", author_id: isReply ? sign.recipient_id : sign.sender_id, fields: {} };
+        if (
+          sign && (!isReply || sign.replied_at) &&
+          job.recipient_id === (isReply ? sign.sender_id : sign.recipient_id)
+        ) {
+          entry = {
+            id: sign.id,
+            entry_id: sign.id,
+            kind: "sign",
+            author_id: isReply ? sign.recipient_id : sign.sender_id,
+            fields: {},
+          };
         }
       } else if (job.event === "voucher") {
         const { data: event, error: eventError } = await admin.from(
@@ -103,7 +121,8 @@ Deno.serve(async (req: Request) => {
       const recipient = members?.find((m) => m.user_id === job.recipient_id);
       if (
         !entry || members?.length !== 2 || !author || !recipient ||
-        author.user_id === recipient.user_id ||
+        (author.user_id === recipient.user_id &&
+          !["quiz_reminder", "cinema_reminder"].includes(job.event)) ||
         ((entry.kind === "dua" || entry.kind === "letter") &&
           entry.fields.recipientId !== recipient.user_id)
       ) {
@@ -113,9 +132,10 @@ Deno.serve(async (req: Request) => {
       const eventTime = job.event === "letter_ready"
         ? new Date(entry.fields.openAt).getTime()
         : new Date(job.created_at).getTime();
+      const lifetime = job.event.endsWith("_reminder") ? 1200000 : 86400000;
       if (
         !Number.isFinite(eventTime) || eventTime > Date.now() ||
-        Date.now() - eventTime > 86400000
+        Date.now() - eventTime > lifetime
       ) {
         await finish("skipped", "Outside delivery window");
         continue;
@@ -124,7 +144,17 @@ Deno.serve(async (req: Request) => {
         "wedding_notification_preferences",
       ).select("*").eq("user_id", recipient.user_id).maybeSingle();
       if (prefError) throw prefError;
-      const category = job.event === "letter_ready" ? "letter" : job.event === "sign_reply" ? "sign" : job.event;
+      const category = job.event.endsWith("_reminder")
+        ? job.event
+        : job.event.startsWith("quiz_")
+        ? "quiz"
+        : job.event.startsWith("cinema_")
+        ? "cinema"
+        : job.event === "letter_ready"
+        ? "letter"
+        : job.event === "sign_reply"
+        ? "sign"
+        : job.event;
       if (!preference?.enabled || preference[category] !== true) {
         await finish("skipped", "Disabled by recipient");
         continue;
@@ -160,11 +190,19 @@ Deno.serve(async (req: Request) => {
         ).maybeSingle();
         if (ownedError) throw ownedError;
         if (!owned) continue;
+        if (job.activity_key != null) {
+          const { data: eligible, error } = await admin.rpc(
+            "wedding_resolve_activity",
+            { p_job: job.id },
+          );
+          if (error) throw error;
+          if (!eligible) break;
+        }
         const message = pushMessage(
           job.event,
           author.display_name,
           author.notification_gender,
-          entry.fields.variant,
+          job.activity_key != null ? entry.fields : entry.fields.variant,
         );
         const response = await fetch(
           `https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`,
@@ -184,13 +222,21 @@ Deno.serve(async (req: Request) => {
                   kind: entry.kind,
                   entryId: entry.entry_id,
                 },
+                android: {
+                  ttl: `${
+                    Math.max(
+                      0,
+                      Math.floor((eventTime + lifetime - Date.now()) / 1000),
+                    )
+                  }s`,
+                },
                 apns: {
                   headers: {
                     "apns-push-type": "alert",
                     "apns-priority": "10",
                     "apns-collapse-id": job.id,
                     "apns-expiration": String(
-                      Math.floor((eventTime + 86400000) / 1000),
+                      Math.floor((eventTime + lifetime) / 1000),
                     ),
                   },
                   payload: {

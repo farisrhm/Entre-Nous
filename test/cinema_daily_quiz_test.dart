@@ -156,6 +156,24 @@ void main() {
         expect(surpriseMovie([...movies, watched], Random(i)).watched, false);
       }
       expect(() => surpriseMovie([watched], Random()), throwsStateError);
+      final series = CinemaMovie.fromJson({
+        'id': -1,
+        'title': 'Une série',
+        'runtime': 45,
+        'seasons': 2,
+        'episodes': 16,
+      });
+      expect(series.isSeries, true);
+      expect(series.duration, contains('/ épisode'));
+      expect(CinemaMovie.fromJson(series.toJson()).seasons, 2);
+      expect(
+        const CinemaFilter(series: true).apply([...movies, series]).single.id,
+        -1,
+      );
+      expect(
+        const CinemaFilter(series: false).apply([...movies, series]).length,
+        2,
+      );
     },
   );
   Future<SharedPreferences> setup(WidgetTester tester) async {
@@ -217,7 +235,7 @@ void main() {
       expect(tester.takeException(), null);
       await capture(tester, '/tmp/cinema-preview.png');
       await tester.scrollUntilVisible(
-        find.text('Retrouver un film chez nous'),
+        find.text('Retrouver une envie chez nous'),
         200,
         scrollable: find.byType(Scrollable).first,
       );
@@ -228,7 +246,7 @@ void main() {
       await tester.pumpWidget(app(prefs, const CinemaSurprise(movies: movies)));
       await tester.pumpAndSettle();
       expect(find.text('Et si c’était celui-ci ?'), findsOneWidget);
-      expect(find.text('Découvrir notre film'), findsOneWidget);
+      expect(find.text('Découvrir notre choix'), findsOneWidget);
       expect(tester.takeException(), null);
       await tester.pumpWidget(const SizedBox());
     },

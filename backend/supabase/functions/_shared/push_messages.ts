@@ -1,9 +1,60 @@
 import { thoughtMessage } from "./thoughts.ts";
-export function pushMessage(event: string, name: string, gender: string, variant?: unknown) {
+export function pushMessage(
+  event: string,
+  name: string,
+  gender: string,
+  variant?: unknown,
+) {
   const from = /^[aeiouyhàâéèêëîïôùûü]/i.test(name)
     ? `d’${name}`
     : `de ${name}`;
   switch (event) {
+    case "quiz_turn":
+      return {
+        title: "À toi de jouer",
+        body: `${name} a terminé son quiz. Tes cinq réponses l’attendent…`,
+      };
+    case "quiz_ready":
+      return {
+        title: "Vos réponses sont dévoilées",
+        body: "Découvrez ce qui vous rapproche aujourd’hui.",
+      };
+    case "quiz_reminder":
+      return {
+        title: "Votre petite pause à deux",
+        body: "Cinq questions vous attendent dans votre quiz du jour.",
+      };
+    case "cinema_invite":
+      return {
+        title: "On regarde quoi ce soir ?",
+        body: `${name} t’invite à choisir votre prochaine histoire.`,
+      };
+    case "cinema_match":
+      return {
+        title: "Vous avez eu la même envie",
+        body: "Votre choix commun est révélé… Découvrez lequel.",
+      };
+    case "cinema_reminder":
+      return {
+        title: "Deux places, rien que pour vous",
+        body: "Un film ou une série ? Retrouvez vos envies dans votre cinéma.",
+      };
+    case "cinema_added": {
+      const data = variant && typeof variant === "object"
+        ? variant as Record<string, unknown>
+        : {};
+      const title = typeof data.title === "string"
+        ? data.title.replace(/[\r\n]/g, " ").slice(0, 100)
+        : "";
+      return {
+        title: "Une nouvelle envie à partager",
+        body: title
+          ? `${name} a ajouté « ${title} » à votre cinéma.`
+          : `${name} a ajouté ${
+            data.media_type === "tv" ? "une série" : "un film"
+          } à votre cinéma.`,
+      };
+    }
     case "thought":
       return thoughtMessage(variant, name, gender);
     case "memory":
@@ -31,9 +82,15 @@ export function pushMessage(event: string, name: string, gender: string, variant
         body: `Tu peux maintenant ouvrir la lettre ${from}.`,
       };
     case "sign":
-      return { title: "Un petit signe pour toi", body: `${name} t’a confié un geste. Découvre-le dans votre espace.` };
+      return {
+        title: "Un petit signe pour toi",
+        body: `${name} t’a confié un geste. Découvre-le dans votre espace.`,
+      };
     case "sign_reply":
-      return { title: "Vos deux gestes se rejoignent", body: `${name} a posé son geste sur le tien.` };
+      return {
+        title: "Vos deux gestes se rejoignent",
+        body: `${name} a posé son geste sur le tien.`,
+      };
     case "voucher":
       return {
         title: "Les petites attentions",

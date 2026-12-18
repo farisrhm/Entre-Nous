@@ -1,4 +1,5 @@
 import { adminClient, membersFor, userFromAuthHeader } from "../_shared/db.ts";
+import { preferencePatch } from "../_shared/notification_preferences.ts";
 import { json, preflight } from "../_shared/http.ts";
 
 Deno.serve(async (req: Request) => {
@@ -14,50 +15,42 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const action = body.action;
     if (action === "preferences") {
-      if (body.preferences !== undefined) {
-        const allowed = [
-          "enabled",
-          "thought",
-          "memory",
-          "dua",
-          "letter",
-          "voucher",
-          "sign",
-        ];
-        if (
-          !body.preferences || typeof body.preferences !== "object" ||
-          Array.isArray(body.preferences)
-        ) throw Error("Réglages invalides.");
-        const clean: Record<string, boolean | string> = { user_id: user.id };
-        for (const [key, value] of Object.entries(body.preferences)) {
-          if (!allowed.includes(key) || typeof value !== "boolean") {
-            throw Error("Réglages invalides.");
-          }
-          clean[key] = value;
-        }
+      const patch = preferencePatch(body);
+      if (Object.keys(patch).length) {
         const { error } = await admin.from("wedding_notification_preferences")
-          .upsert(clean);
+          .upsert({ ...patch, user_id: user.id });
         if (error) throw error;
       }
       const { data, error } = await admin.from(
         "wedding_notification_preferences",
-      ).select("enabled,thought,memory,dua,letter,voucher,sign").eq(
+      ).select(
+        "enabled,thought,memory,dua,letter,voucher,sign,quiz,cinema,quiz_reminder,cinema_reminder,quiz_reminder_time,cinema_reminder_time",
+      ).eq(
         "user_id",
         user.id,
       )
         .maybeSingle();
       if (error) throw error;
+      const {
+        quiz_reminder_time = "20:00",
+        cinema_reminder_time = "20:30",
+        ...booleans
+      } = data ?? {};
       return json({
-        preferences: data ??
-          {
-            enabled: false,
-            thought: true,
-            memory: true,
-            dua: true,
-            letter: true,
-            voucher: true,
-            sign: true,
-          },
+        reminder_times: { quiz_reminder_time, cinema_reminder_time },
+        preferences: data ? booleans : {
+          enabled: false,
+          thought: true,
+          memory: true,
+          dua: true,
+          letter: true,
+          voucher: true,
+          sign: true,
+          quiz: true,
+          cinema: true,
+          quiz_reminder: false,
+          cinema_reminder: false,
+        },
       });
     }
     const token = body.token;

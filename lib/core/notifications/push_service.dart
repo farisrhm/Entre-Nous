@@ -42,6 +42,8 @@ class PushTarget {
           'letter',
           'voucher',
           'sign',
+          'cinema',
+          'quiz',
         ].contains(kind) ||
         !RegExp(r'^[a-zA-Z0-9_-]{1,100}$').hasMatch(entry)) {
       return null;
@@ -55,6 +57,8 @@ class PushTarget {
     'letter' => '/letters',
     'voucher' => '/universe/attentions',
     'sign' => '/universe/signs/$entryId',
+    'cinema' => '/universe/cinema',
+    'quiz' => '/universe/quiz?day=$entryId',
     _ => '/universe',
   };
 }
@@ -76,6 +80,14 @@ class PushService extends ChangeNotifier {
     'letter': true,
     'voucher': true,
     'sign': true,
+    'cinema': true,
+    'quiz': true,
+    'quiz_reminder': false,
+    'cinema_reminder': false,
+  };
+  Map<String, String> reminderTimes = {
+    "quiz_reminder_time": "20:00",
+    "cinema_reminder_time": "20:30",
   };
   String? error;
   PushTarget? pending;
@@ -179,11 +191,17 @@ class PushService extends ChangeNotifier {
   Future<void> _loadPreferences() async {
     final result = await _call({'action': 'preferences'});
     preferences = Map<String, bool>.from(result['preferences'] as Map);
+    if (result['reminder_times'] is Map) {
+      reminderTimes = Map<String, String>.from(result['reminder_times']);
+    }
   }
 
   Future<void> _savePreferences(Map<String, bool> value) async {
     final result = await _call({'action': 'preferences', 'preferences': value});
     preferences = Map<String, bool>.from(result['preferences'] as Map);
+    if (result['reminder_times'] is Map) {
+      reminderTimes = Map<String, String>.from(result['reminder_times']);
+    }
   }
 
   Future<void> _run(Future<void> Function() action) {
@@ -367,11 +385,28 @@ class PushService extends ChangeNotifier {
       'letter',
       'voucher',
       'sign',
+      'cinema',
+      'quiz',
+      'quiz_reminder',
+      'cinema_reminder',
     ].contains(category)) {
       return;
     }
     await _loadPreferences();
     await _savePreferences({...preferences, category: enabled});
+  });
+
+  Future<void> setReminderTime(String category, String time) => _run(() async {
+    if (!['quiz', 'cinema'].contains(category) ||
+        !RegExp(r'^([01][0-9]|2[0-3]):[0-5][0-9]$').hasMatch(time)) {
+      return;
+    }
+    final result = await _call({
+      'action': 'preferences',
+      'reminder_times': {'${category}_reminder_time': time},
+    });
+    preferences = Map<String, bool>.from(result['preferences'] as Map);
+    reminderTimes = Map<String, String>.from(result['reminder_times'] as Map);
   });
 
   /// Called before Supabase logout, while unregister still has a valid JWT.

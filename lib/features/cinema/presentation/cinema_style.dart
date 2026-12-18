@@ -247,7 +247,7 @@ Future<void> showCinemaCredits(
           SvgPicture.asset('assets/cinema/tmdb.svg', width: 110),
           const SizedBox(height: 22),
           const Text(
-            'Les fiches et les images de films sont fournies par TMDB.',
+            'Les fiches et les images de films et séries sont fournies par TMDB.',
             style: TextStyle(color: Palette.ivory, height: 1.6),
           ),
           const SizedBox(height: 12),
