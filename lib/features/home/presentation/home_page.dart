@@ -1,3 +1,4 @@
+import '../../our_film/presentation/our_film_page.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -69,6 +70,7 @@ class HomePage extends ConsumerWidget {
     return SingleChildScrollView(
       child: Column(
         children: [
+          OurFilmCard(reduceMotion: s.reduceMotion),
           SizedBox(
             height:
                 math.max(740, MediaQuery.sizeOf(context).height * .74) *

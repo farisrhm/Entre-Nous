@@ -1,3 +1,4 @@
+import '../features/our_film/presentation/our_film_page.dart';
 import '../features/daily_quiz/presentation/quiz_home.dart';
 import '../features/daily_quiz/presentation/quiz_play.dart';
 import '../features/cinema/presentation/cinema_page.dart';
@@ -50,6 +51,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
         ],
       ),
+      GoRoute(path: '/our-film', builder: (_, _) => const OurFilmPage()),
       GoRoute(path: '/story/sky', builder: (_, _) => const ConstellationPage()),
       GoRoute(path: '/universe/games', builder: (_, _) => const GamesPage()),
       GoRoute(path: '/universe/puzzle', builder: (_, _) => const PuzzlePage()),
