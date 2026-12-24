@@ -1,3 +1,4 @@
+import '../core/widgets/christmas_snow.dart';
 import '../features/our_film/presentation/our_film_page.dart';
 import '../features/daily_quiz/presentation/quiz_home.dart';
 import '../features/daily_quiz/presentation/quiz_play.dart';
@@ -124,7 +125,7 @@ class _GateState extends ConsumerState<Gate> {
     }
     return NotificationBridge(
       router: ref.read(routerProvider),
-      child: widget.child,
+      child: ChristmasSnow(child: widget.child),
     );
   }
 }
