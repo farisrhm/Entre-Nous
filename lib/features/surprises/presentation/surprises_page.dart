@@ -1,3 +1,4 @@
+import 'first_surprise_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/application/providers.dart';
@@ -79,11 +80,13 @@ class SurprisesPage extends ConsumerWidget {
                 button: true,
                 child: InkWell(
                   onTap: open
-                      ? () => showReading(
-                          context,
-                          'Surprise nº ${i + 1}',
-                          surpriseTexts[i % surpriseTexts.length],
-                        )
+                      ? () => i == 0
+                            ? showFirstSurprise(context)
+                            : showReading(
+                                context,
+                                'Surprise nº ${i + 1}',
+                                surpriseTexts[i % surpriseTexts.length],
+                              )
                       : null,
                   borderRadius: BorderRadius.circular(8),
                   child: Container(
