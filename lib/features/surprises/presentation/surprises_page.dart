@@ -80,13 +80,15 @@ class SurprisesPage extends ConsumerWidget {
                 button: true,
                 child: InkWell(
                   onTap: open
-                      ? () => i == 0
-                            ? showFirstSurprise(context)
-                            : showReading(
-                                context,
-                                'Surprise nº ${i + 1}',
-                                surpriseTexts[i % surpriseTexts.length],
-                              )
+                      ? () => switch (i) {
+                          0 => showFirstSurprise(context),
+                          1 => showSecondSurprise(context),
+                          _ => showReading(
+                            context,
+                            'Surprise nº ${i + 1}',
+                            surpriseTexts[i % surpriseTexts.length],
+                          ),
+                        }
                       : null,
                   borderRadius: BorderRadius.circular(8),
                   child: Container(
