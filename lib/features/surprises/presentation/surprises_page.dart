@@ -1,10 +1,15 @@
 import 'first_surprise_sheet.dart';
+import 'sweet_words_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/application/providers.dart';
 import '../../../core/widgets/shared.dart';
 import '../../../app/theme.dart';
 import '../../home/domain/wedding_clock.dart';
+import '../data/surprise_store.dart';
+import '../domain/calendar_surprise.dart';
+import '../domain/sweet_words.dart';
 
 const surpriseTexts = [
   'Quel est le souvenir de nous deux qui te fait toujours sourire ?',
@@ -16,10 +21,58 @@ const surpriseTexts = [
   'Un jour de moins à attendre, une vie entière à partager.',
 ];
 
-class SurprisesPage extends ConsumerWidget {
+/// Zero-based envelopes with a dedicated surprise shipped in the app.
+const builtInEnvelopes = {0, 1, SweetWords.calendarIndex};
+
+class SurprisesPage extends ConsumerStatefulWidget {
   const SurprisesPage({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SurprisesPage> createState() => _SurprisesPageState();
+}
+
+class _SurprisesPageState extends ConsumerState<SurprisesPage> {
+  int? opening;
+
+  /// Content prepared remotely wins over the content shipped in the app.
+  Future<void> openEnvelope(int i) async {
+    if (opening != null) return;
+    setState(() => opening = i);
+    CalendarSurprise? remote;
+    try {
+      remote = await ref.read(surpriseStoreProvider).find(i + 1);
+    } catch (_) {
+      // Do not pass a generic text off as the surprise that awaits online.
+      if (!builtInEnvelopes.contains(i)) {
+        if (mounted) {
+          showError(
+            context,
+            'Ta surprise n’a pas pu être chargée. Vérifie ta connexion et réessaie.',
+          );
+        }
+        return;
+      }
+    } finally {
+      if (mounted) setState(() => opening = null);
+    }
+    if (!mounted) return;
+    if (remote != null) return showCustomSurprise(context, remote);
+    return switch (i) {
+      0 => showFirstSurprise(context),
+      1 => showSecondSurprise(context),
+      SweetWords.calendarIndex => showSweetWords(
+        context,
+        reduceMotion: ref.read(settingsProvider).reduceMotion,
+      ),
+      _ => showReading(
+        context,
+        'Surprise nº ${i + 1}',
+        surpriseTexts[i % surpriseTexts.length],
+      ),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final now = ref.watch(clockProvider).value ?? DateTime.now();
     final demo =
         ref.watch(settingsProvider).demo &&
@@ -32,6 +85,14 @@ class SurprisesPage extends ConsumerWidget {
           'Un jour, une surprise',
           'Parce que l’attente aussi mérite d’être belle.',
         ),
+        if (canPrepareSurprises(ref)) ...[
+          OutlinedButton.icon(
+            onPressed: () => context.push('/surprises/prepare'),
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            label: const Text('Préparer les enveloppes'),
+          ),
+          const SizedBox(height: 24),
+        ],
         if (count == 0)
           const Paper(
             color: Palette.cream,
@@ -79,17 +140,7 @@ class SurprisesPage extends ConsumerWidget {
                     'Surprise ${i + 1}, ${open ? 'disponible' : 'verrouillée'}',
                 button: true,
                 child: InkWell(
-                  onTap: open
-                      ? () => switch (i) {
-                          0 => showFirstSurprise(context),
-                          1 => showSecondSurprise(context),
-                          _ => showReading(
-                            context,
-                            'Surprise nº ${i + 1}',
-                            surpriseTexts[i % surpriseTexts.length],
-                          ),
-                        }
-                      : null,
+                  onTap: open ? () => openEnvelope(i) : null,
                   borderRadius: BorderRadius.circular(8),
                   child: Container(
                     decoration: BoxDecoration(
@@ -110,13 +161,19 @@ class SurprisesPage extends ConsumerWidget {
                             fontSize: 26,
                           ),
                         ),
-                        Icon(
-                          open
-                              ? Icons.mark_email_unread_outlined
-                              : Icons.lock_outline,
-                          color: Palette.gold,
-                          size: 32,
-                        ),
+                        if (opening == i)
+                          const SizedBox.square(
+                            dimension: 32,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        else
+                          Icon(
+                            open
+                                ? Icons.mark_email_unread_outlined
+                                : Icons.lock_outline,
+                            color: Palette.gold,
+                            size: 32,
+                          ),
                         Text(
                           open ? 'À découvrir' : 'J–${30 - i}',
                           style: TextStyle(

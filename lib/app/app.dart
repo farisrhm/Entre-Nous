@@ -16,6 +16,7 @@ import '../features/auth/presentation/login_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/story/presentation/story_page.dart';
 import '../features/letters/presentation/letters_page.dart';
+import '../features/surprises/presentation/prepare_surprises_page.dart';
 import '../features/surprises/presentation/surprises_page.dart';
 import '../features/universe/presentation/universe_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
@@ -53,6 +54,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: '/our-film', builder: (_, _) => const OurFilmPage()),
+      GoRoute(
+        path: '/surprises/prepare',
+        builder: (_, _) => const PrepareSurprisesPage(),
+      ),
       GoRoute(path: '/story/sky', builder: (_, _) => const ConstellationPage()),
       GoRoute(path: '/universe/games', builder: (_, _) => const GamesPage()),
       GoRoute(path: '/universe/puzzle', builder: (_, _) => const PuzzlePage()),
