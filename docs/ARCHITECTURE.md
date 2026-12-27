@@ -26,7 +26,7 @@ Le modèle `Entry` est volontairement compact : `kind`, `id`, `authorId` et cham
 | Nouvel onglet / nouvelle route | `lib/app/app.dart` |
 | Données de démonstration | `lib/core/data/local_wedding_repository.dart` |
 | Validation et accès à un contenu partagé | `backend/cloud/policy.js` et `main.js` |
-| Photo d’accueil, prénoms, phase de prévisualisation | Réglages dans l’appli |
+| Les deux photos d’accueil (partagées, migration `016_home_photos.sql`), prénoms | Réglages dans l’appli |
 
 Les dates de mariage/calendrier reproduisent les instants du prototype : 23 janvier 2027 à 14 h Paris et ouverture du calendrier le 25 décembre 2026 à 00 h Paris. L’heure de mariage vient de la maquette, elle reste à confirmer avec vous. Les champs de date des lettres sont saisis dans le fuseau de l’iPhone, puis convertis en UTC. Les textes éditoriaux « 23 janvier 2027 » apparaissent aussi dans les écrans ; les adapter si la date change.
 

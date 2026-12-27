@@ -12,6 +12,14 @@ abstract final class PrivatePhotos {
   static final _path = RegExp(
     r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{32}\.(jpeg|png|webp)$',
   );
+
+  static String mimeOf(Uint8List bytes) => switch (bytes) {
+    [0xff, 0xd8, ...] => 'jpeg',
+    [0x89, 0x50, ...] => 'png',
+    [0x52, 0x49, 0x46, 0x46, _, _, _, _, 0x57, 0x45, 0x42, 0x50, ...] => 'webp',
+    _ => throw const FormatException('Choisis une photo JPEG, PNG ou WebP.'),
+  };
+
   static String path(String source) {
     if (!source.startsWith(prefix)) {
       throw const FormatException('Photo invalide.');

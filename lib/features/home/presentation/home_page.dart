@@ -8,6 +8,8 @@ import '../../../core/widgets/shared.dart';
 import '../../../app/theme.dart';
 import '../domain/wedding_clock.dart';
 import '../domain/daily_thought.dart';
+import '../data/home_photos.dart';
+import 'home_photo.dart';
 import 'wedding_journey.dart';
 import 'countdown_carousel.dart';
 import 'love_word_card.dart';
@@ -78,7 +80,7 @@ class HomePage extends ConsumerWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Photo(heroOfDay),
+                HomePhoto(HomeSpot.hero, daily: heroOfDay),
                 Container(
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
@@ -277,7 +279,11 @@ class HomePage extends ConsumerWidget {
                     const SizedBox(height: 18),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Photo(bottomOfDay, height: 280),
+                      child: HomePhoto(
+                        HomeSpot.bottom,
+                        daily: bottomOfDay,
+                        height: 280,
+                      ),
                     ),
                     const SizedBox(height: 20),
                     Text(

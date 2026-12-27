@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/application/providers.dart';
 import '../../../core/widgets/shared.dart';
 import '../../../core/notifications/notification_settings.dart';
+import '../../home/presentation/home_photo.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -82,6 +83,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             onChanged: (v) =>
                 setState(() => value = value.copy(reduceMotion: v)),
           ),
+          const HomePhotosPanel(),
           const NotificationSettingsPanel(),
           const SizedBox(height: 24),
           FilledButton(

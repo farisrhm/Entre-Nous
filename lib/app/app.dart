@@ -13,6 +13,7 @@ import '../core/application/providers.dart';
 import '../core/domain/wedding_repository.dart';
 import '../core/widgets/shared.dart';
 import '../features/auth/presentation/login_page.dart';
+import '../features/home/data/home_photos.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/story/presentation/story_page.dart';
 import '../features/moments/presentation/moments_page.dart';
@@ -180,6 +181,7 @@ class _WeddingShellState extends ConsumerState<WeddingShell>
   Future<void> refresh() async {
     if (refreshing || !mounted || !active) return;
     refreshing = true;
+    unawaited(ref.read(homePhotosProvider.notifier).refresh());
     try {
       await ref.read(entriesProvider.notifier).refresh();
       if (mounted) setState(() => syncError = null);
