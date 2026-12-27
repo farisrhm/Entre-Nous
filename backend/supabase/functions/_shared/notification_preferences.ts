@@ -8,6 +8,7 @@ const categories = [
   "sign",
   "quiz",
   "cinema",
+  "moment",
   "quiz_reminder",
   "cinema_reminder",
 ];

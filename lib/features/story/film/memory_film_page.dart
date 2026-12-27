@@ -15,7 +15,16 @@ import 'film_player.dart';
 class MemoryFilmPage extends ConsumerStatefulWidget {
   final String title;
   final List<String> photos;
-  const MemoryFilmPage({super.key, required this.title, required this.photos});
+
+  /// Photos go two by two: one scene per shared moment.
+  final bool pairs;
+  const MemoryFilmPage({
+    super.key,
+    required this.title,
+    required this.photos,
+    this.pairs = false,
+  });
+  int get scenes => pairs ? photos.length ~/ 2 : photos.length;
   @override
   ConsumerState<MemoryFilmPage> createState() => _MemoryFilmPageState();
 }
@@ -86,6 +95,7 @@ class _MemoryFilmPageState extends ConsumerState<MemoryFilmPage>
     try {
       final result = await job.create(
         sources: widget.photos,
+        pairs: widget.pairs,
         title: widget.title,
         music: music,
         reduceMotion: reduce,
@@ -344,7 +354,7 @@ class _MemoryFilmPageState extends ConsumerState<MemoryFilmPage>
                 ),
               ] else ...[
                 Text(
-                  '${widget.photos.length} photos · ${widget.photos.length >= 2 ? FilmTimeline(widget.photos.length).duration.round() : 0} secondes\nDes fondus délicats, une histoire à vous.',
+                  '${widget.photos.length} photos · ${widget.scenes >= 2 ? FilmTimeline(widget.scenes).duration.round() : 0} secondes\nDes fondus délicats, une histoire à vous.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(height: 1.7, fontSize: 13),
                 ),
@@ -373,11 +383,11 @@ class _MemoryFilmPageState extends ConsumerState<MemoryFilmPage>
                     ),
                   ),
                 FilledButton.icon(
-                  onPressed: widget.photos.length >= 2 ? generate : null,
+                  onPressed: widget.scenes >= 2 ? generate : null,
                   icon: const Icon(Icons.movie_creation_outlined, size: 20),
                   label: Text(error.isEmpty ? 'Créer notre film' : 'Réessayer'),
                 ),
-                if (widget.photos.length < 2)
+                if (widget.scenes < 2)
                   const Text(
                     'Ajoute au moins deux photos à ce souvenir.',
                     textAlign: TextAlign.center,

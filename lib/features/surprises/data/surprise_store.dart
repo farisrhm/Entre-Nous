@@ -45,17 +45,19 @@ class SurpriseStore {
     final client = this.client;
     if (client == null) return null;
     try {
-      final row = await client
+      // maybeSingle() would hide the server's error code behind a plain 404.
+      final rows = await client
           .from(_table)
           .select()
           .eq('day', day)
-          .maybeSingle()
+          // Fall back to the saved copy at once instead of retrying for 7 s.
+          .retry(enabled: false)
           .timeout(_timeout);
-      if (row == null) {
+      if (rows.isEmpty) {
         await prefs.remove(_key(day));
         return null;
       }
-      final surprise = CalendarSurprise.fromJson(row);
+      final surprise = CalendarSurprise.fromJson(rows.first);
       await prefs.setString(_key(day), jsonEncode(surprise.toJson()));
       return surprise;
     } catch (e) {

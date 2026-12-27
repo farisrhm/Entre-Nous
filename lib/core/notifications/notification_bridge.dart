@@ -8,6 +8,7 @@ import '../domain/entry.dart';
 import '../widgets/shared.dart';
 import '../../features/story/domain/memory_album.dart';
 import '../../features/story/presentation/memory_gallery.dart';
+import '../../features/moments/data/moment_store.dart';
 import 'push_service.dart';
 import '../../features/attentions/application/attention_providers.dart';
 
@@ -63,7 +64,8 @@ class _NotificationBridgeState extends ConsumerState<NotificationBridge>
     opening = true;
     service?.consume();
     try {
-      if (['sign', 'cinema', 'quiz'].contains(target.kind)) {
+      if (target.kind == 'moment') ref.invalidate(momentsProvider);
+      if (['sign', 'cinema', 'quiz', 'moment'].contains(target.kind)) {
         widget.router.go(target.path);
         return;
       }

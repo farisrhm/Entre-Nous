@@ -7,11 +7,16 @@ import '../../../app/theme.dart';
 class FilmTimeline {
   final int photoCount;
   FilmTimeline(this.photoCount) {
-    if (photoCount < 2 || photoCount > 8) {
-      throw ArgumentError('Un film contient entre 2 et 8 photos.');
+    if (photoCount < 2 || photoCount > maxScenes) {
+      throw ArgumentError('Un film contient entre 2 et $maxScenes photos.');
     }
   }
-  double get duration => (photoCount * 3.0 + 4).clamp(16, 28).toDouble();
+
+  /// A month of daily moments; albums stay limited to 8 photos.
+  static const maxScenes = 31;
+  double get duration => photoCount <= 8
+      ? (photoCount * 3.0 + 4).clamp(16, 28).toDouble()
+      : (photoCount * 1.7 + 4).clamp(28, 57).toDouble();
   double get photoDuration => (duration - 4) / photoCount;
   double start(int index) => 2 + index * photoDuration;
   double opacity(int index, double time) {
@@ -19,6 +24,36 @@ class FilmTimeline {
     final endAt = startAt + photoDuration;
     if (time < startAt - .7 || time > endAt) return 0;
     return ((time - startAt + .7) / .7).clamp(0, 1).toDouble();
+  }
+}
+
+/// Two photos taken at the same moment, one above the other, as a single scene.
+Future<ui.Image> pairPhotos(ui.Image top, ui.Image bottom) async {
+  const width = 660.0, height = 880.0, gap = 8.0, half = (height - gap) / 2;
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder)
+    ..drawRect(
+      const Rect.fromLTWH(0, 0, width, height),
+      Paint()..color = Palette.ivory,
+    );
+  for (final (image, y) in [(top, 0.0), (bottom, half + gap)]) {
+    final scale = math.max(width / image.width, half / image.height);
+    canvas.drawImageRect(
+      image,
+      Rect.fromCenter(
+        center: Offset(image.width / 2, image.height / 2),
+        width: width / scale,
+        height: half / scale,
+      ),
+      Rect.fromLTWH(0, y, width, half),
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+  }
+  final picture = recorder.endRecording();
+  try {
+    return await picture.toImage(width.toInt(), height.toInt());
+  } finally {
+    picture.dispose();
   }
 }
 

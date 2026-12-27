@@ -32,14 +32,16 @@ void main() {
         }
       }
       expect(() => FilmTimeline(1), throwsArgumentError);
-      expect(() => FilmTimeline(9), throwsArgumentError);
+      expect(FilmTimeline(9).duration, 28);
+      expect(FilmTimeline(31).duration, inInclusiveRange(56, 57));
+      expect(() => FilmTimeline(32), throwsArgumentError);
     },
   );
   test('music has correct WAV size, duration and fade to silence', () async {
     final source = (await rootBundle.load(
       'assets/audio/notre-film.wav',
     )).buffer.asUint8List();
-    for (final duration in [16.0, 28.0]) {
+    for (final duration in [16.0, 28.0, 56.7]) {
       final audio = trimFilmAudio((source, duration));
       final data = ByteData.sublistView(audio);
       expect(data.getUint32(40, Endian.little), (duration * 22050 * 2).round());
@@ -83,6 +85,39 @@ void main() {
       expect(calls, isEmpty);
     },
   );
+  test('paired photos share one scene and need complete pairs', () async {
+    final images = <ui.Image>[];
+    for (final name in ['home_1.jpg', 'home_2.jpg']) {
+      final bytes = await rootBundle.load('assets/images/$name');
+      final codec = await ui.instantiateImageCodec(bytes.buffer.asUint8List());
+      images.add((await codec.getNextFrame()).image);
+      codec.dispose();
+    }
+    final paired = await pairPhotos(images[0], images[1]);
+    expect((paired.width, paired.height), (660, 880));
+    final scene = FilmScene([paired, paired.clone()], 'Le film de janvier');
+    final frame = await scene.frame(4);
+    final png = await frame.toByteData(format: ui.ImageByteFormat.png);
+    await File(
+      '/tmp/memory-film-pair.png',
+    ).writeAsBytes(png!.buffer.asUint8List());
+    frame.dispose();
+    scene.dispose();
+    for (final image in images) {
+      image.dispose();
+    }
+    await expectLater(
+      FilmExporter().create(
+        sources: ['broken', 'broken', 'broken'],
+        title: 'Nous',
+        music: false,
+        reduceMotion: true,
+        pairs: true,
+        progress: (_, _) {},
+      ),
+      throwsArgumentError,
+    );
+  });
   testWidgets(
     'small screen, large text and insufficient photos remain usable',
     (tester) async {

@@ -35,6 +35,7 @@ void main() {
       for (final (kind, id, path) in [
         ('quiz', '2026-12-18', '/universe/quiz?day=2026-12-18'),
         ('cinema', '-123', '/universe/cinema'),
+        ('moment', '2026-12-29', '/universe/moments'),
       ]) {
         expect(
           PushTarget.parse({

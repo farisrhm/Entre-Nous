@@ -15,6 +15,7 @@ import '../core/widgets/shared.dart';
 import '../features/auth/presentation/login_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/story/presentation/story_page.dart';
+import '../features/moments/presentation/moments_page.dart';
 import '../features/letters/presentation/letters_page.dart';
 import '../features/surprises/presentation/prepare_surprises_page.dart';
 import '../features/surprises/presentation/surprises_page.dart';
@@ -73,6 +74,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => SignDetailPage(id: state.pathParameters['id']!),
       ),
       GoRoute(path: '/universe/cinema', builder: (_, _) => const CinemaPage()),
+      GoRoute(
+        path: '/universe/moments',
+        builder: (_, _) => const MomentsPage(),
+      ),
       GoRoute(
         path: '/universe/quiz',
         builder: (_, state) {

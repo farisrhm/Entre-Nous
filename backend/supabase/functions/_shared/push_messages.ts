@@ -9,6 +9,16 @@ export function pushMessage(
     ? `d’${name}`
     : `de ${name}`;
   switch (event) {
+    case "moment":
+      return {
+        title: "C’est l’instant de nous 📸",
+        body: `Une photo, maintenant, là où tu es. ${name} reçoit le même signal.`,
+      };
+    case "moment_ready":
+      return {
+        title: "Votre instant est dévoilé",
+        body: `${name} a envoyé sa photo. Découvrez vos deux regards.`,
+      };
     case "quiz_turn":
       return {
         title: "À toi de jouer",

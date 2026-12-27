@@ -73,9 +73,14 @@ class FilmExporter {
     required bool music,
     required bool reduceMotion,
     PrivatePhotoRepository? repository,
+    // Each two consecutive photos share one scene.
+    bool pairs = false,
     required void Function(double, String) progress,
   }) async {
-    FilmTimeline(sources.length);
+    if (pairs && sources.length.isOdd) {
+      throw ArgumentError('Chaque instant réunit deux photos.');
+    }
+    FilmTimeline(pairs ? sources.length ~/ 2 : sources.length);
     final photos = <ui.Image>[];
     FilmScene? scene;
     var started = false;
@@ -110,6 +115,16 @@ class FilmExporter {
         } finally {
           descriptor.dispose();
           buffer.dispose();
+        }
+        // Merge at once: a whole month of full photos must not stay in memory.
+        if (pairs && i.isOdd) {
+          final bottom = photos.removeLast(), top = photos.removeLast();
+          try {
+            photos.add(await pairPhotos(top, bottom));
+          } finally {
+            top.dispose();
+            bottom.dispose();
+          }
         }
       }
       _check();
@@ -194,6 +209,7 @@ class FilmExporter {
 }
 
 /// PCM mono 22050 Hz source; fades are baked into audio for both platforms.
+/// The melody starts again when the film is longer than it.
 Uint8List trimFilmAudio((Uint8List, double) args) {
   final (source, duration) = args;
   final samples = (duration * 22050).round();
@@ -203,13 +219,12 @@ Uint8List trimFilmAudio((Uint8List, double) args) {
   data.setUint32(4, result.length - 8, Endian.little);
   data.setUint32(40, samples * 2, Endian.little);
   final original = ByteData.sublistView(source);
+  final available = (source.length - 44) ~/ 2;
   for (var i = 0; i < samples; i++) {
     final gain =
         (i / (22050 * 1.5)).clamp(0.0, 1.0) *
         ((samples - 1 - i) / (22050 * 2)).clamp(0.0, 1.0);
-    final sample = 44 + i * 2 < source.length
-        ? original.getInt16(44 + i * 2, Endian.little)
-        : 0;
+    final sample = original.getInt16(44 + (i % available) * 2, Endian.little);
     data.setInt16(44 + i * 2, (sample * gain).round(), Endian.little);
   }
   return result;

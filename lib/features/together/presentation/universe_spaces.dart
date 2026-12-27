@@ -21,6 +21,36 @@ class UniverseSpaces extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: 14),
           child: Paper(
+            color: Palette.forest,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(
+                Icons.photo_camera_outlined,
+                color: Palette.gold,
+                size: 30,
+              ),
+              title: Text(
+                'L’instant de nous',
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(color: Palette.ivory),
+              ),
+              subtitle: const Text(
+                'Une heure surprise. Deux regards.',
+                style: TextStyle(color: Palette.ivory, fontSize: 12),
+              ),
+              trailing: const Icon(
+                Icons.arrow_forward,
+                color: Palette.gold,
+                size: 18,
+              ),
+              onTap: () => context.push('/universe/moments'),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Paper(
             child: ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(

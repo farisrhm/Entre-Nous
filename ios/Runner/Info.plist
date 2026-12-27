@@ -24,6 +24,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Prenez votre photo pour « L’instant de nous ».</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Enregistrez le film de vos souvenirs dans votre photothèque.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
