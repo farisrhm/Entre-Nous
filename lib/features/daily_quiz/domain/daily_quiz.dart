@@ -3,6 +3,9 @@ class DailyQuestion {
   final List<String> options;
   final int? correct;
   final String? explanation;
+
+  /// Personne dont parle la question « about » ; l’autre essaie de deviner.
+  final String? subject;
   const DailyQuestion({
     required this.id,
     required this.prompt,
@@ -10,6 +13,7 @@ class DailyQuestion {
     this.kind = 'preference',
     this.correct,
     this.explanation,
+    this.subject,
   });
   factory DailyQuestion.fromJson(Map<String, dynamic> j) => DailyQuestion(
     id: j['id'],
@@ -18,6 +22,7 @@ class DailyQuestion {
     kind: j['kind'],
     correct: j['correct'],
     explanation: j['explanation'],
+    subject: j['subject'],
   );
 }
 
@@ -42,6 +47,18 @@ class QuizParticipant {
   );
 }
 
+/// Qui connaît le mieux l’autre, depuis le début.
+class QuizDuel {
+  final Map<String, int> points;
+  final int guesses, streak;
+  const QuizDuel(this.points, {this.guesses = 0, this.streak = 0});
+  factory QuizDuel.fromJson(Map<String, dynamic> j) => QuizDuel(
+    Map<String, int>.from(j['points'] as Map? ?? const {}),
+    guesses: j['guesses'] ?? 0,
+    streak: j['streak'] ?? 0,
+  );
+}
+
 class DailyQuiz {
   final String day, today, title, id;
   final List<DailyQuestion> questions;
@@ -49,6 +66,11 @@ class DailyQuiz {
   final List<int?> answers;
   final int version;
   final bool submitted, revealed, offline;
+
+  /// Un résultat par question, une fois les deux quiz terminés.
+  final List<bool>? points;
+  final int? score;
+  final QuizDuel? duel;
   const DailyQuiz({
     required this.day,
     required this.today,
@@ -61,6 +83,9 @@ class DailyQuiz {
     this.submitted = false,
     this.revealed = false,
     this.offline = false,
+    this.points,
+    this.score,
+    this.duel,
   });
   factory DailyQuiz.fromJson(Map<String, dynamic> j, {bool offline = false}) =>
       DailyQuiz(
@@ -80,8 +105,13 @@ class DailyQuiz {
         submitted: j['submitted'] == true,
         revealed: j['revealed'] == true,
         offline: offline,
+        points: (j['points'] as List?)?.map((p) => p == true).toList(),
+        score: j['score'],
+        duel: j['duel'] == null
+            ? null
+            : QuizDuel.fromJson(Map<String, dynamic>.from(j['duel'])),
       );
-  int score(QuizParticipant person) {
+  int triviaScore(QuizParticipant person) {
     var n = 0;
     for (var i = 0; i < questions.length; i++) {
       if (questions[i].kind == 'trivia' &&

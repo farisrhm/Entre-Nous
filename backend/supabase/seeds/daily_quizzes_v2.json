@@ -1,0 +1,4242 @@
+[
+ {
+  "id": "v2-01",
+  "position": 1001,
+  "title": "La mauvaise foi",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu as tort, et tu le sais. Tu fais quoi ?",
+    "guess": "{n} a tort, et le sait très bien. Que se passe-t-il ?",
+    "options": [
+     "Je l’admets tout de suite",
+     "Je change de sujet",
+     "Je plaisante pour m’en sortir",
+     "Je défends ma position jusqu’au bout"
+    ],
+    "id": "v2-01-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu as mangé le dernier gâteau. Ta défense ?",
+    "guess": "{n} a mangé le dernier gâteau. Sa défense ?",
+    "options": [
+     "« Quel gâteau ? »",
+     "« Il allait se perdre »",
+     "« Je t’en avais laissé… avant »",
+     "« Oui, et il était délicieux »"
+    ],
+    "id": "v2-01-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton « j’arrive dans cinq minutes » veut dire…",
+    "guess": "Le « j’arrive dans cinq minutes » version {n}, ça veut dire…",
+    "options": [
+     "Cinq minutes, vraiment",
+     "Un bon quart d’heure",
+     "Que je suis encore sous la douche",
+     "Que je n’ai pas encore commencé"
+    ],
+    "id": "v2-01-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Après une dispute, comment sais-tu que c’est fini ?",
+    "guess": "Après une dispute, à quoi voit-on {que} a tourné la page ?",
+    "options": [
+     "Une blague",
+     "Un câlin sans prévenir",
+     "Un vrai « pardon »",
+     "« Tu as mangé ? »"
+    ],
+    "id": "v2-01-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux dit « je t’aime » le plus souvent ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-01-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-02",
+  "position": 1002,
+  "title": "À table",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Un seul plat pour le reste de ta vie ?",
+    "guess": "Un seul plat pour le reste de sa vie : que choisit {n} ?",
+    "options": [
+     "Des pâtes",
+     "Un bon burger",
+     "Un plat de la famille",
+     "Des sushis"
+    ],
+    "id": "v2-02-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Au restaurant, ton plat arrive et le mien a l’air meilleur. Que fais-tu ?",
+    "guess": "Au restaurant, le plat d’en face a l’air meilleur. Que fait {n} ?",
+    "options": [
+     "Je pique dedans sans demander",
+     "Je propose un échange officiel",
+     "Je regrette en silence",
+     "Je jure que le sien est mieux"
+    ],
+    "id": "v2-02-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu craques à 23 h. C’est pour…",
+    "guess": "{n} craque à 23 h. C’est pour…",
+    "options": [
+     "Du chocolat",
+     "Des chips",
+     "Les restes du dîner",
+     "Rien, je dors déjà"
+    ],
+    "id": "v2-02-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton vrai niveau en cuisine ?",
+    "guess": "Le vrai niveau en cuisine, chez {n} ?",
+    "options": [
+     "Chef de maison",
+     "Trois recettes, mais parfaites",
+     "Mode d’emploi obligatoire",
+     "Expert en livraison"
+    ],
+    "id": "v2-02-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "Tu préfères que nous soyons condamnés à…",
+    "options": [
+     "Nous parler uniquement en chantant",
+     "Marcher uniquement à reculons",
+     "Porter la même tenue tous les jours",
+     "Rire à chaque fois qu’on dit « bonjour »"
+    ],
+    "id": "v2-02-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-03",
+  "position": 1003,
+  "title": "Dodo",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ta position officielle pour dormir ?",
+    "guess": "La position officielle {de} pour dormir ?",
+    "options": [
+     "En étoile, tout le lit est à moi",
+     "En boule sur le côté",
+     "Sur le ventre",
+     "Collé-serré"
+    ],
+    "id": "v2-03-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton réveil sonne. Première réaction ?",
+    "guess": "Le réveil sonne. Première réaction chez {n} ?",
+    "options": [
+     "Debout direct",
+     "Encore cinq minutes, trois fois",
+     "Téléphone dans la main",
+     "Négociation avec l’univers"
+    ],
+    "id": "v2-03-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Qu’est-ce qui t’empêche de dormir ?",
+    "guess": "Qu’est-ce qui empêche {n} de dormir ?",
+    "options": [
+     "Penser à demain",
+     "Une vidéo de plus",
+     "La chaleur",
+     "Rien, je m’endors partout"
+    ],
+    "id": "v2-03-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton humeur dans les dix premières minutes de la journée ?",
+    "guess": "L’humeur {de} dans les dix premières minutes de la journée ?",
+    "options": [
+     "Grand soleil",
+     "Silence, s’il vous plaît",
+     "Bavardage immédiat",
+     "En cours de chargement"
+    ],
+    "id": "v2-03-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quel poisson a donné son nom à la famille des Serranidae ?",
+    "options": [
+     "Le saumon",
+     "La sardine",
+     "Le serran",
+     "Le poisson-clown"
+    ],
+    "correct": 2,
+    "explanation": "Le serran, évidemment. Pour vous deux, cette question était cadeau.",
+    "id": "v2-03-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-04",
+  "position": 1004,
+  "title": "Téléphone maison",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "L’application où tu perds le plus de temps ?",
+    "guess": "L’application où {n} perd le plus de temps ?",
+    "options": [
+     "TikTok",
+     "Instagram",
+     "YouTube",
+     "Un jeu"
+    ],
+    "id": "v2-04-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu reçois un vocal de quatre minutes. Que fais-tu ?",
+    "guess": "{n} reçoit un vocal de quatre minutes. Que se passe-t-il ?",
+    "options": [
+     "J’écoute en entier, tout de suite",
+     "J’écoute en accéléré",
+     "Je réponds « j’écoute après »",
+     "Je réponds par un vocal de cinq minutes"
+    ],
+    "id": "v2-04-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Dans ta galerie, on trouve surtout…",
+    "guess": "Dans la galerie {de}, on trouve surtout…",
+    "options": [
+     "Des captures d’écran oubliées",
+     "Des photos de nous",
+     "Des selfies ratés gardés quand même",
+     "Des photos de nourriture"
+    ],
+    "id": "v2-04-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "La batterie passe à 3 %. Que fais-tu ?",
+    "guess": "La batterie {de} passe à 3 %. Réaction ?",
+    "options": [
+     "Je cours vers le chargeur",
+     "Je vis dangereusement",
+     "Je continue ma vidéo",
+     "Ça n’arrive jamais, tout est prévu"
+    ],
+    "id": "v2-04-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux ronfle… selon des sources proches du dossier ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-04-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-05",
+  "position": 1005,
+  "title": "Petites peurs",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "La bestiole qui te fait quitter la pièce ?",
+    "guess": "La bestiole qui fait quitter la pièce à {n} ?",
+    "options": [
+     "L’araignée",
+     "Le cafard",
+     "La guêpe",
+     "Aucune, je gère"
+    ],
+    "id": "v2-05-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Un bruit étrange en pleine nuit. Que fais-tu ?",
+    "guess": "Un bruit étrange en pleine nuit. Que fait {n} ?",
+    "options": [
+     "Je vais voir courageusement",
+     "J’envoie l’autre voir",
+     "Je fais semblant de dormir",
+     "Je n’ai rien entendu du tout"
+    ],
+    "id": "v2-05-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "L’attraction que tu refuses absolument ?",
+    "guess": "À la fête foraine, {n} refuse absolument…",
+    "options": [
+     "La grande montagne russe",
+     "La maison hantée",
+     "La chute libre",
+     "Rien du tout, on fait tout"
+    ],
+    "id": "v2-05-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le plus angoissant dans la vie de tous les jours ?",
+    "guess": "Le plus angoissant dans le quotidien {de} ?",
+    "options": [
+     "Un appel d’un numéro inconnu",
+     "Un « il faut qu’on parle »",
+     "Arriver en retard",
+     "Avoir perdu ses clés"
+    ],
+    "id": "v2-05-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On doit ouvrir un commerce demain. Ce sera…",
+    "options": [
+     "Un restaurant où tout est servi au lit",
+     "Un cinéma avec des canapés",
+     "Une école de sieste",
+     "Une boutique qui vend uniquement des surprises"
+    ],
+    "id": "v2-05-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-06",
+  "position": 1006,
+  "title": "Argent de poche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "On te donne 500 € à dépenser aujourd’hui. Ça part dans…",
+    "guess": "{n} doit dépenser 500 € aujourd’hui. Ça part dans…",
+    "options": [
+     "Des vêtements",
+     "Un week-end",
+     "De la technologie",
+     "Des cadeaux pour les autres"
+    ],
+    "id": "v2-06-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton achat inutile typique ?",
+    "guess": "L’achat inutile typique {de} ?",
+    "options": [
+     "Un vêtement jamais porté",
+     "Un gadget génial cinq minutes",
+     "Une déco de plus",
+     "De la nourriture en trop"
+    ],
+    "id": "v2-06-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Devant un prix trop élevé, que fais-tu ?",
+    "guess": "Devant un prix trop élevé, que fait {n} ?",
+    "options": [
+     "Je le repose sans regret",
+     "J’y pense pendant une semaine",
+     "Je l’achète et je parle d’investissement",
+     "Je cherche un code promo pendant une heure"
+    ],
+    "id": "v2-06-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Au supermarché avec une liste, tu reviens avec…",
+    "guess": "{n} va au supermarché avec une liste. Le retour ?",
+    "options": [
+     "La liste, exactement",
+     "La liste et douze autres choses",
+     "Tout sauf l’essentiel",
+     "La liste est restée à la maison"
+    ],
+    "id": "v2-06-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Combien de cœurs possède une pieuvre ?",
+    "options": [
+     "Un",
+     "Trois",
+     "Huit",
+     "Aucun"
+    ],
+    "correct": 1,
+    "explanation": "Trois : deux pour les branchies, un pour le reste du corps. De quoi aimer très fort.",
+    "id": "v2-06-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-07",
+  "position": 1007,
+  "title": "Loin l’un de l’autre",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Quand je te manque, ton premier réflexe ?",
+    "guess": "Le manque se fait sentir. Premier réflexe {de} ?",
+    "options": [
+     "Appeler",
+     "Regarder nos photos",
+     "Relire nos messages",
+     "Faire comme si tout allait bien"
+    ],
+    "id": "v2-07-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le meilleur moment de nos appels ?",
+    "guess": "Pour {n}, le meilleur moment de nos appels, c’est…",
+    "options": [
+     "Les premières secondes",
+     "Les fous rires",
+     "Les silences où on reste là",
+     "Quand personne ne veut raccrocher"
+    ],
+    "id": "v2-07-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "La première chose que tu fais quand on se retrouve ?",
+    "guess": "La première chose que fait {n} à nos retrouvailles ?",
+    "options": [
+     "Un câlin interminable",
+     "Raconter tout d’un coup",
+     "Regarder sans rien dire",
+     "Demander ce qu’on mange"
+    ],
+    "id": "v2-07-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ce qui te manque le plus à distance ?",
+    "guess": "Ce qui manque le plus à {n} à distance ?",
+    "options": [
+     "Les câlins",
+     "Les repas ensemble",
+     "Ne rien faire à deux",
+     "Les bêtises sur le moment"
+    ],
+    "id": "v2-07-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux survivrait le plus longtemps sur une île déserte ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-07-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-08",
+  "position": 1008,
+  "title": "Le jour J",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le 23 janvier, tu vas craquer à quel moment ?",
+    "guess": "Le 23 janvier, à quel moment {n} va craquer ?",
+    "options": [
+     "Pendant les préparatifs",
+     "Au premier regard",
+     "Au moment du oui",
+     "Jamais, promis (on verra)"
+    ],
+    "id": "v2-08-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton plus grand stress pour ce jour-là ?",
+    "guess": "Le plus grand stress {de} pour ce jour-là ?",
+    "options": [
+     "Pleurer devant tout le monde",
+     "Un retard",
+     "Oublier quelque chose",
+     "Que ça passe trop vite"
+    ],
+    "id": "v2-08-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Sur la piste, tu seras…",
+    "guess": "Sur la piste de danse, {n} sera…",
+    "options": [
+     "Au centre, du début à la fin",
+     "Là pour les chansons connues",
+     "Vers le buffet",
+     "En train de filmer les autres"
+    ],
+    "id": "v2-08-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le moment que tu attends le plus ?",
+    "guess": "Le moment {que} attend le plus ?",
+    "options": [
+     "Te voir arriver",
+     "Dire oui",
+     "La fête avec nos familles",
+     "Se retrouver enfin tous les deux"
+    ],
+    "id": "v2-08-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On participe à une émission. Laquelle ?",
+    "options": [
+     "Un concours de cuisine",
+     "Une aventure sur une île",
+     "Un jeu de culture générale",
+     "Un concours de danse"
+    ],
+    "id": "v2-08-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-09",
+  "position": 1009,
+  "title": "En voiture",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "En voiture, ton rôle naturel ?",
+    "guess": "En voiture, le rôle naturel {de} ?",
+    "options": [
+     "Au volant",
+     "DJ officiel",
+     "Copilote qui commente tout",
+     "Je dors au bout de dix minutes"
+    ],
+    "id": "v2-09-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "On est perdus. Que fais-tu ?",
+    "guess": "On est perdus. Que fait {n} ?",
+    "options": [
+     "Je fais confiance au GPS",
+     "Je demande à quelqu’un",
+     "Je jure connaître le chemin",
+     "Je trouve que c’est une belle balade"
+    ],
+    "id": "v2-09-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ta chanson de route, c’est…",
+    "guess": "Pour la route, {n} met…",
+    "options": [
+     "Un classique à hurler",
+     "Du rap",
+     "Une chanson d’amour",
+     "Une chanson dont on ne connaît que le refrain"
+    ],
+    "id": "v2-09-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Il reste trois heures de route. Tu réclames quoi ?",
+    "guess": "Trois heures de route. {n} réclame quoi ?",
+    "options": [
+     "Une pause toilettes",
+     "À manger",
+     "De la musique",
+     "Rien, arrivons vite"
+    ],
+    "id": "v2-09-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quel animal fait des crottes en forme de cube ?",
+    "options": [
+     "Le wombat",
+     "Le koala",
+     "Le lama",
+     "Le castor"
+    ],
+    "correct": 0,
+    "explanation": "Le wombat, en Australie. Ses crottes cubiques ne roulent pas quand il marque son territoire.",
+    "id": "v2-09-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-10",
+  "position": 1010,
+  "title": "Si on était dans un film",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Dans un film d’horreur, que fais-tu ?",
+    "guess": "Dans un film d’horreur, que fait {n} ?",
+    "options": [
+     "Je disparais dans les dix premières minutes",
+     "Je survis jusqu’au bout",
+     "J’ouvre la porte interdite",
+     "J’ai déjà quitté la maison en courant"
+    ],
+    "id": "v2-10-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton rôle dans un film de braquage ?",
+    "guess": "Le rôle {de} dans un film de braquage ?",
+    "options": [
+     "Le cerveau",
+     "Le chauffeur",
+     "Le beau parleur",
+     "Celui qui déclenche l’alarme"
+    ],
+    "id": "v2-10-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Pendant un film, tu es du genre à…",
+    "guess": "Pendant un film, {n} est du genre à…",
+    "options": [
+     "Deviner la fin à voix haute",
+     "Poser des questions",
+     "Dormir",
+     "Exiger le silence total"
+    ],
+    "id": "v2-10-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le genre qui te fait lever du canapé pour fuir ?",
+    "guess": "Le genre de film {que} fuit ?",
+    "options": [
+     "L’horreur",
+     "La romance trop sucrée",
+     "Le documentaire de trois heures",
+     "La comédie musicale"
+    ],
+    "id": "v2-10-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux est le plus têtu ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-10-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-11",
+  "position": 1011,
+  "title": "Le grand ménage",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "La tâche que tu détestes le plus ?",
+    "guess": "La tâche {que} déteste le plus ?",
+    "options": [
+     "La vaisselle",
+     "Le repassage",
+     "Les toilettes",
+     "Plier le linge"
+    ],
+    "id": "v2-11-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Des invités arrivent dans dix minutes. Que fais-tu ?",
+    "guess": "Des invités arrivent dans dix minutes. Que fait {n} ?",
+    "options": [
+     "Je cache tout dans un placard",
+     "Je passe l’aspirateur en courant",
+     "Je m’occupe seulement de ma tenue",
+     "Tout est prêt depuis hier"
+    ],
+    "id": "v2-11-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ta chaise à vêtements ?",
+    "guess": "La fameuse chaise à vêtements, chez {n} ?",
+    "options": [
+     "Elle n’existe pas",
+     "Raisonnable",
+     "Une montagne",
+     "Il y en a plusieurs"
+    ],
+    "id": "v2-11-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Quand tu dis « j’ai rangé », ça veut dire…",
+    "guess": "Quand {n} dit « j’ai rangé », ça veut dire…",
+    "options": [
+     "Tout est impeccable",
+     "Le visible est impeccable",
+     "J’ai fait des piles",
+     "J’ai fermé la porte"
+    ],
+    "id": "v2-11-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On se transforme en animaux pour un week-end. Nous serions…",
+    "options": [
+     "Deux loutres",
+     "Deux chats",
+     "Deux dauphins",
+     "Deux perroquets"
+    ],
+    "id": "v2-11-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-12",
+  "position": 1012,
+  "title": "Super-pouvoirs",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Un super-pouvoir, un seul ?",
+    "guess": "Le super-pouvoir que choisit {n} ?",
+    "options": [
+     "Se téléporter",
+     "Lire dans les pensées",
+     "Arrêter le temps",
+     "Devenir invisible"
+    ],
+    "id": "v2-12-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton super-pouvoir dans la vraie vie ?",
+    "guess": "Le super-pouvoir {de} dans la vraie vie ?",
+    "options": [
+     "Faire rire",
+     "Rassurer",
+     "Tout organiser",
+     "Retrouver ce qui est perdu"
+    ],
+    "id": "v2-12-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton point faible de super-héros ?",
+    "guess": "Le point faible {de} en super-héros ?",
+    "options": [
+     "La faim",
+     "Le sommeil",
+     "Un compliment",
+     "Un animal trop mignon"
+    ],
+    "id": "v2-12-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Une journée dans la peau de l’autre. Tu commences par…",
+    "guess": "{n} passe une journée dans la peau de l’autre. Ça commence par…",
+    "options": [
+     "Se regarder dans le miroir",
+     "Lire tous les messages",
+     "Appeler la famille",
+     "Faire la sieste"
+    ],
+    "id": "v2-12-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Pour un botaniste, lequel de ces fruits est une baie ?",
+    "options": [
+     "La fraise",
+     "La framboise",
+     "La cerise",
+     "La banane"
+    ],
+    "correct": 3,
+    "explanation": "La banane est une baie, mais pas la fraise. Les botanistes aiment semer le doute.",
+    "id": "v2-12-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-13",
+  "position": 1013,
+  "title": "Les compliments",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le compliment qui te fait fondre ?",
+    "guess": "Le compliment qui fait fondre {n} ?",
+    "options": [
+     "« Tu es magnifique »",
+     "« Tu me fais trop rire »",
+     "« Je suis fier de toi »",
+     "« Avec toi, je suis bien »"
+    ],
+    "id": "v2-13-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "On te fait un compliment. Que fais-tu ?",
+    "guess": "On fait un compliment à {n}. Réaction ?",
+    "options": [
+     "Je dis merci, simplement",
+     "Je rougis",
+     "Je réponds par une blague",
+     "J’en redemande"
+    ],
+    "id": "v2-13-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ce que tu préfères chez toi, sans fausse modestie ?",
+    "guess": "Sans fausse modestie, {n} préfère chez soi…",
+    "options": [
+     "Mon sourire",
+     "Mon humour",
+     "Mon grand cœur",
+     "Mon style"
+    ],
+    "id": "v2-13-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ce qu’on ne remarque pas assez chez toi ?",
+    "guess": "Ce que les autres ne remarquent pas assez chez {n} ?",
+    "options": [
+     "Mes efforts",
+     "Ma sensibilité",
+     "Mon humour discret",
+     "Ma patience"
+    ],
+    "id": "v2-13-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux met le plus de temps à se préparer ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-13-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-14",
+  "position": 1014,
+  "title": "Vacances",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ta valise, la veille du départ ?",
+    "guess": "La valise {de}, la veille du départ ?",
+    "options": [
+     "Bouclée depuis trois jours",
+     "Ouverte par terre",
+     "Pas encore commencée",
+     "Fermée en s’asseyant dessus"
+    ],
+    "id": "v2-14-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "À la plage, tu es plutôt…",
+    "guess": "À la plage, {n}, c’est plutôt…",
+    "options": [
+     "Dans l’eau tout le temps",
+     "Sur la serviette, ne pas déranger",
+     "En chasse d’une glace",
+     "À l’ombre avec de la crème partout"
+    ],
+    "id": "v2-14-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "En voyage, ton cauchemar ?",
+    "guess": "En voyage, le cauchemar {de} ?",
+    "options": [
+     "Se lever à l’aube",
+     "Un hôtel décevant",
+     "Marcher des heures",
+     "Mal manger"
+    ],
+    "id": "v2-14-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu rapportes quoi de vacances ?",
+    "guess": "{n} rapporte quoi de vacances ?",
+    "options": [
+     "Mille photos",
+     "Des spécialités à manger",
+     "Un magnet, évidemment",
+     "Un coup de soleil"
+    ],
+    "id": "v2-14-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On nous offre un moyen de transport absurde. On prend…",
+    "options": [
+     "Une montgolfière",
+     "Un tandem",
+     "Deux chameaux",
+     "Un sous-marin"
+    ],
+    "id": "v2-14-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-15",
+  "position": 1015,
+  "title": "Avant nous",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Enfant, tu étais plutôt…",
+    "guess": "Enfant, {n}, c’était plutôt…",
+    "options": [
+     "Un petit ange",
+     "Une tornade",
+     "Dans la lune",
+     "Le clown de la famille"
+    ],
+    "id": "v2-15-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "À l’école, sur ton bulletin, on lisait…",
+    "guess": "À l’école, sur le bulletin {de}, on lisait…",
+    "options": [
+     "« Très bon élément »",
+     "« Bavardages »",
+     "« Peut mieux faire »",
+     "« Dans les nuages »"
+    ],
+    "id": "v2-15-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ta bêtise d’enfant préférée ?",
+    "guess": "La bêtise d’enfant qui ressemble à {n} ?",
+    "options": [
+     "Accuser quelqu’un d’autre",
+     "Manger en cachette",
+     "Casser puis cacher",
+     "Se couper les cheveux"
+    ],
+    "id": "v2-15-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton métier de rêve à huit ans ?",
+    "guess": "Le métier de rêve {de} à huit ans ?",
+    "options": [
+     "Star",
+     "Médecin ou vétérinaire",
+     "Sportif de haut niveau",
+     "Un métier qui n’existe pas"
+    ],
+    "id": "v2-15-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quelle planète a un jour plus long que son année ?",
+    "options": [
+     "Mars",
+     "Vénus",
+     "Jupiter",
+     "Neptune"
+    ],
+    "correct": 1,
+    "explanation": "Vénus tourne si lentement sur elle-même qu’elle a le temps de faire le tour du Soleil avant.",
+    "id": "v2-15-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-16",
+  "position": 1016,
+  "title": "Premier regard",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ce qui t’a plu en premier chez moi ?",
+    "guess": "Ce qui a plu en premier à {n} ?",
+    "options": [
+     "Le sourire",
+     "Le regard",
+     "L’humour",
+     "La voix"
+    ],
+    "id": "v2-16-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Avant notre premier rendez-vous, tu étais…",
+    "guess": "Avant notre premier rendez-vous, {n}, c’était…",
+    "options": [
+     "En panique totale",
+     "Calme en apparence",
+     "En confiance totale",
+     "Devant le miroir depuis une heure"
+    ],
+    "id": "v2-16-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu as su que c’était sérieux…",
+    "guess": "{n} a su que c’était sérieux…",
+    "options": [
+     "Dès le premier jour",
+     "Après quelques semaines",
+     "Pendant une absence",
+     "Un jour banal, comme ça"
+    ],
+    "id": "v2-16-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Quand tu parles de moi à tes proches, tu dis surtout…",
+    "guess": "Quand {n} parle de l’autre à ses proches, c’est surtout pour…",
+    "options": [
+     "Raconter une bêtise",
+     "Se vanter un peu",
+     "Montrer des photos",
+     "Sourire sans rien dire"
+    ],
+    "id": "v2-16-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux pleure le plus devant un film ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-16-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-17",
+  "position": 1017,
+  "title": "Loin l’un de l’autre : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Quand je te manque, ton premier réflexe ?",
+    "guess": "Le manque se fait sentir. Premier réflexe {de} ?",
+    "options": [
+     "Appeler",
+     "Regarder nos photos",
+     "Relire nos messages",
+     "Faire comme si tout allait bien"
+    ],
+    "id": "v2-17-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le meilleur moment de nos appels ?",
+    "guess": "Pour {n}, le meilleur moment de nos appels, c’est…",
+    "options": [
+     "Les premières secondes",
+     "Les fous rires",
+     "Les silences où on reste là",
+     "Quand personne ne veut raccrocher"
+    ],
+    "id": "v2-17-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "La première chose que tu fais quand on se retrouve ?",
+    "guess": "La première chose que fait {n} à nos retrouvailles ?",
+    "options": [
+     "Un câlin interminable",
+     "Raconter tout d’un coup",
+     "Regarder sans rien dire",
+     "Demander ce qu’on mange"
+    ],
+    "id": "v2-17-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ce qui te manque le plus à distance ?",
+    "guess": "Ce qui manque le plus à {n} à distance ?",
+    "options": [
+     "Les câlins",
+     "Les repas ensemble",
+     "Ne rien faire à deux",
+     "Les bêtises sur le moment"
+    ],
+    "id": "v2-17-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "Notre couple a droit à une statue. On pose comment ?",
+    "options": [
+     "En plein fou rire",
+     "Main dans la main",
+     "Pendant une acrobatie ratée",
+     "En train de choisir quoi manger"
+    ],
+    "id": "v2-17-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-18",
+  "position": 1018,
+  "title": "Jaloux, moi ?",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Jalousie, tu te donnes combien ?",
+    "guess": "Niveau de jalousie {de}, version officielle ?",
+    "options": [
+     "Zéro",
+     "Un tout petit peu",
+     "C’est de la vigilance",
+     "On évite la question"
+    ],
+    "id": "v2-18-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu boudes. Comment on le sait ?",
+    "guess": "{n} boude. Comment on le sait ?",
+    "options": [
+     "Réponses en un mot",
+     "Grand silence",
+     "« Non non, rien »",
+     "Je ne boude jamais"
+    ],
+    "id": "v2-18-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Pour te faire arrêter de bouder ?",
+    "guess": "Pour {que} arrête de bouder ?",
+    "options": [
+     "Me faire rire",
+     "Un câlin",
+     "De la nourriture",
+     "Le temps, seulement le temps"
+    ],
+    "id": "v2-18-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Mon téléphone vibre et je souris. Que fais-tu ?",
+    "guess": "L’autre sourit devant son téléphone. Que fait {n} ?",
+    "options": [
+     "Je demande qui c’est",
+     "Je regarde très discrètement",
+     "Je n’ai rien remarqué",
+     "Je souris aussi pour savoir"
+    ],
+    "id": "v2-18-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quel aliment peut se conserver presque indéfiniment ?",
+    "options": [
+     "Le beurre",
+     "Le pain",
+     "Le miel",
+     "Le yaourt"
+    ],
+    "correct": 2,
+    "explanation": "Bien fermé, le miel se garde des années : trop sucré et trop peu humide pour les microbes.",
+    "id": "v2-18-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-19",
+  "position": 1019,
+  "title": "Zéro talent",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Au karaoké, que fais-tu ?",
+    "guess": "Au karaoké, que fait {n} ?",
+    "options": [
+     "Je prends le micro et je le garde",
+     "Je chante faux avec fierté",
+     "J’applaudis les autres",
+     "J’ai soudain mal à la gorge"
+    ],
+    "id": "v2-19-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le sport où tu serais une catastrophe ?",
+    "guess": "Le sport où {n} serait une catastrophe ?",
+    "options": [
+     "La danse classique",
+     "Le football",
+     "Le patinage",
+     "L’escalade"
+    ],
+    "id": "v2-19-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Monter un meuble en kit : que fais-tu ?",
+    "guess": "Monter un meuble en kit : que fait {n} ?",
+    "options": [
+     "Je suis la notice à la lettre",
+     "J’ignore la notice",
+     "Je supervise",
+     "Je finis avec quatre vis en trop"
+    ],
+    "id": "v2-19-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton dessin d’un cheval ressemblerait à…",
+    "guess": "Un cheval dessiné par {n} ressemblerait à…",
+    "options": [
+     "Un cheval, un vrai",
+     "Un chien",
+     "Une table avec une tête",
+     "Une œuvre incomprise"
+    ],
+    "id": "v2-19-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux s’excuse en premier ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-19-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-20",
+  "position": 1020,
+  "title": "Le jour J : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le 23 janvier, tu vas craquer à quel moment ?",
+    "guess": "Le 23 janvier, à quel moment {n} va craquer ?",
+    "options": [
+     "Pendant les préparatifs",
+     "Au premier regard",
+     "Au moment du oui",
+     "Jamais, promis (on verra)"
+    ],
+    "id": "v2-20-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton plus grand stress pour ce jour-là ?",
+    "guess": "Le plus grand stress {de} pour ce jour-là ?",
+    "options": [
+     "Pleurer devant tout le monde",
+     "Un retard",
+     "Oublier quelque chose",
+     "Que ça passe trop vite"
+    ],
+    "id": "v2-20-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Sur la piste, tu seras…",
+    "guess": "Sur la piste de danse, {n} sera…",
+    "options": [
+     "Au centre, du début à la fin",
+     "Là pour les chansons connues",
+     "Vers le buffet",
+     "En train de filmer les autres"
+    ],
+    "id": "v2-20-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le moment que tu attends le plus ?",
+    "guess": "Le moment {que} attend le plus ?",
+    "options": [
+     "Te voir arriver",
+     "Dire oui",
+     "La fête avec nos familles",
+     "Se retrouver enfin tous les deux"
+    ],
+    "id": "v2-20-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On écrit nos mémoires. Le titre ?",
+    "options": [
+     "« Cinq minutes, j’arrive »",
+     "« C’est toi qui as commencé »",
+     "« Allô ? Tu m’entends ? »",
+     "« Et ils mangèrent beaucoup »"
+    ],
+    "id": "v2-20-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-21",
+  "position": 1021,
+  "title": "Chez nous",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le coin de la maison qui sera à toi ?",
+    "guess": "Chez nous, le coin qui appartiendra à {n} ?",
+    "options": [
+     "Le canapé",
+     "La cuisine",
+     "Le lit",
+     "La salle de bain"
+    ],
+    "id": "v2-21-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "La température idéale à la maison ?",
+    "guess": "La température idéale pour {n} ?",
+    "options": [
+     "Il fait froid, monte le chauffage",
+     "Fenêtre ouverte, même en hiver",
+     "Parfaite, ne touche à rien",
+     "Froid dehors, plaid dedans"
+    ],
+    "id": "v2-21-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le compagnon que tu ramènerais à la maison ?",
+    "guess": "Le compagnon {que} ramènerait à la maison ?",
+    "options": [
+     "Un chat",
+     "Un chien",
+     "Un aquarium",
+     "Une plante, et encore"
+    ],
+    "id": "v2-21-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Dimanche matin chez nous, tu es…",
+    "guess": "Dimanche matin chez nous, {n} est…",
+    "options": [
+     "En cuisine",
+     "Encore au lit",
+     "En train de prévoir la journée",
+     "Devant une série"
+    ],
+    "id": "v2-21-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Sous sa fourrure, de quelle couleur est la peau de l’ours polaire ?",
+    "options": [
+     "Blanche",
+     "Rose",
+     "Grise",
+     "Noire"
+    ],
+    "correct": 3,
+    "explanation": "Noire ! Et ses poils ne sont pas vraiment blancs : ils sont translucides.",
+    "id": "v2-21-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-22",
+  "position": 1022,
+  "title": "Au travail",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "En réunion, que fais-tu ?",
+    "guess": "En réunion, que fait {n} ?",
+    "options": [
+     "Je note tout",
+     "Je hoche la tête en pensant au déjeuner",
+     "Je parle en premier",
+     "Je dessine dans la marge"
+    ],
+    "id": "v2-22-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Un gros dossier à rendre. Que fais-tu ?",
+    "guess": "Un gros dossier à rendre. Que fait {n} ?",
+    "options": [
+     "Je m’y mets tout de suite",
+     "J’attends la dernière nuit",
+     "Je fais une belle liste",
+     "Je range d’abord toute la maison"
+    ],
+    "id": "v2-22-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ce qui t’agace le plus chez un collègue ?",
+    "guess": "Le collègue qui agace le plus {n} ?",
+    "options": [
+     "Celui qui mâche fort",
+     "Celui qui se plaint",
+     "Celui qui copie",
+     "Celui qui parle trop le matin"
+    ],
+    "id": "v2-22-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu gagnes au loto. Le lendemain, que fais-tu ?",
+    "guess": "{n} gagne au loto. Le lendemain ?",
+    "options": [
+     "Je démissionne en musique",
+     "Je retourne travailler, l’air de rien",
+     "J’appelle toute la famille",
+     "Je suis déjà dans un avion"
+    ],
+    "id": "v2-22-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux ferait le meilleur espion ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-22-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-23",
+  "position": 1023,
+  "title": "Les petits secrets",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu sais garder un secret ?",
+    "guess": "{n} garde un secret…",
+    "options": [
+     "Comme une tombe",
+     "Sauf pour toi",
+     "Jusqu’au lendemain",
+     "Quel secret ?"
+    ],
+    "id": "v2-23-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "On te prépare une surprise. Que se passe-t-il ?",
+    "guess": "Une surprise se prépare pour {n}. Que se passe-t-il ?",
+    "options": [
+     "Je ne vois rien venir",
+     "Je devine tout",
+     "Je fais semblant de ne pas savoir",
+     "Je mène l’enquête"
+    ],
+    "id": "v2-23-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton petit mensonge le plus fréquent ?",
+    "guess": "Le petit mensonge le plus fréquent {de} ?",
+    "options": [
+     "« J’arrive »",
+     "« Ça va »",
+     "« Je n’ai pas dormi »",
+     "« C’était en promo »"
+    ],
+    "id": "v2-23-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "La chose que tu fais seulement quand personne ne regarde ?",
+    "guess": "Ce {que} fait seulement quand personne ne regarde ?",
+    "options": [
+     "Danser",
+     "Chanter à fond",
+     "Parler dans le vide",
+     "Manger à même le paquet"
+    ],
+    "id": "v2-23-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On doit fuir ce soir avec un seul sac. On met d’abord…",
+    "options": [
+     "À manger",
+     "Les chargeurs",
+     "Des vêtements chauds",
+     "Nos photos"
+    ],
+    "id": "v2-23-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-24",
+  "position": 1024,
+  "title": "Fin du monde",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Attaque de zombies. Ton rôle ?",
+    "guess": "Attaque de zombies. Le rôle {de} ?",
+    "options": [
+     "Chef du groupe",
+     "Responsable des provisions",
+     "Première victime",
+     "Ami des zombies"
+    ],
+    "id": "v2-24-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu emportes un seul objet sur une île déserte ?",
+    "guess": "Un seul objet sur une île déserte : {n} prend…",
+    "options": [
+     "Un couteau",
+     "Un oreiller",
+     "Une réserve de nourriture",
+     "Un téléphone, sans réseau"
+    ],
+    "id": "v2-24-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Coupure de courant toute la soirée. Que fais-tu ?",
+    "guess": "Coupure de courant toute la soirée. Que fait {n} ?",
+    "options": [
+     "J’allume des bougies, quelle chance",
+     "Je dors à 20 h",
+     "Je vérifie ma batterie toutes les minutes",
+     "Je raconte des histoires qui font peur"
+    ],
+    "id": "v2-24-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Combien de jours tiendrais-tu sans téléphone ?",
+    "guess": "Combien de temps {n} tiendrait sans téléphone ?",
+    "options": [
+     "Une semaine, facile",
+     "Deux jours",
+     "Une journée",
+     "Vingt minutes"
+    ],
+    "id": "v2-24-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Que fait la tour Eiffel quand il fait très chaud ?",
+    "options": [
+     "Elle grandit de quelques centimètres",
+     "Elle change de couleur",
+     "Elle rétrécit",
+     "Rien du tout"
+    ],
+    "correct": 0,
+    "explanation": "Le métal se dilate avec la chaleur, et la dame de fer prend quelques centimètres.",
+    "id": "v2-24-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-25",
+  "position": 1025,
+  "title": "Style",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Pour t’habiller le matin, il te faut…",
+    "guess": "Pour s’habiller le matin, il faut à {n}…",
+    "options": [
+     "Deux minutes",
+     "Un quart d’heure",
+     "Trois tenues essayées",
+     "Une tenue choisie la veille"
+    ],
+    "id": "v2-25-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Devant un miroir, que fais-tu ?",
+    "guess": "Devant un miroir, que fait {n} ?",
+    "options": [
+     "Je me souris",
+     "Je remets mes cheveux ou ma barbe en place",
+     "Je prends une photo",
+     "Je passe sans regarder"
+    ],
+    "id": "v2-25-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "La tenue où tu te sens le mieux ?",
+    "guess": "La tenue où {n} se sent le mieux ?",
+    "options": [
+     "Jogging et sweat",
+     "Une tenue de grande soirée",
+     "Jean et baskets",
+     "Pyjama, sans hésiter"
+    ],
+    "id": "v2-25-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Si je porte quelque chose d’affreux, que fais-tu ?",
+    "guess": "L’autre porte quelque chose d’affreux. Que fait {n} ?",
+    "options": [
+     "Je le dis franchement",
+     "Je demande « tu vas sortir comme ça ? »",
+     "Je mens avec amour",
+     "Je le fais disparaître du placard"
+    ],
+    "id": "v2-25-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux perd toujours ses affaires ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-25-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-26",
+  "position": 1026,
+  "title": "Les invités",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "À une fête, on te trouve…",
+    "guess": "À une fête, on trouve {n}…",
+    "options": [
+     "Sur la piste",
+     "Près du buffet",
+     "Dans une grande discussion",
+     "Sur le départ"
+    ],
+    "id": "v2-26-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Quelqu’un arrive chez toi sans prévenir. Réaction ?",
+    "guess": "Quelqu’un arrive sans prévenir chez {n}. Réaction ?",
+    "options": [
+     "Quelle joie, entre !",
+     "Sourire dehors, panique dedans",
+     "Je n’ouvre pas",
+     "Je lance un repas pour dix"
+    ],
+    "id": "v2-26-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu veux rentrer. Ton signal secret ?",
+    "guess": "{n} veut rentrer d’une soirée. Quel signal ?",
+    "options": [
+     "Un regard insistant",
+     "« Bon… »",
+     "Le manteau déjà sur le dos",
+     "Aucun signal, je pars"
+    ],
+    "id": "v2-26-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "On te demande un discours improvisé. Ça donne…",
+    "guess": "On demande à {n} un discours improvisé. Ça donne…",
+    "options": [
+     "Un triomphe",
+     "Deux phrases et un merci",
+     "Des larmes",
+     "Une fuite discrète"
+    ],
+    "id": "v2-26-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On gagne une heure de plus par jour. On en fait quoi ?",
+    "options": [
+     "On dort",
+     "On s’appelle plus longtemps",
+     "On sort",
+     "On ne fait rien, enfin"
+    ],
+    "id": "v2-26-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-27",
+  "position": 1027,
+  "title": "Doudou",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton geste tendre préféré ?",
+    "guess": "Le geste tendre préféré {de} ?",
+    "options": [
+     "Se tenir la main",
+     "Un bisou sur le front",
+     "Un câlin par surprise",
+     "Une main dans les cheveux"
+    ],
+    "id": "v2-27-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu es malade. Tu deviens…",
+    "guess": "{n} tombe malade. Ça donne…",
+    "options": [
+     "Un mourant, au moins",
+     "Un héros silencieux",
+     "Un bébé",
+     "Un médecin qui se soigne tout seul"
+    ],
+    "id": "v2-27-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Pour te consoler, il faut…",
+    "guess": "Pour consoler {n}, il faut…",
+    "options": [
+     "M’écouter",
+     "Me changer les idées",
+     "Me prendre dans tes bras",
+     "Me laisser un peu tranquille"
+    ],
+    "id": "v2-27-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le surnom que tu préfères entendre ?",
+    "guess": "Le surnom {que} préfère entendre ?",
+    "options": [
+     "Mon amour",
+     "Bébé",
+     "Mon cœur",
+     "Un surnom ridicule rien qu’à nous"
+    ],
+    "id": "v2-27-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Que font parfois les loutres de mer pour ne pas se perdre en dormant ?",
+    "options": [
+     "Elles chantent",
+     "Elles se tiennent par la patte",
+     "Elles dorment à tour de rôle",
+     "Elles s’attachent aux bateaux"
+    ],
+    "correct": 1,
+    "explanation": "Elles flottent parfois patte dans la patte. Le meilleur remède connu contre la distance.",
+    "id": "v2-27-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-28",
+  "position": 1028,
+  "title": "Compétition",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu perds à un jeu. Que fais-tu ?",
+    "guess": "{n} perd à un jeu. Réaction ?",
+    "options": [
+     "Je félicite avec le sourire",
+     "Je demande la revanche",
+     "J’accuse les règles",
+     "Je range le jeu pour toujours"
+    ],
+    "id": "v2-28-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Pour gagner, tu serais capable de…",
+    "guess": "Pour gagner, {n} serait capable de…",
+    "options": [
+     "Distraire l’adversaire",
+     "Tricher un tout petit peu",
+     "Lire les règles en entier",
+     "Laisser gagner l’autre"
+    ],
+    "id": "v2-28-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le jeu où tu es imbattable ?",
+    "guess": "Le jeu où {n} se croit imbattable ?",
+    "options": [
+     "Un jeu vidéo",
+     "Un jeu de cartes",
+     "Un quiz",
+     "Pierre-feuille-ciseaux"
+    ],
+    "id": "v2-28-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu gagnes. Ta célébration ?",
+    "guess": "{n} gagne. La célébration ?",
+    "options": [
+     "Une petite danse",
+     "Un discours",
+     "Une modestie très fausse",
+     "Un rappel toutes les heures"
+    ],
+    "id": "v2-28-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux raconte le mieux les histoires ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-28-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-29",
+  "position": 1029,
+  "title": "Dans dix ans",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Dans dix ans, un samedi soir, on est…",
+    "guess": "Dans dix ans, {n} nous imagine un samedi soir…",
+    "options": [
+     "Au restaurant, tous les deux",
+     "À la maison, entourés d’enfants",
+     "À l’autre bout du monde",
+     "Au lit à 21 h"
+    ],
+    "id": "v2-29-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "En vieillissant, tu deviendras…",
+    "guess": "En vieillissant, {n} deviendra…",
+    "options": [
+     "La personne qui raconte des histoires",
+     "La personne qui râle",
+     "La personne qui danse aux mariages",
+     "La personne qui nourrit tout le monde"
+    ],
+    "id": "v2-29-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ce que tu veux qu’on garde toujours ?",
+    "guess": "Ce {que} veut qu’on garde toujours ?",
+    "options": [
+     "Nos fous rires",
+     "Nos longues discussions",
+     "Nos rendez-vous",
+     "Nos petites attentions"
+    ],
+    "id": "v2-29-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ta plus grande envie pour nous deux ?",
+    "guess": "La plus grande envie {de} pour nous deux ?",
+    "options": [
+     "Voyager loin",
+     "Construire notre maison",
+     "Fonder une famille",
+     "Lancer un projet ensemble"
+    ],
+    "id": "v2-29-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "Notre maison a une pièce secrète. Dedans, il y a…",
+    "options": [
+     "Une salle de cinéma",
+     "Un garde-manger géant",
+     "Une salle de jeux",
+     "Un spa"
+    ],
+    "id": "v2-29-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-30",
+  "position": 1030,
+  "title": "Choix impossibles",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu ne pourrais jamais te passer…",
+    "guess": "{n} ne pourrait jamais se passer…",
+    "options": [
+     "De musique",
+     "De sucre",
+     "De douche chaude",
+     "De réseau"
+    ],
+    "id": "v2-30-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu supprimes une saison. Laquelle ?",
+    "guess": "{n} peut supprimer une saison. Laquelle ?",
+    "options": [
+     "Le printemps et ses allergies",
+     "L’été et sa canicule",
+     "L’automne et sa pluie",
+     "L’hiver et son froid"
+    ],
+    "id": "v2-30-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Une seule boisson à vie, à part l’eau ?",
+    "guess": "Une seule boisson à vie, à part l’eau : {n} choisit…",
+    "options": [
+     "Du café",
+     "Du thé",
+     "Un jus de fruits",
+     "Un soda"
+    ],
+    "id": "v2-30-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu dînes avec une personne au choix. C’est…",
+    "guess": "{n} peut dîner avec la personne de son choix. C’est…",
+    "options": [
+     "Une star",
+     "Un grand-parent",
+     "Une figure de l’histoire",
+     "Toi, encore toi"
+    ],
+    "id": "v2-30-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Chez l’hippocampe, qui porte les bébés ?",
+    "options": [
+     "La mère",
+     "Les deux",
+     "Le père",
+     "Un voisin serviable"
+    ],
+    "correct": 2,
+    "explanation": "C’est le père, dans une poche sur son ventre.",
+    "id": "v2-30-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-31",
+  "position": 1031,
+  "title": "Une journée de rêve",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Une journée libre, sans aucune obligation. Tu commences par…",
+    "guess": "Une journée entière sans obligation. {n} commence par…",
+    "options": [
+     "Dormir encore",
+     "Un énorme petit-déjeuner",
+     "Une séance de sport",
+     "Sortir tout de suite"
+    ],
+    "id": "v2-31-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le bruit qui te fait du bien ?",
+    "guess": "Le bruit qui fait du bien à {n} ?",
+    "options": [
+     "La pluie contre la fenêtre",
+     "La mer",
+     "Une notification de toi",
+     "Le silence complet"
+    ],
+    "id": "v2-31-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le petit plaisir qui sauve ta journée ?",
+    "guess": "Le petit plaisir qui sauve la journée {de} ?",
+    "options": [
+     "Un bon repas",
+     "Une longue douche",
+     "Une chanson en boucle",
+     "Un message inattendu"
+    ],
+    "id": "v2-31-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le soir, tu voudrais entendre…",
+    "guess": "Le soir, {n} voudrait entendre…",
+    "options": [
+     "« Raconte-moi ta journée »",
+     "« J’ai cuisiné »",
+     "« On ne fait rien demain »",
+     "« Tu m’as manqué »"
+    ],
+    "id": "v2-31-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux finirait un marathon ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-31-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-32",
+  "position": 1032,
+  "title": "Jeunes mariés",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ce qui change depuis qu’on s’est dit oui ?",
+    "guess": "Pour {n}, qu’est-ce qui change depuis le oui ?",
+    "options": [
+     "Tout",
+     "Rien, et c’est parfait",
+     "L’alliance que je regarde sans arrêt",
+     "Les corvées à partager"
+    ],
+    "id": "v2-32-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le mot que tu places le plus souvent ?",
+    "guess": "Le mot {que} place le plus souvent depuis le mariage ?",
+    "options": [
+     "« Ma femme » ou « mon mari »",
+     "« Chez nous »",
+     "« On »",
+     "Aucun, je reste discret"
+    ],
+    "id": "v2-32-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le souvenir du mariage que tu te repasses ?",
+    "guess": "Le souvenir du mariage {que} se repasse ?",
+    "options": [
+     "Le premier regard",
+     "Le oui",
+     "La fête",
+     "Le calme, juste après"
+    ],
+    "id": "v2-32-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Notre première dispute de mariés portera sur…",
+    "guess": "Selon {n}, notre première dispute de mariés portera sur…",
+    "options": [
+     "La vaisselle",
+     "Le chauffage",
+     "Quoi manger ce soir",
+     "Qui a commencé"
+    ],
+    "id": "v2-32-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On peut revivre une journée ensemble. On prend…",
+    "options": [
+     "La toute première",
+     "La plus drôle",
+     "La plus romantique",
+     "Une journée toute simple"
+    ],
+    "id": "v2-32-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-33",
+  "position": 1033,
+  "title": "La mauvaise foi : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu as tort, et tu le sais. Tu fais quoi ?",
+    "guess": "{n} a tort, et le sait très bien. Que se passe-t-il ?",
+    "options": [
+     "Je l’admets tout de suite",
+     "Je change de sujet",
+     "Je plaisante pour m’en sortir",
+     "Je défends ma position jusqu’au bout"
+    ],
+    "id": "v2-33-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu as mangé le dernier gâteau. Ta défense ?",
+    "guess": "{n} a mangé le dernier gâteau. Sa défense ?",
+    "options": [
+     "« Quel gâteau ? »",
+     "« Il allait se perdre »",
+     "« Je t’en avais laissé… avant »",
+     "« Oui, et il était délicieux »"
+    ],
+    "id": "v2-33-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton « j’arrive dans cinq minutes » veut dire…",
+    "guess": "Le « j’arrive dans cinq minutes » version {n}, ça veut dire…",
+    "options": [
+     "Cinq minutes, vraiment",
+     "Un bon quart d’heure",
+     "Que je suis encore sous la douche",
+     "Que je n’ai pas encore commencé"
+    ],
+    "id": "v2-33-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Après une dispute, comment sais-tu que c’est fini ?",
+    "guess": "Après une dispute, à quoi voit-on {que} a tourné la page ?",
+    "options": [
+     "Une blague",
+     "Un câlin sans prévenir",
+     "Un vrai « pardon »",
+     "« Tu as mangé ? »"
+    ],
+    "id": "v2-33-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quel cadeau un manchot papou offre-t-il pour séduire ?",
+    "options": [
+     "Un poisson",
+     "Un caillou",
+     "Une plume",
+     "Une danse"
+    ],
+    "correct": 1,
+    "explanation": "Un joli caillou pour le nid. Simple, efficace, et sans frais de livraison.",
+    "id": "v2-33-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-34",
+  "position": 1034,
+  "title": "À table : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Un seul plat pour le reste de ta vie ?",
+    "guess": "Un seul plat pour le reste de sa vie : que choisit {n} ?",
+    "options": [
+     "Des pâtes",
+     "Un bon burger",
+     "Un plat de la famille",
+     "Des sushis"
+    ],
+    "id": "v2-34-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Au restaurant, ton plat arrive et le mien a l’air meilleur. Que fais-tu ?",
+    "guess": "Au restaurant, le plat d’en face a l’air meilleur. Que fait {n} ?",
+    "options": [
+     "Je pique dedans sans demander",
+     "Je propose un échange officiel",
+     "Je regrette en silence",
+     "Je jure que le sien est mieux"
+    ],
+    "id": "v2-34-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu craques à 23 h. C’est pour…",
+    "guess": "{n} craque à 23 h. C’est pour…",
+    "options": [
+     "Du chocolat",
+     "Des chips",
+     "Les restes du dîner",
+     "Rien, je dors déjà"
+    ],
+    "id": "v2-34-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton vrai niveau en cuisine ?",
+    "guess": "Le vrai niveau en cuisine, chez {n} ?",
+    "options": [
+     "Chef de maison",
+     "Trois recettes, mais parfaites",
+     "Mode d’emploi obligatoire",
+     "Expert en livraison"
+    ],
+    "id": "v2-34-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux sera le parent le plus strict ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-34-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-35",
+  "position": 1035,
+  "title": "Dodo : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ta position officielle pour dormir ?",
+    "guess": "La position officielle {de} pour dormir ?",
+    "options": [
+     "En étoile, tout le lit est à moi",
+     "En boule sur le côté",
+     "Sur le ventre",
+     "Collé-serré"
+    ],
+    "id": "v2-35-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton réveil sonne. Première réaction ?",
+    "guess": "Le réveil sonne. Première réaction chez {n} ?",
+    "options": [
+     "Debout direct",
+     "Encore cinq minutes, trois fois",
+     "Téléphone dans la main",
+     "Négociation avec l’univers"
+    ],
+    "id": "v2-35-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Qu’est-ce qui t’empêche de dormir ?",
+    "guess": "Qu’est-ce qui empêche {n} de dormir ?",
+    "options": [
+     "Penser à demain",
+     "Une vidéo de plus",
+     "La chaleur",
+     "Rien, je m’endors partout"
+    ],
+    "id": "v2-35-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton humeur dans les dix premières minutes de la journée ?",
+    "guess": "L’humeur {de} dans les dix premières minutes de la journée ?",
+    "options": [
+     "Grand soleil",
+     "Silence, s’il vous plaît",
+     "Bavardage immédiat",
+     "En cours de chargement"
+    ],
+    "id": "v2-35-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "Une règle à imposer à toute la planète ?",
+    "options": [
+     "Sieste obligatoire",
+     "Pas de réveil le lundi",
+     "Dessert à chaque repas",
+     "Un câlin par jour minimum"
+    ],
+    "id": "v2-35-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-36",
+  "position": 1036,
+  "title": "Téléphone maison : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "L’application où tu perds le plus de temps ?",
+    "guess": "L’application où {n} perd le plus de temps ?",
+    "options": [
+     "TikTok",
+     "Instagram",
+     "YouTube",
+     "Un jeu"
+    ],
+    "id": "v2-36-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu reçois un vocal de quatre minutes. Que fais-tu ?",
+    "guess": "{n} reçoit un vocal de quatre minutes. Que se passe-t-il ?",
+    "options": [
+     "J’écoute en entier, tout de suite",
+     "J’écoute en accéléré",
+     "Je réponds « j’écoute après »",
+     "Je réponds par un vocal de cinq minutes"
+    ],
+    "id": "v2-36-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Dans ta galerie, on trouve surtout…",
+    "guess": "Dans la galerie {de}, on trouve surtout…",
+    "options": [
+     "Des captures d’écran oubliées",
+     "Des photos de nous",
+     "Des selfies ratés gardés quand même",
+     "Des photos de nourriture"
+    ],
+    "id": "v2-36-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "La batterie passe à 3 %. Que fais-tu ?",
+    "guess": "La batterie {de} passe à 3 %. Réaction ?",
+    "options": [
+     "Je cours vers le chargeur",
+     "Je vis dangereusement",
+     "Je continue ma vidéo",
+     "Ça n’arrive jamais, tout est prévu"
+    ],
+    "id": "v2-36-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quel est le premier long métrage de Pixar ?",
+    "options": [
+     "Le Monde de Nemo",
+     "Monstres et Cie",
+     "1001 pattes",
+     "Toy Story"
+    ],
+    "correct": 3,
+    "explanation": "Toy Story, sorti en 1995. Le plus beau reste quand même celui du 19 décembre.",
+    "id": "v2-36-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-37",
+  "position": 1037,
+  "title": "Petites peurs : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "La bestiole qui te fait quitter la pièce ?",
+    "guess": "La bestiole qui fait quitter la pièce à {n} ?",
+    "options": [
+     "L’araignée",
+     "Le cafard",
+     "La guêpe",
+     "Aucune, je gère"
+    ],
+    "id": "v2-37-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Un bruit étrange en pleine nuit. Que fais-tu ?",
+    "guess": "Un bruit étrange en pleine nuit. Que fait {n} ?",
+    "options": [
+     "Je vais voir courageusement",
+     "J’envoie l’autre voir",
+     "Je fais semblant de dormir",
+     "Je n’ai rien entendu du tout"
+    ],
+    "id": "v2-37-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "L’attraction que tu refuses absolument ?",
+    "guess": "À la fête foraine, {n} refuse absolument…",
+    "options": [
+     "La grande montagne russe",
+     "La maison hantée",
+     "La chute libre",
+     "Rien du tout, on fait tout"
+    ],
+    "id": "v2-37-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le plus angoissant dans la vie de tous les jours ?",
+    "guess": "Le plus angoissant dans le quotidien {de} ?",
+    "options": [
+     "Un appel d’un numéro inconnu",
+     "Un « il faut qu’on parle »",
+     "Arriver en retard",
+     "Avoir perdu ses clés"
+    ],
+    "id": "v2-37-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux vole le plus de couette ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-37-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-38",
+  "position": 1038,
+  "title": "Argent de poche : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "On te donne 500 € à dépenser aujourd’hui. Ça part dans…",
+    "guess": "{n} doit dépenser 500 € aujourd’hui. Ça part dans…",
+    "options": [
+     "Des vêtements",
+     "Un week-end",
+     "De la technologie",
+     "Des cadeaux pour les autres"
+    ],
+    "id": "v2-38-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton achat inutile typique ?",
+    "guess": "L’achat inutile typique {de} ?",
+    "options": [
+     "Un vêtement jamais porté",
+     "Un gadget génial cinq minutes",
+     "Une déco de plus",
+     "De la nourriture en trop"
+    ],
+    "id": "v2-38-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Devant un prix trop élevé, que fais-tu ?",
+    "guess": "Devant un prix trop élevé, que fait {n} ?",
+    "options": [
+     "Je le repose sans regret",
+     "J’y pense pendant une semaine",
+     "Je l’achète et je parle d’investissement",
+     "Je cherche un code promo pendant une heure"
+    ],
+    "id": "v2-38-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Au supermarché avec une liste, tu reviens avec…",
+    "guess": "{n} va au supermarché avec une liste. Le retour ?",
+    "options": [
+     "La liste, exactement",
+     "La liste et douze autres choses",
+     "Tout sauf l’essentiel",
+     "La liste est restée à la maison"
+    ],
+    "id": "v2-38-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On devient un duo célèbre. Grâce à quoi ?",
+    "options": [
+     "Nos vidéos drôles",
+     "Un tube de l’été",
+     "Une invention inutile",
+     "Un record du monde de câlin"
+    ],
+    "id": "v2-38-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-39",
+  "position": 1039,
+  "title": "En voiture : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "En voiture, ton rôle naturel ?",
+    "guess": "En voiture, le rôle naturel {de} ?",
+    "options": [
+     "Au volant",
+     "DJ officiel",
+     "Copilote qui commente tout",
+     "Je dors au bout de dix minutes"
+    ],
+    "id": "v2-39-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "On est perdus. Que fais-tu ?",
+    "guess": "On est perdus. Que fait {n} ?",
+    "options": [
+     "Je fais confiance au GPS",
+     "Je demande à quelqu’un",
+     "Je jure connaître le chemin",
+     "Je trouve que c’est une belle balade"
+    ],
+    "id": "v2-39-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ta chanson de route, c’est…",
+    "guess": "Pour la route, {n} met…",
+    "options": [
+     "Un classique à hurler",
+     "Du rap",
+     "Une chanson d’amour",
+     "Une chanson dont on ne connaît que le refrain"
+    ],
+    "id": "v2-39-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Il reste trois heures de route. Tu réclames quoi ?",
+    "guess": "Trois heures de route. {n} réclame quoi ?",
+    "options": [
+     "Une pause toilettes",
+     "À manger",
+     "De la musique",
+     "Rien, arrivons vite"
+    ],
+    "id": "v2-39-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Que veut dire « cucaracha » en espagnol ?",
+    "options": [
+     "Le cafard",
+     "La danse",
+     "La trompette",
+     "La cuisine"
+    ],
+    "correct": 0,
+    "explanation": "Le cafard ! La chanson parle d’une bestiole qui n’arrive plus à marcher.",
+    "id": "v2-39-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-40",
+  "position": 1040,
+  "title": "Si on était dans un film : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Dans un film d’horreur, que fais-tu ?",
+    "guess": "Dans un film d’horreur, que fait {n} ?",
+    "options": [
+     "Je disparais dans les dix premières minutes",
+     "Je survis jusqu’au bout",
+     "J’ouvre la porte interdite",
+     "J’ai déjà quitté la maison en courant"
+    ],
+    "id": "v2-40-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton rôle dans un film de braquage ?",
+    "guess": "Le rôle {de} dans un film de braquage ?",
+    "options": [
+     "Le cerveau",
+     "Le chauffeur",
+     "Le beau parleur",
+     "Celui qui déclenche l’alarme"
+    ],
+    "id": "v2-40-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Pendant un film, tu es du genre à…",
+    "guess": "Pendant un film, {n} est du genre à…",
+    "options": [
+     "Deviner la fin à voix haute",
+     "Poser des questions",
+     "Dormir",
+     "Exiger le silence total"
+    ],
+    "id": "v2-40-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le genre qui te fait lever du canapé pour fuir ?",
+    "guess": "Le genre de film {que} fuit ?",
+    "options": [
+     "L’horreur",
+     "La romance trop sucrée",
+     "Le documentaire de trois heures",
+     "La comédie musicale"
+    ],
+    "id": "v2-40-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux répond le plus vite aux messages ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-40-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-41",
+  "position": 1041,
+  "title": "Le grand ménage : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "La tâche que tu détestes le plus ?",
+    "guess": "La tâche {que} déteste le plus ?",
+    "options": [
+     "La vaisselle",
+     "Le repassage",
+     "Les toilettes",
+     "Plier le linge"
+    ],
+    "id": "v2-41-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Des invités arrivent dans dix minutes. Que fais-tu ?",
+    "guess": "Des invités arrivent dans dix minutes. Que fait {n} ?",
+    "options": [
+     "Je cache tout dans un placard",
+     "Je passe l’aspirateur en courant",
+     "Je m’occupe seulement de ma tenue",
+     "Tout est prêt depuis hier"
+    ],
+    "id": "v2-41-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ta chaise à vêtements ?",
+    "guess": "La fameuse chaise à vêtements, chez {n} ?",
+    "options": [
+     "Elle n’existe pas",
+     "Raisonnable",
+     "Une montagne",
+     "Il y en a plusieurs"
+    ],
+    "id": "v2-41-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Quand tu dis « j’ai rangé », ça veut dire…",
+    "guess": "Quand {n} dit « j’ai rangé », ça veut dire…",
+    "options": [
+     "Tout est impeccable",
+     "Le visible est impeccable",
+     "J’ai fait des piles",
+     "J’ai fermé la porte"
+    ],
+    "id": "v2-41-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On remonte le temps un week-end. Direction…",
+    "options": [
+     "L’Égypte des pharaons",
+     "Les années 80",
+     "Le Moyen Âge",
+     "Notre rencontre, pour regarder de loin"
+    ],
+    "id": "v2-41-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-42",
+  "position": 1042,
+  "title": "Super-pouvoirs : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Un super-pouvoir, un seul ?",
+    "guess": "Le super-pouvoir que choisit {n} ?",
+    "options": [
+     "Se téléporter",
+     "Lire dans les pensées",
+     "Arrêter le temps",
+     "Devenir invisible"
+    ],
+    "id": "v2-42-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton super-pouvoir dans la vraie vie ?",
+    "guess": "Le super-pouvoir {de} dans la vraie vie ?",
+    "options": [
+     "Faire rire",
+     "Rassurer",
+     "Tout organiser",
+     "Retrouver ce qui est perdu"
+    ],
+    "id": "v2-42-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton point faible de super-héros ?",
+    "guess": "Le point faible {de} en super-héros ?",
+    "options": [
+     "La faim",
+     "Le sommeil",
+     "Un compliment",
+     "Un animal trop mignon"
+    ],
+    "id": "v2-42-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Une journée dans la peau de l’autre. Tu commences par…",
+    "guess": "{n} passe une journée dans la peau de l’autre. Ça commence par…",
+    "options": [
+     "Se regarder dans le miroir",
+     "Lire tous les messages",
+     "Appeler la famille",
+     "Faire la sieste"
+    ],
+    "id": "v2-42-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quel pays possède le plus de fuseaux horaires ?",
+    "options": [
+     "La Russie",
+     "Les États-Unis",
+     "La France",
+     "La Chine"
+    ],
+    "correct": 2,
+    "explanation": "La France, grâce à ses territoires d’outre-mer : douze fuseaux.",
+    "id": "v2-42-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-43",
+  "position": 1043,
+  "title": "Les compliments : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le compliment qui te fait fondre ?",
+    "guess": "Le compliment qui fait fondre {n} ?",
+    "options": [
+     "« Tu es magnifique »",
+     "« Tu me fais trop rire »",
+     "« Je suis fier de toi »",
+     "« Avec toi, je suis bien »"
+    ],
+    "id": "v2-43-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "On te fait un compliment. Que fais-tu ?",
+    "guess": "On fait un compliment à {n}. Réaction ?",
+    "options": [
+     "Je dis merci, simplement",
+     "Je rougis",
+     "Je réponds par une blague",
+     "J’en redemande"
+    ],
+    "id": "v2-43-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ce que tu préfères chez toi, sans fausse modestie ?",
+    "guess": "Sans fausse modestie, {n} préfère chez soi…",
+    "options": [
+     "Mon sourire",
+     "Mon humour",
+     "Mon grand cœur",
+     "Mon style"
+    ],
+    "id": "v2-43-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ce qu’on ne remarque pas assez chez toi ?",
+    "guess": "Ce que les autres ne remarquent pas assez chez {n} ?",
+    "options": [
+     "Mes efforts",
+     "Ma sensibilité",
+     "Mon humour discret",
+     "Ma patience"
+    ],
+    "id": "v2-43-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux a eu le coup de cœur en premier ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-43-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-44",
+  "position": 1044,
+  "title": "Vacances : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ta valise, la veille du départ ?",
+    "guess": "La valise {de}, la veille du départ ?",
+    "options": [
+     "Bouclée depuis trois jours",
+     "Ouverte par terre",
+     "Pas encore commencée",
+     "Fermée en s’asseyant dessus"
+    ],
+    "id": "v2-44-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "À la plage, tu es plutôt…",
+    "guess": "À la plage, {n}, c’est plutôt…",
+    "options": [
+     "Dans l’eau tout le temps",
+     "Sur la serviette, ne pas déranger",
+     "En chasse d’une glace",
+     "À l’ombre avec de la crème partout"
+    ],
+    "id": "v2-44-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "En voyage, ton cauchemar ?",
+    "guess": "En voyage, le cauchemar {de} ?",
+    "options": [
+     "Se lever à l’aube",
+     "Un hôtel décevant",
+     "Marcher des heures",
+     "Mal manger"
+    ],
+    "id": "v2-44-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu rapportes quoi de vacances ?",
+    "guess": "{n} rapporte quoi de vacances ?",
+    "options": [
+     "Mille photos",
+     "Des spécialités à manger",
+     "Un magnet, évidemment",
+     "Un coup de soleil"
+    ],
+    "id": "v2-44-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "Un robot s’installe chez nous. Sa mission ?",
+    "options": [
+     "Le ménage",
+     "La cuisine",
+     "Les papiers administratifs",
+     "Trancher nos disputes"
+    ],
+    "id": "v2-44-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-45",
+  "position": 1045,
+  "title": "Avant nous : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Enfant, tu étais plutôt…",
+    "guess": "Enfant, {n}, c’était plutôt…",
+    "options": [
+     "Un petit ange",
+     "Une tornade",
+     "Dans la lune",
+     "Le clown de la famille"
+    ],
+    "id": "v2-45-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "À l’école, sur ton bulletin, on lisait…",
+    "guess": "À l’école, sur le bulletin {de}, on lisait…",
+    "options": [
+     "« Très bon élément »",
+     "« Bavardages »",
+     "« Peut mieux faire »",
+     "« Dans les nuages »"
+    ],
+    "id": "v2-45-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ta bêtise d’enfant préférée ?",
+    "guess": "La bêtise d’enfant qui ressemble à {n} ?",
+    "options": [
+     "Accuser quelqu’un d’autre",
+     "Manger en cachette",
+     "Casser puis cacher",
+     "Se couper les cheveux"
+    ],
+    "id": "v2-45-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton métier de rêve à huit ans ?",
+    "guess": "Le métier de rêve {de} à huit ans ?",
+    "options": [
+     "Star",
+     "Médecin ou vétérinaire",
+     "Sportif de haut niveau",
+     "Un métier qui n’existe pas"
+    ],
+    "id": "v2-45-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quel est le seul mammifère capable de vraiment voler ?",
+    "options": [
+     "L’écureuil volant",
+     "La chauve-souris",
+     "Le lémurien",
+     "Aucun"
+    ],
+    "correct": 1,
+    "explanation": "La chauve-souris. L’écureuil volant, lui, ne fait que planer.",
+    "id": "v2-45-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-46",
+  "position": 1046,
+  "title": "Premier regard : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ce qui t’a plu en premier chez moi ?",
+    "guess": "Ce qui a plu en premier à {n} ?",
+    "options": [
+     "Le sourire",
+     "Le regard",
+     "L’humour",
+     "La voix"
+    ],
+    "id": "v2-46-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Avant notre premier rendez-vous, tu étais…",
+    "guess": "Avant notre premier rendez-vous, {n}, c’était…",
+    "options": [
+     "En panique totale",
+     "Calme en apparence",
+     "En confiance totale",
+     "Devant le miroir depuis une heure"
+    ],
+    "id": "v2-46-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu as su que c’était sérieux…",
+    "guess": "{n} a su que c’était sérieux…",
+    "options": [
+     "Dès le premier jour",
+     "Après quelques semaines",
+     "Pendant une absence",
+     "Un jour banal, comme ça"
+    ],
+    "id": "v2-46-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Quand tu parles de moi à tes proches, tu dis surtout…",
+    "guess": "Quand {n} parle de l’autre à ses proches, c’est surtout pour…",
+    "options": [
+     "Raconter une bêtise",
+     "Se vanter un peu",
+     "Montrer des photos",
+     "Sourire sans rien dire"
+    ],
+    "id": "v2-46-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux danse le mieux ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-46-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-47",
+  "position": 1047,
+  "title": "Jaloux, moi ? : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Jalousie, tu te donnes combien ?",
+    "guess": "Niveau de jalousie {de}, version officielle ?",
+    "options": [
+     "Zéro",
+     "Un tout petit peu",
+     "C’est de la vigilance",
+     "On évite la question"
+    ],
+    "id": "v2-47-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu boudes. Comment on le sait ?",
+    "guess": "{n} boude. Comment on le sait ?",
+    "options": [
+     "Réponses en un mot",
+     "Grand silence",
+     "« Non non, rien »",
+     "Je ne boude jamais"
+    ],
+    "id": "v2-47-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Pour te faire arrêter de bouder ?",
+    "guess": "Pour {que} arrête de bouder ?",
+    "options": [
+     "Me faire rire",
+     "Un câlin",
+     "De la nourriture",
+     "Le temps, seulement le temps"
+    ],
+    "id": "v2-47-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Mon téléphone vibre et je souris. Que fais-tu ?",
+    "guess": "L’autre sourit devant son téléphone. Que fait {n} ?",
+    "options": [
+     "Je demande qui c’est",
+     "Je regarde très discrètement",
+     "Je n’ai rien remarqué",
+     "Je souris aussi pour savoir"
+    ],
+    "id": "v2-47-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On nous donne un titre officiel. On devient…",
+    "options": [
+     "Ministres du Goûter",
+     "Champions du monde de retard",
+     "Ambassadeurs du fou rire",
+     "Roi et reine du canapé"
+    ],
+    "id": "v2-47-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-48",
+  "position": 1048,
+  "title": "Zéro talent : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Au karaoké, que fais-tu ?",
+    "guess": "Au karaoké, que fait {n} ?",
+    "options": [
+     "Je prends le micro et je le garde",
+     "Je chante faux avec fierté",
+     "J’applaudis les autres",
+     "J’ai soudain mal à la gorge"
+    ],
+    "id": "v2-48-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le sport où tu serais une catastrophe ?",
+    "guess": "Le sport où {n} serait une catastrophe ?",
+    "options": [
+     "La danse classique",
+     "Le football",
+     "Le patinage",
+     "L’escalade"
+    ],
+    "id": "v2-48-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Monter un meuble en kit : que fais-tu ?",
+    "guess": "Monter un meuble en kit : que fait {n} ?",
+    "options": [
+     "Je suis la notice à la lettre",
+     "J’ignore la notice",
+     "Je supervise",
+     "Je finis avec quatre vis en trop"
+    ],
+    "id": "v2-48-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ton dessin d’un cheval ressemblerait à…",
+    "guess": "Un cheval dessiné par {n} ressemblerait à…",
+    "options": [
+     "Un cheval, un vrai",
+     "Un chien",
+     "Une table avec une tête",
+     "Une œuvre incomprise"
+    ],
+    "id": "v2-48-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "À la naissance, un bébé a…",
+    "options": [
+     "Moins d’os qu’un adulte",
+     "Autant d’os",
+     "Aucun os solide",
+     "Plus d’os qu’un adulte"
+    ],
+    "correct": 3,
+    "explanation": "Il en a près de 300. Certains se soudent en grandissant, et il en reste 206.",
+    "id": "v2-48-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-49",
+  "position": 1049,
+  "title": "Chez nous : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le coin de la maison qui sera à toi ?",
+    "guess": "Chez nous, le coin qui appartiendra à {n} ?",
+    "options": [
+     "Le canapé",
+     "La cuisine",
+     "Le lit",
+     "La salle de bain"
+    ],
+    "id": "v2-49-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "La température idéale à la maison ?",
+    "guess": "La température idéale pour {n} ?",
+    "options": [
+     "Il fait froid, monte le chauffage",
+     "Fenêtre ouverte, même en hiver",
+     "Parfaite, ne touche à rien",
+     "Froid dehors, plaid dedans"
+    ],
+    "id": "v2-49-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le compagnon que tu ramènerais à la maison ?",
+    "guess": "Le compagnon {que} ramènerait à la maison ?",
+    "options": [
+     "Un chat",
+     "Un chien",
+     "Un aquarium",
+     "Une plante, et encore"
+    ],
+    "id": "v2-49-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Dimanche matin chez nous, tu es…",
+    "guess": "Dimanche matin chez nous, {n} est…",
+    "options": [
+     "En cuisine",
+     "Encore au lit",
+     "En train de prévoir la journée",
+     "Devant une série"
+    ],
+    "id": "v2-49-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux adopterait un animal sans prévenir ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-49-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-50",
+  "position": 1050,
+  "title": "Au travail : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "En réunion, que fais-tu ?",
+    "guess": "En réunion, que fait {n} ?",
+    "options": [
+     "Je note tout",
+     "Je hoche la tête en pensant au déjeuner",
+     "Je parle en premier",
+     "Je dessine dans la marge"
+    ],
+    "id": "v2-50-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Un gros dossier à rendre. Que fais-tu ?",
+    "guess": "Un gros dossier à rendre. Que fait {n} ?",
+    "options": [
+     "Je m’y mets tout de suite",
+     "J’attends la dernière nuit",
+     "Je fais une belle liste",
+     "Je range d’abord toute la maison"
+    ],
+    "id": "v2-50-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ce qui t’agace le plus chez un collègue ?",
+    "guess": "Le collègue qui agace le plus {n} ?",
+    "options": [
+     "Celui qui mâche fort",
+     "Celui qui se plaint",
+     "Celui qui copie",
+     "Celui qui parle trop le matin"
+    ],
+    "id": "v2-50-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu gagnes au loto. Le lendemain, que fais-tu ?",
+    "guess": "{n} gagne au loto. Le lendemain ?",
+    "options": [
+     "Je démissionne en musique",
+     "Je retourne travailler, l’air de rien",
+     "J’appelle toute la famille",
+     "Je suis déjà dans un avion"
+    ],
+    "id": "v2-50-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On doit se déguiser à deux. On choisit…",
+    "options": [
+     "Salière et poivrière",
+     "Deux super-héros",
+     "Un couple royal",
+     "Un serran et son aquarium"
+    ],
+    "id": "v2-50-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-51",
+  "position": 1051,
+  "title": "Les petits secrets : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu sais garder un secret ?",
+    "guess": "{n} garde un secret…",
+    "options": [
+     "Comme une tombe",
+     "Sauf pour toi",
+     "Jusqu’au lendemain",
+     "Quel secret ?"
+    ],
+    "id": "v2-51-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "On te prépare une surprise. Que se passe-t-il ?",
+    "guess": "Une surprise se prépare pour {n}. Que se passe-t-il ?",
+    "options": [
+     "Je ne vois rien venir",
+     "Je devine tout",
+     "Je fais semblant de ne pas savoir",
+     "Je mène l’enquête"
+    ],
+    "id": "v2-51-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton petit mensonge le plus fréquent ?",
+    "guess": "Le petit mensonge le plus fréquent {de} ?",
+    "options": [
+     "« J’arrive »",
+     "« Ça va »",
+     "« Je n’ai pas dormi »",
+     "« C’était en promo »"
+    ],
+    "id": "v2-51-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "La chose que tu fais seulement quand personne ne regarde ?",
+    "guess": "Ce {que} fait seulement quand personne ne regarde ?",
+    "options": [
+     "Danser",
+     "Chanter à fond",
+     "Parler dans le vide",
+     "Manger à même le paquet"
+    ],
+    "id": "v2-51-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Selon une vieille croyance, pourquoi porte-t-on l’alliance à l’annulaire ?",
+    "options": [
+     "Une veine irait droit au cœur",
+     "C’est le doigt le plus solide",
+     "Un roi l’avait décidé",
+     "Pour éviter de la perdre"
+    ],
+    "correct": 0,
+    "explanation": "On croyait qu’une veine reliait ce doigt au cœur, la « vena amoris ». C’est faux, mais c’est joli.",
+    "id": "v2-51-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-52",
+  "position": 1052,
+  "title": "Fin du monde : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Attaque de zombies. Ton rôle ?",
+    "guess": "Attaque de zombies. Le rôle {de} ?",
+    "options": [
+     "Chef du groupe",
+     "Responsable des provisions",
+     "Première victime",
+     "Ami des zombies"
+    ],
+    "id": "v2-52-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu emportes un seul objet sur une île déserte ?",
+    "guess": "Un seul objet sur une île déserte : {n} prend…",
+    "options": [
+     "Un couteau",
+     "Un oreiller",
+     "Une réserve de nourriture",
+     "Un téléphone, sans réseau"
+    ],
+    "id": "v2-52-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Coupure de courant toute la soirée. Que fais-tu ?",
+    "guess": "Coupure de courant toute la soirée. Que fait {n} ?",
+    "options": [
+     "J’allume des bougies, quelle chance",
+     "Je dors à 20 h",
+     "Je vérifie ma batterie toutes les minutes",
+     "Je raconte des histoires qui font peur"
+    ],
+    "id": "v2-52-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Combien de jours tiendrais-tu sans téléphone ?",
+    "guess": "Combien de temps {n} tiendrait sans téléphone ?",
+    "options": [
+     "Une semaine, facile",
+     "Deux jours",
+     "Une journée",
+     "Vingt minutes"
+    ],
+    "id": "v2-52-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux a toujours faim ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-52-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-53",
+  "position": 1053,
+  "title": "Style : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Pour t’habiller le matin, il te faut…",
+    "guess": "Pour s’habiller le matin, il faut à {n}…",
+    "options": [
+     "Deux minutes",
+     "Un quart d’heure",
+     "Trois tenues essayées",
+     "Une tenue choisie la veille"
+    ],
+    "id": "v2-53-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Devant un miroir, que fais-tu ?",
+    "guess": "Devant un miroir, que fait {n} ?",
+    "options": [
+     "Je me souris",
+     "Je remets mes cheveux ou ma barbe en place",
+     "Je prends une photo",
+     "Je passe sans regarder"
+    ],
+    "id": "v2-53-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "La tenue où tu te sens le mieux ?",
+    "guess": "La tenue où {n} se sent le mieux ?",
+    "options": [
+     "Jogging et sweat",
+     "Une tenue de grande soirée",
+     "Jean et baskets",
+     "Pyjama, sans hésiter"
+    ],
+    "id": "v2-53-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Si je porte quelque chose d’affreux, que fais-tu ?",
+    "guess": "L’autre porte quelque chose d’affreux. Que fait {n} ?",
+    "options": [
+     "Je le dis franchement",
+     "Je demande « tu vas sortir comme ça ? »",
+     "Je mens avec amour",
+     "Je le fais disparaître du placard"
+    ],
+    "id": "v2-53-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "Pour nos vingt ans de mariage, on fait…",
+    "options": [
+     "La même fête, en mieux",
+     "Un tour du monde",
+     "Un dîner rien qu’à deux",
+     "Une très longue sieste"
+    ],
+    "id": "v2-53-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-54",
+  "position": 1054,
+  "title": "Les invités : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "À une fête, on te trouve…",
+    "guess": "À une fête, on trouve {n}…",
+    "options": [
+     "Sur la piste",
+     "Près du buffet",
+     "Dans une grande discussion",
+     "Sur le départ"
+    ],
+    "id": "v2-54-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Quelqu’un arrive chez toi sans prévenir. Réaction ?",
+    "guess": "Quelqu’un arrive sans prévenir chez {n}. Réaction ?",
+    "options": [
+     "Quelle joie, entre !",
+     "Sourire dehors, panique dedans",
+     "Je n’ouvre pas",
+     "Je lance un repas pour dix"
+    ],
+    "id": "v2-54-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu veux rentrer. Ton signal secret ?",
+    "guess": "{n} veut rentrer d’une soirée. Quel signal ?",
+    "options": [
+     "Un regard insistant",
+     "« Bon… »",
+     "Le manteau déjà sur le dos",
+     "Aucun signal, je pars"
+    ],
+    "id": "v2-54-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "On te demande un discours improvisé. Ça donne…",
+    "guess": "On demande à {n} un discours improvisé. Ça donne…",
+    "options": [
+     "Un triomphe",
+     "Deux phrases et un merci",
+     "Des larmes",
+     "Une fuite discrète"
+    ],
+    "id": "v2-54-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Quelle grande ville s’étend sur deux continents ?",
+    "options": [
+     "Le Caire",
+     "Athènes",
+     "Istanbul",
+     "Dubaï"
+    ],
+    "correct": 2,
+    "explanation": "Istanbul, entre l’Europe et l’Asie. Se voir d’un continent à l’autre en quelques minutes, le rêve.",
+    "id": "v2-54-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-55",
+  "position": 1055,
+  "title": "Doudou : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ton geste tendre préféré ?",
+    "guess": "Le geste tendre préféré {de} ?",
+    "options": [
+     "Se tenir la main",
+     "Un bisou sur le front",
+     "Un câlin par surprise",
+     "Une main dans les cheveux"
+    ],
+    "id": "v2-55-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu es malade. Tu deviens…",
+    "guess": "{n} tombe malade. Ça donne…",
+    "options": [
+     "Un mourant, au moins",
+     "Un héros silencieux",
+     "Un bébé",
+     "Un médecin qui se soigne tout seul"
+    ],
+    "id": "v2-55-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Pour te consoler, il faut…",
+    "guess": "Pour consoler {n}, il faut…",
+    "options": [
+     "M’écouter",
+     "Me changer les idées",
+     "Me prendre dans tes bras",
+     "Me laisser un peu tranquille"
+    ],
+    "id": "v2-55-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le surnom que tu préfères entendre ?",
+    "guess": "Le surnom {que} préfère entendre ?",
+    "options": [
+     "Mon amour",
+     "Bébé",
+     "Mon cœur",
+     "Un surnom ridicule rien qu’à nous"
+    ],
+    "id": "v2-55-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux garderait son calme face à un ours ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-55-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-56",
+  "position": 1056,
+  "title": "Compétition : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu perds à un jeu. Que fais-tu ?",
+    "guess": "{n} perd à un jeu. Réaction ?",
+    "options": [
+     "Je félicite avec le sourire",
+     "Je demande la revanche",
+     "J’accuse les règles",
+     "Je range le jeu pour toujours"
+    ],
+    "id": "v2-56-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Pour gagner, tu serais capable de…",
+    "guess": "Pour gagner, {n} serait capable de…",
+    "options": [
+     "Distraire l’adversaire",
+     "Tricher un tout petit peu",
+     "Lire les règles en entier",
+     "Laisser gagner l’autre"
+    ],
+    "id": "v2-56-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le jeu où tu es imbattable ?",
+    "guess": "Le jeu où {n} se croit imbattable ?",
+    "options": [
+     "Un jeu vidéo",
+     "Un jeu de cartes",
+     "Un quiz",
+     "Pierre-feuille-ciseaux"
+    ],
+    "id": "v2-56-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu gagnes. Ta célébration ?",
+    "guess": "{n} gagne. La célébration ?",
+    "options": [
+     "Une petite danse",
+     "Un discours",
+     "Une modestie très fausse",
+     "Un rappel toutes les heures"
+    ],
+    "id": "v2-56-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "On envoie un seul message aux extraterrestres. Ce sera…",
+    "options": [
+     "« Venez, on a à manger »",
+     "« Ce n’est pas le bon moment »",
+     "« Vous avez du réseau ? »",
+     "Un selfie de nous deux"
+    ],
+    "id": "v2-56-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-57",
+  "position": 1057,
+  "title": "Dans dix ans : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Dans dix ans, un samedi soir, on est…",
+    "guess": "Dans dix ans, {n} nous imagine un samedi soir…",
+    "options": [
+     "Au restaurant, tous les deux",
+     "À la maison, entourés d’enfants",
+     "À l’autre bout du monde",
+     "Au lit à 21 h"
+    ],
+    "id": "v2-57-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "En vieillissant, tu deviendras…",
+    "guess": "En vieillissant, {n} deviendra…",
+    "options": [
+     "La personne qui raconte des histoires",
+     "La personne qui râle",
+     "La personne qui danse aux mariages",
+     "La personne qui nourrit tout le monde"
+    ],
+    "id": "v2-57-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Ce que tu veux qu’on garde toujours ?",
+    "guess": "Ce {que} veut qu’on garde toujours ?",
+    "options": [
+     "Nos fous rires",
+     "Nos longues discussions",
+     "Nos rendez-vous",
+     "Nos petites attentions"
+    ],
+    "id": "v2-57-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ta plus grande envie pour nous deux ?",
+    "guess": "La plus grande envie {de} pour nous deux ?",
+    "options": [
+     "Voyager loin",
+     "Construire notre maison",
+     "Fonder une famille",
+     "Lancer un projet ensemble"
+    ],
+    "id": "v2-57-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "De quelle ville vient l’ancêtre du croissant ?",
+    "options": [
+     "Paris",
+     "Vienne",
+     "Bruxelles",
+     "Rome"
+    ],
+    "correct": 1,
+    "explanation": "De Vienne, en Autriche. C’est pour cela qu’on parle de viennoiseries.",
+    "id": "v2-57-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-58",
+  "position": 1058,
+  "title": "Choix impossibles : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Tu ne pourrais jamais te passer…",
+    "guess": "{n} ne pourrait jamais se passer…",
+    "options": [
+     "De musique",
+     "De sucre",
+     "De douche chaude",
+     "De réseau"
+    ],
+    "id": "v2-58-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu supprimes une saison. Laquelle ?",
+    "guess": "{n} peut supprimer une saison. Laquelle ?",
+    "options": [
+     "Le printemps et ses allergies",
+     "L’été et sa canicule",
+     "L’automne et sa pluie",
+     "L’hiver et son froid"
+    ],
+    "id": "v2-58-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Une seule boisson à vie, à part l’eau ?",
+    "guess": "Une seule boisson à vie, à part l’eau : {n} choisit…",
+    "options": [
+     "Du café",
+     "Du thé",
+     "Un jus de fruits",
+     "Un soda"
+    ],
+    "id": "v2-58-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Tu dînes avec une personne au choix. C’est…",
+    "guess": "{n} peut dîner avec la personne de son choix. C’est…",
+    "options": [
+     "Une star",
+     "Un grand-parent",
+     "Une figure de l’histoire",
+     "Toi, encore toi"
+    ],
+    "id": "v2-58-4"
+   },
+   {
+    "kind": "who",
+    "prompt": "Qui de nous deux aura le dernier mot dans cinquante ans ?",
+    "options": [
+     "{a}",
+     "{b}",
+     "Les deux, à égalité",
+     "Personne, évidemment"
+    ],
+    "id": "v2-58-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-59",
+  "position": 1059,
+  "title": "Une journée de rêve : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Une journée libre, sans aucune obligation. Tu commences par…",
+    "guess": "Une journée entière sans obligation. {n} commence par…",
+    "options": [
+     "Dormir encore",
+     "Un énorme petit-déjeuner",
+     "Une séance de sport",
+     "Sortir tout de suite"
+    ],
+    "id": "v2-59-1"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le bruit qui te fait du bien ?",
+    "guess": "Le bruit qui fait du bien à {n} ?",
+    "options": [
+     "La pluie contre la fenêtre",
+     "La mer",
+     "Une notification de toi",
+     "Le silence complet"
+    ],
+    "id": "v2-59-2"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le petit plaisir qui sauve ta journée ?",
+    "guess": "Le petit plaisir qui sauve la journée {de} ?",
+    "options": [
+     "Un bon repas",
+     "Une longue douche",
+     "Une chanson en boucle",
+     "Un message inattendu"
+    ],
+    "id": "v2-59-3"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le soir, tu voudrais entendre…",
+    "guess": "Le soir, {n} voudrait entendre…",
+    "options": [
+     "« Raconte-moi ta journée »",
+     "« J’ai cuisiné »",
+     "« On ne fait rien demain »",
+     "« Tu m’as manqué »"
+    ],
+    "id": "v2-59-4"
+   },
+   {
+    "kind": "choice",
+    "prompt": "La fin parfaite d’une dispute ?",
+    "options": [
+     "Un fou rire",
+     "Une pizza",
+     "Un câlin",
+     "Oublier pourquoi on se disputait"
+    ],
+    "id": "v2-59-5"
+   }
+  ]
+ },
+ {
+  "id": "v2-60",
+  "position": 1060,
+  "title": "Jeunes mariés : la revanche",
+  "questions": [
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Ce qui change depuis qu’on s’est dit oui ?",
+    "guess": "Pour {n}, qu’est-ce qui change depuis le oui ?",
+    "options": [
+     "Tout",
+     "Rien, et c’est parfait",
+     "L’alliance que je regarde sans arrêt",
+     "Les corvées à partager"
+    ],
+    "id": "v2-60-1"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Le mot que tu places le plus souvent ?",
+    "guess": "Le mot {que} place le plus souvent depuis le mariage ?",
+    "options": [
+     "« Ma femme » ou « mon mari »",
+     "« Chez nous »",
+     "« On »",
+     "Aucun, je reste discret"
+    ],
+    "id": "v2-60-2"
+   },
+   {
+    "kind": "about",
+    "subject": 0,
+    "prompt": "Le souvenir du mariage que tu te repasses ?",
+    "guess": "Le souvenir du mariage {que} se repasse ?",
+    "options": [
+     "Le premier regard",
+     "Le oui",
+     "La fête",
+     "Le calme, juste après"
+    ],
+    "id": "v2-60-3"
+   },
+   {
+    "kind": "about",
+    "subject": 1,
+    "prompt": "Notre première dispute de mariés portera sur…",
+    "guess": "Selon {n}, notre première dispute de mariés portera sur…",
+    "options": [
+     "La vaisselle",
+     "Le chauffage",
+     "Quoi manger ce soir",
+     "Qui a commencé"
+    ],
+    "id": "v2-60-4"
+   },
+   {
+    "kind": "trivia",
+    "prompt": "Pourquoi les flamants roses sont-ils roses ?",
+    "options": [
+     "À cause du soleil",
+     "Pour se camoufler",
+     "Ils naissent ainsi",
+     "À cause de leur nourriture"
+    ],
+    "correct": 3,
+    "explanation": "Leur couleur vient des pigments de ce qu’ils mangent. Les petits naissent gris.",
+    "id": "v2-60-5"
+   }
+  ]
+ }
+]

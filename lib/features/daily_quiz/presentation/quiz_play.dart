@@ -9,6 +9,7 @@ import '../../../core/widgets/shared.dart';
 import '../domain/daily_quiz.dart';
 import '../data/daily_quiz_store.dart';
 import 'quiz_art.dart';
+import 'quiz_reveal.dart';
 
 class QuizPlay extends ConsumerStatefulWidget {
   final String day;
@@ -281,7 +282,15 @@ class _QuizPlayState extends ConsumerState<QuizPlay>
                         ),
                       ),
                     ),
-                  if (q.revealed) ...[
+                  if (q.revealed && q.points != null)
+                    QuizReveal(
+                      quiz: q,
+                      userId: store.userId,
+                      reduceMotion: reduce,
+                      startOpen: store.seen(q.day),
+                      onFinished: () => store.markSeen(q.day),
+                    )
+                  else if (q.revealed) ...[
                     TweenAnimationBuilder<double>(
                       tween: Tween(begin: reduce ? 1 : .9, end: 1),
                       duration: reduce
@@ -313,7 +322,7 @@ class _QuizPlayState extends ConsumerState<QuizPlay>
                             const SizedBox(height: 14),
                             for (final p in q.participants)
                               Text(
-                                '${p.name} · ${q.score(p)} / ${q.questions.where((x) => x.kind == 'trivia').length}',
+                                '${p.name} · ${q.triviaScore(p)} / ${q.questions.where((x) => x.kind == 'trivia').length}',
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
                           ],
@@ -347,7 +356,7 @@ class _QuizPlayState extends ConsumerState<QuizPlay>
                     QuizPeople(q.participants),
                     const SizedBox(height: 24),
                     const Text(
-                      'Vous pourrez tout découvrir ensemble dès la dernière réponse envoyée.',
+                      'Les bonnes devinettes et votre score se dévoilent dès la dernière réponse envoyée.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Palette.brown,
@@ -386,10 +395,10 @@ class _QuizPlayState extends ConsumerState<QuizPlay>
                         key: ValueKey(index),
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Eyebrow(
-                            q.questions[index].kind == 'trivia'
-                                ? 'UNE PETITE CURIOSITÉ'
-                                : 'TON REGARD À TOI',
+                          QuizRole(
+                            question: q.questions[index],
+                            people: q.participants,
+                            userId: store.userId,
                           ),
                           const SizedBox(height: 18),
                           Text(

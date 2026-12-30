@@ -51,6 +51,10 @@ class DailyQuizStore {
   }
 
   Future<void> clearDraft(String day) => prefs.remove(key(day));
+  bool seen(String day) =>
+      prefs.getBool('daily-quiz.seen.v1.$userId.$day') ?? false;
+  Future<void> markSeen(String day) =>
+      prefs.setBool('daily-quiz.seen.v1.$userId.$day', true);
   Future<DailyQuiz> get([String? day]) async {
     final cache = 'daily-quiz.cache.v1.$userId.${day ?? 'today'}';
     try {

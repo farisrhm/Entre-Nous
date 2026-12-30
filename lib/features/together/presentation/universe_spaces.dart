@@ -117,7 +117,7 @@ class UniverseSpaces extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               subtitle: const Text(
-                'Cinq questions. Deux regards.',
+                'Réponds, devine, marquez des points.',
                 style: TextStyle(fontSize: 12),
               ),
               trailing: const Icon(Icons.arrow_forward, size: 18),

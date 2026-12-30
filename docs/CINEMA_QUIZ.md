@@ -14,6 +14,8 @@ Affiches : cache disque de 180 fichiers, validité maximale de 30 jours. Collect
 
 `lib/features/daily_quiz` contient les modèles, les brouillons locaux par utilisateur et jour, et les écrans. Source : `backend/supabase/seeds/daily_quizzes_v1.json` : 20 thèmes, 100 questions, quatre choix chacun. Les préférences n’ont pas de bonne réponse ; seul le thème culture générale possède un corrigé.
 
+Depuis la migration `017_quiz_guess.sql`, l’édition 2 remplace ces sondages : 60 jours, 180 questions dont 120 posées deux fois avec les rôles inversés (`backend/supabase/seeds/daily_quizzes_v2.json`). Chaque jour, quatre questions `about` portent tour à tour sur l’un et l’autre (la personne concernée répond, l’autre devine), puis une question `who`, `choice` ou `trivia`. Les formulations `guess` contiennent `{n}`, `{de}` et `{que}`, remplacés par le serveur avec le prénom. Le serveur calcule `points`, `score` et `duel`, uniquement après la double participation. Le script est relançable ; un quiz déjà commencé n’est jamais remplacé. Test : `backend/supabase/tests/quiz_guess.mjs`.
+
 Le serveur détermine le jour en Europe/Paris. Le catalogue initial tourne sur un cycle de 20 jours, avec des participations distinctes chaque jour. Les jours déjà attribués conservent leur quiz. Pour enrichir la collection, ajouter de nouveaux identifiants et positions par migration SQL, sans modifier les questions déjà jouées.
 
 Les utilisateurs n’ont aucun accès direct aux tables de quiz. `daily_quiz_get` masque les réponses du partenaire et le corrigé jusqu’à la double participation. `daily_quiz_save` n’écrit que pour l’utilisateur authentifié, contrôle la version, accepte les répétitions identiques et interdit la modification d’une participation terminée.
