@@ -45,6 +45,7 @@ class PushTarget {
           'cinema',
           'quiz',
           'moment',
+          'word_game',
         ].contains(kind) ||
         !RegExp(r'^[a-zA-Z0-9_-]{1,100}$').hasMatch(entry)) {
       return null;
@@ -61,6 +62,7 @@ class PushTarget {
     'cinema' => '/universe/cinema',
     'quiz' => '/universe/quiz?day=$entryId',
     'moment' => '/universe/moments',
+    'word_game' => '/universe/word-game/$entryId',
     _ => '/universe',
   };
 }
@@ -85,6 +87,7 @@ class PushService extends ChangeNotifier {
     'cinema': true,
     'quiz': true,
     'moment': true,
+    'word_game': true,
     'quiz_reminder': false,
     'cinema_reminder': false,
   };
@@ -391,6 +394,7 @@ class PushService extends ChangeNotifier {
       'cinema',
       'quiz',
       'moment',
+      'word_game',
       'quiz_reminder',
       'cinema_reminder',
     ].contains(category)) {

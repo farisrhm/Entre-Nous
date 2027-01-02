@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f2a1c">
+<title>Super Alyssa</title>
+<style>
+:root{--dark:#1f2a1c;--paper:#fbf6df;--lime:#b7e34b;--red:#e8452f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:var(--dark);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{font:600 16px/1.45 var(--mono);color:var(--paper)}
+#game{position:relative;max-width:480px;height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+header{display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;min-height:calc(56px + env(safe-area-inset-top))}
+#name{flex:1;font-weight:800}
+#score{color:#ff8f7d;font-weight:800;white-space:nowrap}
+#stage{position:relative;flex:1;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+button{font:800 16px/1.25 var(--mono);color:#1c2608;background:var(--lime);border:0;border-radius:0;min-height:52px;padding:12px 16px;box-shadow:inset 0 -5px 0 #7fa626,inset 0 3px 0 #dcf59a;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{box-shadow:inset 0 4px 0 #7fa626}
+button:disabled{opacity:.45}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#mute{min-height:44px;font-size:14px;padding:8px 12px;background:#3a4b35;color:var(--paper);box-shadow:none}
+#box{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--paper);color:#20281c;padding:18px;border:4px solid #20281c;box-shadow:0 0 0 4px var(--paper);display:grid;gap:13px;max-height:calc(100% - 24px);overflow:auto}
+#box h1{font-size:23px;line-height:1.15;font-weight:800;text-wrap:balance}
+#box h1:focus{outline:none}
+#box p{text-wrap:pretty}
+#box .who{color:#b02a17;font-weight:800}
+#box .choices{display:grid;gap:9px}
+#box .choices button{text-align:left;font-size:15px}
+#toast{position:absolute;left:14px;right:14px;top:14px;text-align:center;pointer-events:none}
+#toast span{display:inline-block;background:#20281c;padding:8px 12px;font-size:15px}
+#bar{position:absolute;left:14px;right:14px;top:14px;color:#20281c;background:var(--paper);padding:9px 12px;border:3px solid #20281c;font-weight:800;font-size:15px;display:grid;gap:6px}
+#bar i{display:block;height:12px;background:linear-gradient(var(--red) 0 0) no-repeat 0/var(--v,0%) 100%,#d8d2b4;transition:background-size .5s}
+@media(max-height:640px){body{font-size:15px}#box{padding:12px;gap:9px}#box h1{font-size:20px}button{min-height:44px;padding:8px 12px}#box .choices{gap:7px}#box .choices button{font-size:14px}}
+</style>
+</head>
+<body>
+<main id="game">
+  <header><span id="name">Super Alyssa</span><span id="score" aria-label="Cœurs">♥ 0</span><button id="mute" aria-pressed="false">Son&nbsp;: oui</button></header>
+  <div id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div id="bar" hidden><span id="barname"></span><i></i></div>
+    <div id="toast" role="status"></div>
+    <div id="box" hidden></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fr = t => String(t).replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const day = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Paris'}).format(new Date());
+const left = Math.round((Date.UTC(2027, 0, 23) - Date.parse(day)) / 864e5);
+
+/* ——— Textes à personnaliser ——— */
+const LEVELS = [
+  {name: '28 mars', title: 'Niveau 1 : le 28 mars', how: 'Quelqu’un t’attend au bout du chemin. Touche l’écran pour sauter.',
+   win: 'Faris a rejoint l’équipe !', after: 'Compétence spéciale : te faire rire. Défaut connu : parle beaucoup trop de toi.'},
+  {name: 'L’aquarium', title: 'Niveau 2 : l’aquarium', how: 'Garde le doigt appuyé pour monter, relâche pour descendre. Attrape 8 poissons pour faire venir le légendaire.',
+   win: 'Serranidae légendaire obtenu !', after: 'Personne d’autre au monde ne sait pourquoi c’est si important. Ne leur dis rien.'},
+  {name: 'La canicule', title: 'Niveau 3 : la canicule', how: 'Fais glisser ton doigt pour attraper 10 glaces avant qu’elles fondent. Évite les soleils.',
+   win: 'Canicule vaincue !', after: 'Il fait encore 41 degrés. Mais ça, c’est juste parce que tu es là.'},
+  {name: 'Les acrobates', title: 'Niveau 4 : les acrobates', how: 'Touche à gauche ou à droite pour garder l’équilibre. Tu peux le faire. Enfin… on va voir.',
+   win: 'Le sol a gagné.', after: s => `Tu as tenu ${s} secondes. Note du jury : 10/10. Surtout pour la chute.`},
+  {name: 'Boss : Eddy', title: 'Boss : Eddy', how: 'Changement de joueur : Faris prend la manette. Ce boss est boxeur : surtout, ne le combats pas. Convaincs-le.',
+   win: 'Boss Eddy convaincu !', after: 'Objet obtenu : sa bénédiction. Objet rare, un seul exemplaire.'},
+  {name: '23 janvier', title: 'Dernier niveau : le 23 janvier', how: 'Il ne reste qu’une porte. Touche-la pour frapper.'},
+];
+const OUCH = ['Même pas mal.', 'Le décor s’excuse.', 'On dira que c’était voulu.', 'Le jury n’a rien vu.'];
+// La première réponse de chaque question est la bonne ; elles sont mélangées à l'écran.
+const EDDY = [
+  {ask: 'C’est à quel sujet ?', answers: [
+    ['Je viens vous parler d’Alyssa. J’ai mis une chemise.', 'Hmm. La chemise est repassée. Continue.'],
+    ['Je passais par hasard.', 'Par hasard. Dans mon salon.'],
+    ['Le wifi est bon, chez vous ?', 'Il est excellent. Tu n’auras pas le code.']]},
+  {ask: 'Et à la maison, tu sais faire quoi ?', answers: [
+    ['La vaisselle. Même celle du lendemain.', 'Enfin quelqu’un de sérieux.'],
+    ['Je sais très bien commander.', 'Moi aussi. Assieds-toi et recommence.'],
+    ['Des acrobaties sur un lit.', 'Pardon ?']]},
+  {ask: 'Dernière question. Pourquoi ma fille ?', answers: [
+    ['Parce que chez moi, c’est là où elle est.', '…'],
+    ['Elle rit à mes blagues.', 'Ça prouve surtout qu’elle est gentille.'],
+    ['Mon horoscope était formel.', 'Change d’horoscope.']]},
+];
+const KNOCKS = [
+  'C’est qui ?',
+  'Ton nom de famille ? Non, pas celui-là. Le prochain.',
+  'J’ai essayé de négocier l’ouverture. Ils ne veulent rien entendre avant le 23.',
+  'Je suis juste derrière. Je ne bouge pas.',
+];
+
+/* ——— Dessins ——— */
+const PAL = {h: '#3a1d14', s: '#e8b08a', e: '#1a1210', r: '#d2473a', g: '#77b53c', G: '#568a28', k: '#232c40', b: '#a96c45', d: '#2a1a14', w: '#fff8e6', n: '#4b5878',
+  o: '#f59a2f', y: '#ffd84a', p: '#ff9db8', t: '#c98a4b', c: '#4cc3d9', m: '#6b4a32', a: '#8f9aa8', R: '#e8452f', L: '#d7b3ff', q: '#c68a64'};
+function sprite(rows) {
+  const c = document.createElement('canvas'); c.width = Math.max(...rows.map(r => r.length)); c.height = rows.length;
+  const p = c.getContext('2d');
+  rows.forEach((r, y) => [...r].forEach((k, x) => { if (PAL[k]) { p.fillStyle = PAL[k]; p.fillRect(x, y, 1, 1); } }));
+  return c;
+}
+const aTop = ['...hhhhh....', '..hhhhhhh...', '..hhhssss...', '.hhhsesse...', '.hhhsssss...', '.hhhsssrs...', '.hhhhsss....', '.hhhgggg....', '.hhsggggs...', '.hhsggggs...', '..hsggggs...', '...gGgggg...', '...gGggGg...', '..ggGggGgg..'];
+const ALY = [sprite([...aTop, '....s..s....', '....w..w....']), sprite([...aTop, '...s....s...', '..ww....ww..'])];
+const fTop = ['...bbbbb....', '..bbbbbbb...', '..bbbbbbb...', '..bbbebbe...', '..bbbbbbb...', '..bddddrd...', '...ddddd....', '..kkkwkkk...', '.bkkkkkkkb..', '.bkkkkkkkb..', '.bkkkkkkkb..', '..kkkkkkk...'];
+const FAR = [sprite([...fTop, '..nnn.nnn...', '..nn...nn...', '..nn...nn...', '..ww...ww...']), sprite([...fTop, '...nnnnn....', '...nn.nn....', '...nn.nn....', '...ww.ww....'])];
+const BOSS = sprite(['......qqqqqqqq......', '.....qqwwqqqqqq.....', '....qqwqqqqqqqqq....', '....qqqqqqqqqqqq....', '....qqqqqqqqqqqq....', '...qqqqqqqqqqqqqq...', '...qeeeeeqqeeeeeq...', '...qeweeeeeeweeeq...', '...qqeeeqqqqeeeqq...', '....qqqqqqqqqqqq....', '....qqqdddddddqq....', '....qqddrrrrddqq....', '.....qqqqqqqqqq.....', '......qqqqqqqq......', '...qqwwqqqqqqwwqq...', '..qqqwwwqqqqwwwqqq..', '.qqqqwwwwwwwwwwqqqq.', '.qqRRRRwwwwwwRRRRqq.', '.qRRpRRRwwwwRRpRRRq.', '..RRRRRRwwwwRRRRRR..', '..RRRRRRwwwwRRRRRR..', '...wwwwwwwwwwwwww...', '...yyyyyyooyyyyyy...', '...RRRRRRRRRRRRRR...', '...RwRRRR..RRRRwR...', '...qqqqq....qqqqq...', '..eeeeee....eeeeee..']);
+const HEART = sprite(['.RR.RR.', 'RpRRRRR', 'RRRRRRR', '.RRRRR.', '..RRR..', '...R...']);
+const ICE = sprite(['..ppp...', '.pwpppp.', 'ppppppp.', 'pppppppp', 'wwwwwwww', '.tmtmtt.', '..tmtm..', '..ttmt..', '...tm...', '...t....']);
+const SUN = sprite(['....y....', '.y.....y.', '...ooo...', '..oyyoo..', 'y.oyooo.y', '..ooooo..', '...ooo...', '.y.....y.', '....y....']);
+const BENCH = sprite(['mmmmmmmmmmmmmmmm', 'tttttttttttttttt', '................', 'mmmmmmmmmmmmmmmm', '..aa........aa..', '..aa........aa..', '..aa........aa..']);
+const PUDDLE = sprite(['..cccccccccc..', 'ccwwccccccccc.', '.cccccccccccc.']);
+const PIGEON = sprite(['......aa..', '.....aea..', '.aaaaaaoo.', 'aaanaaa...', '.aannaa...', '...aaa....', '...o.o....']);
+const fish = (x, y) => { const q = {x, y}; return sprite(['...xxxx...', 'x.xxxxxx..', 'xxxyxxexx.', 'xxxyxxxxx.', 'x.xxxxxx..', '...xxxx...'].map(r => r.replace(/x/g, q.x).replace(/y/g, q.y))); };
+const FISH = [fish('o', 'w'), fish('y', 'k'), fish('p', 'w')];
+const LEGEND = sprite(['.....RRRRRRRRR......', '...RRyRRyRRyRRRR....', 'RR.RRRyRRyRRyRRRRR..', 'RRRRRyRRyRRyRRRwRRR.', '.RRRRRyRRyRRyRRewRRR', '.RRRRyRRyRRyRRRRRRRR', 'RRRRRRyRRyRRyRRRRRR.', 'RR.RRyRRyRRyRRRRkk..', '...RRRyRRyRRyRRRR...', '.....oooooooooo.....', '.......oo..oo.......']);
+const JELLY = sprite(['..LLLLL..', '.LLwLLLL.', 'LLLLLLLLL', 'LLeLLLeLL', 'LLLLLLLLL', 'L.L.L.L.L', 'L.L.L.L.L', '.L...L..L']);
+const ROSES = sprite(['.RR.RR.', 'RRRwRRR', '.RgRgR.', '..ggg..', '..www..', '..www..', '...w...']);
+
+const canvas = $('c'), g = canvas.getContext('2d');
+let W = 132, H = 200;
+function resize() {
+  const w = canvas.clientWidth || 390, h = canvas.clientHeight || 600;
+  H = Math.round(W * h / w);
+  canvas.width = W; canvas.height = H;
+  g.imageSmoothingEnabled = false;
+}
+addEventListener('resize', resize);
+const put = (s, x, y) => g.drawImage(s, Math.round(x), Math.round(y));
+const rect = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+function turned(s, x, y, angle, flip = 1) {
+  g.save(); g.translate(Math.round(x), Math.round(y)); g.rotate(angle); g.scale(flip, 1); g.drawImage(s, -s.width / 2, -s.height / 2); g.restore();
+}
+// Lettres en gros pixels, sans police à télécharger.
+const words = {};
+function pixelText(text, x, y, size, color) {
+  const key = text + size + color;
+  if (!words[key]) {
+    const c = document.createElement('canvas'), p = c.getContext('2d', {willReadFrequently: true}), font = `900 ${size}px "Arial Black","Helvetica Neue",Arial,sans-serif`;
+    p.font = font; c.width = Math.ceil(p.measureText(text).width) + 2; c.height = Math.ceil(size * 1.3);
+    p.font = font; p.fillStyle = color; p.textBaseline = 'top'; p.fillText(text, 1, size * .15);
+    const d = p.getImageData(0, 0, c.width, c.height);
+    for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 120 ? 255 : 0;
+    p.putImageData(d, 0, 0); words[key] = c;
+  }
+  put(words[key], x - words[key].width / 2, y);
+}
+function cloud(x, y, c = '#fff') { rect(c, x, y + 4, 24, 5); rect(c, x + 5, y, 11, 5); rect(c, x + 14, y + 2, 6, 3); }
+function bits(list, dt) {
+  for (const b of list) { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += (b.g ?? 120) * dt; b.t -= dt; }
+  for (let i = list.length - 1; i >= 0; i--) if (list[i].t <= 0) list.splice(i, 1);
+}
+const drawBits = list => list.forEach(b => b.s ? put(b.s, b.x, b.y) : rect(b.c, b.x, b.y, 2, 2));
+const spray = (list, x, y, colors, n = 8) => { for (let i = 0; i < n; i++) list.push({x, y, vx: rand(-45, 45), vy: rand(-70, -10), t: rand(.3, .7), c: pick(colors)}); };
+
+/* ——— Son ——— */
+let audio, master, song, off = false, quiet;
+function unlockSound() {
+  // iPhone : sans ceci, le bouton silencieux coupe tout le son de la page.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  if (!navigator.audioSession && !quiet && navigator.maxTouchPoints > 1 && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)) {
+    const n = 8000, v = new DataView(new ArrayBuffer(44 + n)), word = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+    word(0, 'RIFF'); v.setUint32(4, 36 + n, true); word(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); word(36, 'data'); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    quiet = new Audio(URL.createObjectURL(new Blob([v], {type: 'audio/wav'}))); quiet.loop = true;
+  }
+  quiet?.play().catch(() => {});
+}
+function startAudio() {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context || audio) return;
+  unlockSound();
+  audio = new Context(); audio.resume();
+  master = audio.createGain(); master.gain.value = off ? 0 : .5; master.connect(audio.destination);
+}
+for (const type of ['touchend', 'click']) document.addEventListener(type, () => { if (audio && audio.state !== 'running') { unlockSound(); audio.resume().catch(() => {}); } }, true);
+document.addEventListener('visibilitychange', () => { if (!audio) return; if (document.hidden) { audio.suspend(); quiet?.pause(); } else { audio.resume().catch(() => {}); quiet?.play().catch(() => {}); } });
+function beep(f, at, length, loud = .12, wave = 'square', to) {
+  const o = audio.createOscillator(), v = audio.createGain();
+  o.type = wave; o.frequency.setValueAtTime(f, at); if (to) o.frequency.exponentialRampToValueAtTime(to, at + length);
+  v.gain.setValueAtTime(loud, at); v.gain.setValueAtTime(loud, at + length * .6); v.gain.linearRampToValueAtTime(0, at + length);
+  o.connect(v).connect(master); o.start(at); o.stop(at + length + .01);
+}
+const SFX = {
+  jump: t => beep(260, t, .16, .1, 'square', 620), heart: t => { beep(988, t, .07); beep(1319, t + .07, .16); },
+  ouch: t => beep(220, t, .25, .14, 'sawtooth', 70), tap: t => beep(520, t, .05, .08), knock: t => { beep(130, t, .07, .4, 'triangle', 60); beep(130, t + .17, .07, .4, 'triangle', 60); },
+  fall: t => beep(900, t, .7, .1, 'square', 90), win: t => [523, 659, 784, 1047].forEach((f, i) => beep(f, t + i * .1, i === 3 ? .4 : .1, .12)), no: t => { beep(196, t, .14); beep(147, t + .15, .25); },
+};
+SFX.bell = t => [0, .22, .44].forEach(d => { beep(1480, t + d, .5, .09, 'triangle'); beep(2217, t + d, .3, .04, 'sine'); });
+const sfx = name => { if (audio) SFX[name](audio.currentTime + .01); };
+const N = s => s ? 440 * 2 ** ((s - 69) / 12) : 0;
+const TUNES = {
+  parc: {beat: .15, a: [72, 0, 76, 79, 0, 76, 72, 0, 74, 0, 77, 81, 0, 77, 74, 0, 76, 0, 79, 84, 0, 79, 76, 0, 79, 77, 76, 74, 72, 0, 0, 0], b: [48, 55, 50, 57, 52, 55, 43, 48]},
+  mer: {beat: .22, a: [69, 72, 76, 72, 67, 71, 74, 71, 65, 69, 72, 69, 67, 71, 74, 79], b: [45, 43, 41, 43]},
+  chaud: {beat: .13, a: [76, 76, 0, 76, 0, 72, 76, 0, 79, 0, 0, 0, 67, 0, 0, 0, 74, 74, 0, 74, 0, 71, 74, 0, 77, 0, 0, 0, 65, 0, 0, 0], b: [48, 48, 52, 43, 47, 47, 50, 43]},
+  cirque: {beat: .12, a: [79, 78, 77, 78, 77, 76, 75, 74, 73, 72, 0, 71, 72, 0, 0, 0], b: [48, 55, 48, 55]},
+  boss: {beat: .17, a: [57, 0, 57, 60, 0, 57, 63, 62, 57, 0, 57, 60, 65, 64, 60, 0], b: [33, 33, 36, 31]},
+  // Le Canon de Pachelbel : la fréquence 23.01 de Radio Nous.
+  canon: {beat: .3, a: [78, 81, 86, 81, 76, 81, 85, 81, 74, 78, 83, 78, 73, 78, 81, 78, 71, 74, 79, 74, 74, 78, 81, 78, 71, 74, 79, 74, 73, 76, 81, 76], b: [50, 45, 47, 42, 43, 38, 43, 45]},
+};
+function tune(name) {
+  clearInterval(song);
+  const s = TUNES[name];
+  if (!audio || !s) return;
+  let i = 0, next = audio.currentTime + .1;
+  song = setInterval(() => {
+    if (next < audio.currentTime - .3) next = audio.currentTime;
+    while (next < audio.currentTime + .25) {
+      const n = s.a[i % s.a.length];
+      if (n) beep(N(n), next, s.beat * .8, .035);
+      if (i % 4 === 0) beep(N(s.b[(i / 4) % s.b.length]), next, s.beat * 2.4, .11, 'triangle');
+      next += s.beat; i++;
+    }
+  }, 60);
+}
+function cucaracha() {
+  tune();
+  if (!audio) return;
+  let t = audio.currentTime + .2;
+  for (const [n, d] of [[72, .5], [72, .5], [72, .5], [77, 1.5], [81, 1], [72, .5], [72, .5], [72, .5], [77, 1.5], [81, 2.5], [77, 1], [77, .5], [76, .5], [76, .5], [74, .5], [74, 1], [72, 2]]) { beep(N(n), t, d * .28, .09); t += d * .32; }
+}
+$('mute').onclick = () => {
+  off = !off; $('mute').setAttribute('aria-pressed', off); $('mute').textContent = off ? 'Son\u00a0: non' : 'Son\u00a0: oui';
+  if (audio) master.gain.value = off ? 0 : .5;
+};
+
+/* ——— Moteur ——— */
+let scene = null, hearts = 0, clock = 0, last = 0;
+const input = {down: false, x: W / 2, y: 0};
+const love = n => { hearts += n; $('score').textContent = '♥ ' + hearts; };
+function toCanvas(e) { const r = canvas.getBoundingClientRect(); input.x = (e.clientX - r.left) / r.width * W; input.y = (e.clientY - r.top) / r.height * H; }
+canvas.addEventListener('pointerdown', e => { e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch {} toCanvas(e); input.down = true; scene?.tap?.(input.x, input.y); });
+canvas.addEventListener('pointermove', e => { if (input.down || e.pointerType === 'mouse') toCanvas(e); });
+for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => input.down = false);
+addEventListener('blur', () => input.down = false);
+addEventListener('keydown', e => {
+  if (e.target.closest?.('button')) return;
+  if ([' ', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault(); else return;
+  if (e.key === 'ArrowLeft') input.x = Math.max(8, input.x - 9);
+  if (e.key === 'ArrowRight') input.x = Math.min(W - 8, input.x + 9);
+  if (!e.repeat) { input.down = true; scene?.tap?.(e.key === 'ArrowLeft' ? 0 : e.key === 'ArrowRight' ? W : input.x, input.y); }
+});
+addEventListener('keyup', () => input.down = false);
+addEventListener('contextmenu', e => e.preventDefault());
+function step(dt) { clock += dt; scene?.update?.(dt); }
+function frame(now) {
+  // Petits pas fixes : le jeu va à la même vitesse sur tous les écrans.
+  let dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+  while (dt > 0) { step(Math.min(dt, .0167)); dt -= .0167; }
+  scene?.draw(); requestAnimationFrame(frame);
+}
+let toastTimer;
+function toast(text) {
+  $('toast').replaceChildren(Object.assign(document.createElement('span'), {textContent: fr(text)}));
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').replaceChildren(), 1700);
+}
+// Affiche une boîte de dialogue et attend un choix.
+function ask({title, who, text, choices}) {
+  const box = $('box'), add = (tag, t, cls) => { const e = document.createElement(tag); e.textContent = fr(t); if (cls) e.className = cls; box.append(e); return e; };
+  box.replaceChildren(); box.hidden = false; input.down = false; $('toast').replaceChildren();
+  if (title) { const h = add('h1', title); h.tabIndex = -1; h.focus({preventScroll: true}); }
+  if (who) add('p', who, 'who');
+  if (text) { const p = add('p', text); p.setAttribute('role', 'status'); }
+  const row = document.createElement('div'); row.className = 'choices'; if (choices?.length) box.append(row);
+  return new Promise(done => choices?.forEach((c, i) => {
+    const b = document.createElement('button'); b.textContent = fr(c); if (choices.length === 1) b.style.textAlign = 'center';
+    b.onclick = () => { startAudio(); sfx('tap'); box.hidden = true; done(i); };
+    row.append(b);
+  }));
+}
+
+/* ——— Décors ——— */
+function park(off, ground) {
+  rect('#9bd8ee', 0, 0, W, H);
+  for (let i = 0; i < 4; i++) cloud(((i * 53 - off * .15) % 200 + 200) % 200 - 30, 24 + i * 17 % 50);
+  for (let i = 0; i < 5; i++) { const x = ((i * 47 - off * .35) % 235 + 235) % 235 - 50; rect('#8cc99a', x, ground - 34, 44, 40); rect('#8cc99a', x + 8, ground - 42, 28, 10); }
+  for (let i = 0; i < 4; i++) {
+    const x = ((i * 61 - off * .7) % 244 + 244) % 244 - 50;
+    rect('#6b4a32', x + 15, ground - 30, 5, 30); rect('#ffc2d4', x + 4, ground - 52, 28, 18); rect('#ffc2d4', x, ground - 47, 36, 10); rect('#ff9db8', x + 6, ground - 42, 6, 4); rect('#fff0f4', x + 20, ground - 50, 5, 3);
+  }
+  rect('#63a844', 0, ground, W, H); rect('#8ccc5a', 0, ground, W, 3);
+  rect('#d9b47c', 0, ground + 7, W, 15);
+  for (let i = 0; i < 9; i++) rect('#b98f57', ((i * 19 - off) % 171 + 171) % 171 - 12, ground + 10 + i % 3 * 4, 5, 2);
+}
+const walk = (s, x, y, moving = true) => put(s[moving ? (clock * 7 | 0) % 2 : 0], x, y);
+
+/* ——— Niveaux ——— */
+const GAME = [
+  // 1. La course jusqu'à la rencontre
+  () => new Promise(done => {
+    const length = 1500, dust = [], things = [];
+    let x = 0, y = 0, v = 0, safe = 0, met = 0;
+    const kinds = [BENCH, PUDDLE, PIGEON];
+    for (let at = 190, i = 0; at < length - 60; at += rand(112, 140), i++) {
+      things.push({x: at, s: kinds[i % 3], bad: true});
+      for (let k = -1; k < 2; k++) things.push({x: at + 4 + k * 15, s: HEART, up: k ? 27 : 36});
+    }
+    scene = {
+      tap() { if (y === 0 && !met) { v = 182; sfx('jump'); } },
+      update(dt) {
+        const ground = H * .6 | 0;
+        bits(dust, dt); safe -= dt;
+        if (met) { met += dt; if (met > 2.2 && done) { done(); done = null; } return; }
+        x = Math.min(length, x + 64 * dt);
+        if (v || y) { y += v * dt; v -= 480 * dt; if (y <= 0) { y = 0; v = 0; } }
+        for (const t of things) {
+          const tx = t.x - x;
+          if (t.gone || tx > 40 || tx < 0) continue;
+          if (t.bad) {
+            if (safe <= 0 && y < t.s.height - 2 && tx < 32 && tx + t.s.width > 25) { safe = 1.3; sfx('ouch'); toast(pick(OUCH)); }
+          } else if (Math.abs(t.up - y - 6) < 13 && tx < 36 && tx > 18) { t.gone = true; love(1); sfx('heart'); spray(dust, tx, ground - t.up, ['#e8452f', '#ff9db8'], 5); }
+        }
+        if (x >= length) { met = .01; y = 0; sfx('win'); love(5); for (let i = 0; i < 9; i++) dust.push({s: HEART, x: 50 + rand(-8, 14), y: ground - 20, vx: rand(-20, 20), vy: rand(-60, -30), g: 20, t: rand(1, 2)}); }
+      },
+      draw() {
+        const ground = H * .6 | 0;
+        park(x, ground);
+        for (const t of things) if (!t.gone && t.x - x < W && t.x - x > -20) put(t.s, t.x - x, ground - (t.bad ? t.s.height - 2 : t.up + Math.sin(clock * 4 + t.x) * 2));
+        const fx = length + 62 - x;
+        if (fx < W) { g.save(); g.translate(fx + 12, 0); g.scale(-1, 1); put(FAR[0], 0, ground - 16); g.restore(); }
+        if (safe <= 0 || clock * 12 % 2 < 1) walk(ALY, 24, ground - 16 - y, !met && !y);
+        drawBits(dust);
+      },
+    };
+  }),
+  // 2. L'aquarium
+  () => new Promise(done => {
+    const things = [], dust = [];
+    let y = H * .4, v = 0, caught = 0, next = .5, safe = 0, legend = null, end = 0;
+    scene = {
+      update(dt) {
+        bits(dust, dt); safe -= dt;
+        const floor = H - 30;
+        v += (input.down ? -250 : 190) * dt; v = Math.max(-80, Math.min(75, v));
+        y += v * dt; if (y < 20) { y = 20; v = 0; } if (y > floor - 10) { y = floor - 10; v = 0; }
+        if (Math.random() < dt * 3) dust.push({x: 34, y, vx: -8, vy: -18, g: -30, t: 1.3, c: '#cdf3ff'});
+        if (end) { end += dt; if (end > 1.9 && done) { done(); done = null; } return; }
+        next -= dt;
+        if (next <= 0 && !legend) {
+          next = rand(.8, 1.15);
+          const bad = things.length > 2 && Math.random() < .25;
+          things.push({bad, s: bad ? JELLY : pick(FISH), x: W + 12, y: Math.max(28, Math.min(floor - 14, bad ? rand(30, floor - 20) : y + rand(-52, 52))), v: bad ? 30 : rand(38, 52), k: rand(0, 6)});
+        }
+        for (const t of things) {
+          t.x -= t.v * dt; t.yy = t.y + Math.sin(clock * 2.5 + t.k) * (t.bad ? 9 : 3);
+          if (t.gone || Math.abs(t.x - 28) > 13 || Math.abs(t.yy - y) > 11) continue;
+          if (t.bad) { if (safe <= 0) { safe = 1.3; v = 70; sfx('ouch'); toast('Une méduse jalouse.'); } continue; }
+          t.gone = true; caught++; love(1); sfx('heart'); spray(dust, t.x, t.yy, ['#ffd84a', '#fff8e6'], 6); if (!legend) toast(`${caught} sur 8`);
+          if (caught === 8 && !legend) { legend = {x: W + 20, y: H * .35, t: 0}; toast('Le légendaire arrive !'); sfx('win'); }
+        }
+        if (legend) {
+          legend.t += dt;
+          // Il nargue, puis se laisse approcher.
+          const calm = Math.min(1, legend.t / 9);
+          legend.x += ((88 - calm * 56) - legend.x) * dt * 1.6;
+          legend.y = H * .42 + Math.sin(legend.t * 1.7) * H * .24 * (1 - calm * .5);
+          if (legend.t > 11) legend.y += (y - legend.y) * Math.min(1, (legend.t - 11) / 2);
+          if (Math.abs(legend.x - 30) < 17 && Math.abs(legend.y - y) < 13) { end = .01; love(10); sfx('win'); for (let i = 0; i < 4; i++) spray(dust, legend.x, legend.y, ['#ffd84a', '#e8452f', '#fff8e6'], 12); }
+        }
+      },
+      draw() {
+        rect('#1f7fa6', 0, 0, W, H); rect('#2c95b8', 0, 0, W, H * .4); rect('#4fb4cd', 0, 0, W, H * .13);
+        for (let i = 0; i < 4; i++) { g.fillStyle = '#ffffff14'; g.beginPath(); const x = i * 40 - 10 + Math.sin(clock * .4 + i) * 6; g.moveTo(x, 0); g.lineTo(x + 12, 0); g.lineTo(x - 14, H); g.lineTo(x - 36, H); g.fill(); }
+        const floor = H - 30; rect('#d8bf83', 0, floor, W, 30); rect('#ecd9a4', 0, floor, W, 3);
+        for (let i = 0; i < 7; i++) { const x = ((i * 27 - clock * 24) % 189 + 189) % 189 - 15, sway = Math.sin(clock * 2 + i) * 2; if (i % 2) { rect('#e0705c', x, floor - 12, 4, 13); rect('#e0705c', x - 5, floor - 9, 14, 3); rect('#e0705c', x - 5, floor - 14, 3, 6); } else for (let k = 0; k < 6; k++) rect('#3d9a5a', x + sway * k / 5, floor - k * 5, 3, 6); }
+        for (const t of things) if (!t.gone && t.x > -14) { if (t.bad) put(t.s, t.x - 4, t.yy - 4); else turned(t.s, t.x, t.yy, 0, -1); }
+        if (legend) turned(LEGEND, end ? 62 : legend.x, end ? y : legend.y, 0, -1);
+        if (safe <= 0 || clock * 12 % 2 < 1) turned(ALY[(clock * 5 | 0) % 2], 28, y, Math.PI / 2 + v / 220);
+        drawBits(dust);
+      },
+    };
+  }),
+  // 3. La canicule
+  () => new Promise(done => {
+    const things = [], dust = [];
+    let x = W / 2, caught = 0, next = .4, hot = 0, end = 0;
+    input.x = W / 2;
+    scene = {
+      update(dt) {
+        const ground = H * .8 | 0;
+        bits(dust, dt); hot = Math.max(0, hot - dt);
+        const move = input.x - x; x += Math.sign(move) * Math.min(Math.abs(move), (hot ? 55 : 190) * dt); x = Math.max(8, Math.min(W - 8, x));
+        this.moving = Math.abs(move) > 2;
+        if (end) { end += dt; if (end > 1.5 && done) { done(); done = null; } return; }
+        next -= dt;
+        if (next <= 0) { next = Math.max(.55, .95 - caught * .035); const bad = things.length > 1 && Math.random() < .3; things.push({bad, s: bad ? SUN : ICE, x: rand(12, W - 12), y: -10, v: rand(52, 66) + caught * 2.5}); }
+        for (const t of things) {
+          if (t.gone) continue;
+          t.y += t.v * dt;
+          if (Math.abs(t.x - x) < 11 && t.y > ground - 20 && t.y < ground - 1) {
+            t.gone = true;
+            if (t.bad) { hot = 1.4; sfx('ouch'); toast('Coup de chaud !'); continue; }
+            caught++; love(1); sfx('heart'); spray(dust, t.x, t.y, ['#ff9db8', '#fff8e6'], 6); toast(`${caught} sur 10`);
+            if (caught === 10) { end = .01; sfx('win'); things.forEach(o => o.gone = true); }
+          } else if (t.y > ground) { t.gone = true; if (!t.bad) { spray(dust, t.x, ground, ['#ff9db8'], 4); dust.push({x: t.x - 3, y: ground, vx: 0, vy: 0, g: 0, t: 2, c: '#ff9db8'}); } }
+        }
+      },
+      draw() {
+        const ground = H * .8 | 0;
+        rect('#ffc75f', 0, 0, W, H); rect('#ffdb8a', 0, H * .45, W, H);
+        g.fillStyle = '#fff3c4'; g.beginPath(); g.arc(W * .78, 50, 19 + Math.sin(clock * 2), 0, 7); g.fill();
+        for (let i = 0; i < 6; i++) { const h = 34 + i * 29 % 38; rect('#e79a5b', i * 24 - 4, ground - h, 22, h); for (let k = 0; k < 4; k++) if (k * 13 + 8 < h - 6) { rect('#b8683a', i * 24, ground - h + 6 + k * 13, 4, 6); rect('#b8683a', i * 24 + 9, ground - h + 6 + k * 13, 4, 6); } }
+        rect('#8d8071', 0, ground, W, H); rect('#a89a88', 0, ground, W, 3); for (let i = 0; i < 5; i++) rect('#e9dfc9', i * 30 + 4, ground + 18, 16, 3);
+        // Faris garde la place à l'ombre
+        rect('#fff8e6', 15, ground - 38, 2, 38); rect('#e8452f', 2, ground - 40, 28, 5); rect('#e8452f', 7, ground - 44, 18, 4); rect('#fff8e6', 12, ground - 44, 7, 9);
+        put(FAR[0], 3, ground - 16);
+        for (const t of things) if (!t.gone) put(t.s, t.x - 4, t.y - 5);
+        walk(ALY, x - 6, ground - 16, this.moving);
+        if (hot) for (let i = 0; i < 3; i++) rect('#4cc3d9', x - 7 + i * 6, ground - 21 + Math.sin(clock * 10 + i) * 2, 2, 3);
+        if (caught && !end) put(ICE, x + 4, ground - 14);
+        drawBits(dust);
+      },
+    };
+  }),
+  // 4. Les acrobates
+  () => new Promise(done => {
+    let a = .05, va = 0, t = 0, fall = 0, height = 0, vy = 0, x = 0, push = 0, landed = 0, held = 0;
+    const dust = [];
+    toast('Tiens bon !');
+    scene = {
+      tap(px) { if (!fall) { va += px < W / 2 ? -1.05 : 1.05; sfx('tap'); } },
+      update(dt) {
+        bits(dust, dt);
+        if (landed) { landed += dt; if (landed > 2.6 && done) { done(held); done = null; } return; }
+        if (fall) {
+          fall += dt; a += Math.sign(a) * 3.2 * dt; x += Math.sign(a) * 52 * dt; vy += 260 * dt; height += vy * dt;
+          if (height > 41) { height = 41; landed = .01; a = Math.sign(a) * Math.PI; sfx('ouch'); love(10); spray(dust, W / 2 + x, H * .66, ['#fff8e6', '#ffd84a'], 18); setTimeout(() => sfx('win'), 700); }
+          return;
+        }
+        t += dt;
+        push = Math.sin(t * 1.9) * .9 + Math.sin(t * 3.7) * .7;
+        va += (a * (1.6 + t * .32) + push * (.5 + t * .07)) * dt; va *= 1 - .6 * dt; a += va * dt;
+        // Au moins six secondes de gloire ; ensuite, la chute est obligatoire.
+        if (t < 6 && Math.abs(a) > .48) { a = Math.sign(a) * .48; va *= -.3; }
+        if (t > 15) va += Math.sign(a || 1) * (t - 15) * 3 * dt;
+        if (Math.abs(a) > .8) { fall = .01; held = Math.round(t); sfx('fall'); toast('Aïe aïe aïe…'); }
+      },
+      draw() {
+        const floor = H * .68 | 0, bed = floor - 15, cx = W / 2;
+        rect('#3f6f73', 0, 0, W, H); for (let i = 0; i < 9; i++) rect('#477a7e', i * 16, 0, 7, H);
+        rect('#f4e5b8', 14, 52, 30, 36); rect('#1d2b4a', 17, 55, 24, 30); rect('#fff8e6', 32, 59, 4, 4); rect('#f4e5b8', 28, 55, 2, 30);
+        rect('#a5683f', 0, floor, W, H); for (let i = 0; i < 6; i++) rect('#8d5632', 0, floor + 7 + i * 12, W, 2);
+        rect('#7a4727', 22, floor - 29, 5, 31); rect('#7a4727', W - 27, floor - 12, 5, 14); rect('#fff8e6', 27, bed, W - 54, 7); rect('#e8796a', 27, bed + 6, W - 54, 8); rect('#dcefff', 29, bed - 4, 15, 5);
+        // Faris, sur le dos, pieds en l'air
+        turned(FAR[0], cx - 9, bed - 4, -Math.PI / 2); rect('#4b5878', cx - 3, bed - 17, 4, 14); rect('#4b5878', cx + 2, bed - 17, 4, 14); rect('#fff8e6', cx - 4, bed - 20, 5, 3); rect('#fff8e6', cx + 2, bed - 20, 5, 3);
+        turned(ALY[0], cx + 1 + x, bed - 26 + height, Math.PI / 2 + a);
+        if (!fall) { rect('#20281c', 26, 100, W - 52, 7); rect('#b7e34b', cx - 9, 101, 18, 5); rect('#fff8e6', cx + Math.max(-1, Math.min(1, a / .8)) * 37 - 1, 98, 3, 11); }
+        if (landed > .7) ['10', '10', '10'].forEach((n, i) => { const jx = 30 + i * 36, rise = Math.min(1, (landed - .7 - i * .2) * 5); if (rise <= 0) return; const jy = H - 46 * rise; rect('#6b4a32', jx - 1, jy + 20, 3, 40); rect('#fff8e6', jx - 13, jy, 27, 22); pixelText(n, jx, jy + 2, 15, '#e8452f'); });
+        drawBits(dust);
+      },
+    };
+  }),
+  // 5. Eddy
+  async () => {
+    let trust = 0, mood = 0;
+    const dust = [], room = () => {
+      const floor = H * .41 | 0;
+      rect('#e9c98f', 0, 0, W, H); for (let i = 0; i < 12; i++) rect('#dfba79', i * 12, 0, 2, floor);
+      rect('#7a4727', 44, 36, 30, 23); rect('#9bd8ee', 47, 39, 24, 17); rect('#63a844', 47, 50, 24, 6);
+      rect('#9a5f38', 0, floor, W, H); rect('#7a4727', 0, floor, W, 3); rect('#b5382a', 10, floor + 9, W - 20, 12);
+      // Son fauteuil
+      rect('#35523a', 82, floor - 34, 42, 42); rect('#47694c', 77, floor - 15, 9, 23); rect('#47694c', 120, floor - 15, 9, 23);
+      const shake = mood < 0 ? Math.sin(clock * 40) : 0;
+      put(BOSS, 93 + shake, floor - 24 + (mood > 0 ? Math.sin(clock * 12) : 0));
+      walk(FAR, 26, floor - 8, false); put(ROSES, 37, floor - 3);
+      drawBits(dust);
+    };
+    scene = {update(dt) { bits(dust, dt); mood -= Math.sign(mood) * Math.min(Math.abs(mood), dt); }, draw: room};
+    const bar = () => $('bar').querySelector('i').style.setProperty('--v', trust / 3 * 100 + '%');
+    $('barname').textContent = 'Confiance d’Eddy'; $('bar').hidden = false; bar(); sfx('bell');
+    for (const q of EDDY) {
+      const open = q.answers.map((_, i) => i).sort(() => Math.random() - .5);
+      let line = q.ask;
+      for (;;) {
+        const i = open[await ask({who: 'Eddy', text: line, choices: open.map(k => q.answers[k][0])})], reply = q.answers[i][1];
+        if (i === 0) { trust++; bar(); mood = 1; love(5); sfx('heart'); spray(dust, 103, H * .41 - 20, ['#e8452f', '#ff9db8'], 12); await ask({who: 'Eddy', text: reply, choices: ['Continuer']}); break; }
+        mood = -.5; sfx('no'); open.splice(open.indexOf(i), 1); line = `${reply} Bon. ${q.ask}`;
+      }
+    }
+    tune();
+    for (const t of ['…', 'Eddy réfléchit.', 'Eddy réfléchit encore.']) { ask({text: t}); await sleep(1300); }
+    mood = 2; cucaracha();
+    for (let i = 0; i < 12; i++) dust.push({s: HEART, x: rand(10, 110), y: H * .5, vx: rand(-12, 12), vy: rand(-70, -35), g: 12, t: rand(1.5, 3)});
+    await ask({who: 'Eddy', text: 'Bon. Prends soin d’elle. Et ramène la chemise, elle te va bien.', choices: ['Promis']});
+    $('bar').hidden = true;
+  },
+  // 6. La porte
+  async () => {
+    let x = -14, hit = 0, open = 0, wake;
+    const unlocked = left <= 0, dust = [];
+    scene = {
+      tap() { if (x > 24 && wake) { hit = .3; sfx('knock'); const w = wake; wake = null; w(); } },
+      update(dt) { bits(dust, dt); x = Math.min(30, x + 34 * dt); hit = Math.max(0, hit - dt); if (open) open = Math.min(1, open + dt); if (Math.random() < dt * 2) dust.push({x: rand(50, 110), y: H * .5, vx: 0, vy: -14, g: -4, t: 2, c: '#ffd84a'}); },
+      draw() {
+        const floor = H * .54 | 0, d = 56 + (hit ? Math.sin(clock * 60) : 0);
+        rect('#234a5c', 0, 0, W, H); for (let i = 0; i < 26; i++) rect('#fff3c4', i * 37 % W, i * 23 % (floor - 20), 1, 1);
+        rect('#456b4b', 0, floor, W, H); rect('#5e8b60', 0, floor, W, 3); rect('#e8d5a8', 46, floor, 50, 5); rect('#e8d5a8', 38, floor + 5, 66, 6);
+        // L'arche fleurie et la porte
+        rect('#fff8e6', d - 7, floor - 66, 46, 66); rect('#ffd84a', d - 3, floor - 62, 38, 62);
+        if (open) { put(FAR[0], d + 10, floor - 16); } else { rect('#9a4a32', d, floor - 59, 32, 59); rect('#7b3623', d + 15, floor - 59, 2, 59); for (const [a, b] of [[4, 52], [20, 52], [4, 27], [20, 27]]) rect('#b65e43', d + a, floor - b, 8, 18); rect('#ffd84a', d + 12, floor - 28, 2, 4); rect('#ffd84a', d + 18, floor - 28, 2, 4); }
+        for (let i = 0; i < 11; i++) { const c = ['#e8452f', '#ff9db8', '#fff8e6'][i % 3]; rect(c, d - 10 + i * 5, floor - 69 - Math.sin(i / 10 * Math.PI) * 7, 6, 6); } for (let i = 0; i < 5; i++) { rect('#63a844', d - 10, floor - 58 + i * 10, 4, 5); rect('#63a844', d + 38, floor - 58 + i * 10, 4, 5); rect('#ff9db8', d - 9, floor - 55 + i * 10, 3, 3); rect('#ff9db8', d + 39, floor - 55 + i * 10, 3, 3); }
+        pixelText('23.01', d + 16, floor - 94, 15, '#ffd84a');
+        walk(ALY, x, floor - 14, x < 30); drawBits(dust);
+      },
+    };
+    await ask({title: LEVELS[5].title, text: LEVELS[5].how, choices: ['Avancer']});
+    for (const line of KNOCKS) {
+      await new Promise(r => wake = r);
+      ask({who: 'Une voix derrière la porte', text: line + (line === KNOCKS[KNOCKS.length - 1] ? '' : ' (Frappe encore.)')});
+      await sleep(900);
+    }
+    await sleep(1700);
+    if (unlocked) open = .01;
+    love(23); sfx('win');
+    await ask(unlocked
+      ? {title: 'Niveau déverrouillé.', text: 'La porte est ouverte. Joueur 2 t’attend. Cette fois, c’est pour de vrai.', choices: ['Entrer']}
+      : {title: 'Niveau verrouillé.', text: `Ouverture dans ${left} jour${left > 1 ? 's' : ''}. Joueur 2 t’attend déjà derrière la porte. Il t’aime, et il a hâte de jouer toute la vie avec toi.`, choices: ['Voir mon score']});
+  },
+];
+const MUSIC = ['parc', 'mer', 'chaud', 'cirque', 'boss', 'canon'];
+
+/* ——— Partie ——— */
+const memo = {
+  get() { try { return JSON.parse(localStorage.getItem('super-alyssa')) || {}; } catch { return {}; } },
+  set(v) { try { localStorage.setItem('super-alyssa', JSON.stringify(v)); } catch {} },
+};
+function titleScene() {
+  scene = {draw() {
+    const ground = H * .5 | 0; park(clock * 14, ground);
+    pixelText('SUPER', W / 2 + 1, 15, 21, '#20281c'); pixelText('SUPER', W / 2, 13, 21, '#fff8e6');
+    pixelText('ALYSSA', W / 2 + 1, 36, 27, '#20281c'); pixelText('ALYSSA', W / 2, 34, 27, '#e8452f');
+    walk(ALY, 48, ground - 14); walk(FAR, 70, ground - 14); put(HEART, 63, ground - 26 + Math.sin(clock * 3) * 2);
+  }};
+}
+async function run(from = 0) {
+  for (let i = from; i < GAME.length; i++) {
+    const l = LEVELS[i];
+    memo.set({level: i, hearts});
+    $('name').textContent = l.name;
+    if (i < 5) {
+      await ask({title: l.title, text: l.how, choices: ['Jouer']});
+    } else tune('canon');
+    tune(MUSIC[i]);
+    const result = await GAME[i]();
+    if (i === 5) break;
+    if (i !== 4) tune();
+    await ask({title: l.win, text: typeof l.after === 'function' ? l.after(result) : l.after, choices: ['Niveau suivant']});
+  }
+  memo.set({done: true});
+  finish();
+}
+async function finish() {
+  let note = '';
+  for (;;) {
+    const c = await ask({title: `Score final : ${hearts} cœurs`, text: note || 'Record mondial. Aucune autre joueuse n’a le droit de participer.', choices: ['Envoyer mon score à Faris', 'Rejouer depuis le début']});
+    if (c === 1) { hearts = 0; love(0); return run(0); }
+    const text = fr(`🎮 J’ai terminé Super Alyssa avec ${hearts} cœurs. Joueur 2, tiens-toi prêt pour le 23 janvier !`);
+    try {
+      if (navigator.share) { await navigator.share({text}); note = 'Score envoyé. Joueur 2 est très impressionné.'; continue; }
+    } catch (e) { if (e.name === 'AbortError') continue; }
+    try { await navigator.clipboard.writeText(text); note = 'Score copié. Colle-le dans notre conversation.'; } catch { note = 'Fais une capture d’écran et envoie-la-moi.'; }
+  }
+}
+(async () => {
+  resize(); new ResizeObserver(resize).observe($('stage')); titleScene(); requestAnimationFrame(frame);
+  const saved = memo.get(), again = saved.level > 0;
+  const c = await ask({title: 'Notre année 2026, en jeu vidéo.', text: 'Six niveaux, un seul pouce, et aucun moyen de perdre. Mets le son.', choices: again ? [`Reprendre : ${LEVELS[saved.level].name}`, 'Recommencer'] : ['Commencer']});
+  if (again && c === 0) { hearts = saved.hearts || 0; love(0); run(saved.level); } else run(0);
+})();
+</script>
+</body>
+</html>

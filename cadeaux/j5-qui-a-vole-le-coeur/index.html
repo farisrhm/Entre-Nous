@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b1a22">
+<title>Affaire 2301</title>
+<style>
+:root{--dark:#1b1a22;--panel:#282631;--edge:#44404f;--text:#f1edf4;--soft:#bdb7c6;--lamp:#ffd27a;--folder:#d9b377;--sheet:#fbfaf7;--ink:#26222b;--red:#b3262e;--type:"American Typewriter","Courier New",monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--dark);-webkit-text-size-adjust:100%}
+body{color:var(--text);font:400 17px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;min-height:100dvh;overflow-x:hidden}
+h1,h2{font-family:var(--type);font-weight:700;line-height:1.15;text-wrap:balance}
+h1{font-size:36px}h2{font-size:27px}
+h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}
+section{min-height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:calc(26px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
+p{color:var(--soft)}
+button{font:600 17px/1.25 -apple-system,system-ui,"Segoe UI",sans-serif;min-height:52px;padding:14px 20px;border-radius:8px;border:1px solid var(--edge);background:var(--panel);color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.go{background:var(--lamp);border-color:var(--lamp);color:#2a1f06;width:100%}
+.go:disabled{background:var(--panel);border-color:var(--edge);color:var(--soft);cursor:default}
+.plain{background:none;border:0;color:var(--soft);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.say{min-height:78px;color:var(--text)}
+
+/* Dossier */
+.folder{position:relative;background:var(--folder);color:var(--ink);border-radius:4px 12px 12px 12px;padding:26px 20px 24px;margin-top:26px;animation:drop .7s both cubic-bezier(.2,.8,.3,1)}
+.folder::before{content:"Dossier 2301";position:absolute;left:0;top:-28px;height:29px;padding:5px 18px 0;background:var(--folder);border-radius:10px 10px 0 0;font:700 14px/1.4 var(--type)}
+@keyframes drop{from{transform:translateY(-40px) rotate(-3deg);opacity:0}}
+.folder dl{display:grid;gap:12px;margin-top:20px}
+.folder dt{font-size:14px;color:#5b431d}
+.folder dd{margin:0;font:700 17px/1.35 var(--type)}
+
+/* Scène plongée dans le noir */
+.scene{position:relative;border-radius:10px;overflow:hidden;touch-action:none;cursor:none;border:1px solid var(--edge);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.scene svg{display:block;width:100%}
+.dark{position:absolute;inset:0;pointer-events:none;--x:50%;--y:46%;background:radial-gradient(circle 84px at var(--x) var(--y),#ffdf9a1f 0,#0b0a1040 55%,#0b0a10f7 100%);transition:opacity 1s}
+.scene.lit .dark{opacity:0}.scene.lit{cursor:default}
+.spot{position:absolute;width:64px;height:64px;min-height:0;margin:-32px;padding:0;border-radius:50%;background:none;border:2px solid transparent;pointer-events:none}
+.spot.found{border-color:var(--lamp);animation:ping .5s}
+@keyframes ping{from{transform:scale(1.9);opacity:0}}
+.tally{display:flex;justify-content:space-between;font-family:var(--type)}
+
+/* Suspects */
+.suspects{display:grid;gap:12px}
+.suspects button{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;text-align:left;padding:12px 16px 12px 12px}
+.suspects svg{width:58px;height:58px;border-radius:6px;background:#3a3645}
+.suspects b{font:700 17px/1.2 var(--type)}
+.suspects small{display:block;font-weight:400;font-size:15px;line-height:1.4;color:var(--soft);margin-top:3px}
+.suspects button:disabled{opacity:.5;cursor:default}.suspects button:disabled b{text-decoration:line-through}
+
+/* Empreinte */
+.scan{position:relative;width:190px;height:230px;margin:6px auto;border-radius:95px;background:var(--panel);border:2px solid var(--edge);padding:0;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.scan svg{position:absolute;inset:26px 30px;width:126px;height:174px;pointer-events:none}
+.scan path{fill:none;stroke:#7c7589;stroke-width:5;stroke-linecap:round}
+.scan .hot{clip-path:inset(calc(100% - var(--p,0%)) 0 0 0)}.scan .hot path{stroke:var(--lamp)}
+.match{font:700 17px/1.7 var(--type);color:var(--text);list-style:none;padding:0}
+.match li{display:flex;justify-content:space-between;border-bottom:1px solid var(--edge);padding:7px 0;animation:in .4s both}
+.match li span:last-child{color:var(--lamp)}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}}
+
+/* Aveux */
+.sheet{position:relative;background:var(--sheet);color:var(--ink);border-radius:4px;padding:24px 20px}
+.sheet p{color:var(--ink);font:400 17px/1.55 var(--type)}
+.sheet h2{margin-bottom:14px}
+.pad{position:relative;margin-top:18px;border-bottom:2px solid var(--ink);height:130px}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad span{position:absolute;left:0;bottom:8px;color:#6d6673;font-size:15px;pointer-events:none}
+.pair{display:flex;justify-content:space-between}.pair button{padding-inline:4px}
+.proof{width:100%;display:block;border-radius:4px;animation:drop .7s both cubic-bezier(.2,.8,.3,1)}
+.letter{display:grid;gap:14px}
+.letter p{font-size:18px;line-height:1.6;color:var(--text)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="s0">
+  <div class="folder">
+    <h1 tabindex="-1">Qui a volé le cœur de Faris ?</h1>
+    <dl>
+      <div><dt>Victime</dt><dd>Faris, retrouvé avec un sourire idiot</dd></div>
+      <div><dt>Objet volé</dt><dd>Un cœur, en parfait état de marche</dd></div>
+      <div><dt>Vu pour la dernière fois</dt><dd>Hier, aux rayons X, dans la valise d’une certaine Alyssa</dd></div>
+    </dl>
+  </div>
+  <p>Inspectrice, on a besoin de toi. Et ne regarde pas la dernière ligne, c’est sûrement un hasard.</p>
+  <button class="go" data-next>Prendre l’affaire</button>
+</section>
+
+<section id="s1" hidden>
+  <h2 tabindex="-1">La scène du crime. Quelqu’un a coupé le courant.</h2>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 340 380" aria-hidden="true">
+      <rect width="340" height="380" fill="#5d6f86"/><rect y="282" width="340" height="98" fill="#8a6547"/>
+      <path d="M0 282h340" stroke="#4a3626" stroke-width="5"/>
+      <!-- fenêtre -->
+      <rect x="126" y="28" width="92" height="104" rx="3" fill="#1c2747" stroke="#e9e2d5" stroke-width="7"/><path d="M172 28v104M126 80h92" stroke="#e9e2d5" stroke-width="4"/><circle cx="196" cy="54" r="10" fill="#f7e9b7"/>
+      <!-- cadre -->
+      <rect x="32" y="48" width="66" height="78" fill="#c89a4d"/><rect x="40" y="56" width="50" height="62" fill="#f3dccb"/><path d="M49 118c0-17 32-17 32 0Z" fill="#a0394f"/><path d="M50 96c-4-34 34-34 30 0Z" fill="#33211c"/><circle cx="65" cy="86" r="11" fill="#c98f6c"/>
+      <!-- calendrier -->
+      <rect x="250" y="44" width="62" height="74" rx="3" fill="#fff"/><rect x="250" y="44" width="62" height="18" fill="#b3262e"/><text x="281" y="101" text-anchor="middle" font-family="American Typewriter,monospace" font-weight="700" font-size="27" fill="#26222b">23</text><ellipse cx="281" cy="91" rx="24" ry="17" fill="none" stroke="#b3262e" stroke-width="3"/><ellipse cx="281" cy="92" rx="27" ry="15" fill="none" stroke="#b3262e" stroke-width="2" transform="rotate(-9 281 92)"/>
+      <!-- canapé -->
+      <rect x="16" y="196" width="176" height="72" rx="18" fill="#3f6b5c"/><rect x="8" y="226" width="26" height="70" rx="12" fill="#365d50"/><rect x="174" y="226" width="26" height="70" rx="12" fill="#365d50"/><rect x="32" y="246" width="144" height="42" rx="8" fill="#4b7f6d"/>
+      <!-- cintre sans pull -->
+      <path d="M236 160v132M214 296h44M236 172h30" stroke="#33251b" stroke-width="7" stroke-linecap="round"/><path d="M266 176v8l-24 16h50l-26-16" fill="none" stroke="#f1edf4" stroke-width="4" stroke-linejoin="round"/>
+      <!-- table et téléphone -->
+      <ellipse cx="112" cy="330" rx="74" ry="17" fill="#3d2b1e"/><rect x="82" y="312" width="58" height="29" rx="6" fill="#15141a" transform="rotate(-8 111 326)"/><rect x="87" y="316" width="48" height="21" rx="2" fill="#9ed0ef" transform="rotate(-8 111 326)"/><path d="M111 333c-9-6-8-12-4-12 2 0 4 2 4 4 0-2 2-4 4-4 4 0 5 6-4 12Z" fill="#b3262e"/>
+      <!-- plante -->
+      <path d="M284 300h38l-6 46h-26Z" fill="#b8694a"/><path d="M303 300c-30-14-26-44-20-52 14 10 20 28 20 52Zm0 0c-4-34 10-56 22-62 8 22 0 46-22 62Z" fill="#6aa06f"/>
+    </svg>
+    <div class="dark" id="dark"></div>
+  </div>
+  <div class="tally"><span>Indices</span><span id="tally">0 sur 4</span></div>
+  <p class="say" id="clue" role="status">Promène ta lampe torche avec le doigt et fouille la pièce.</p>
+  <button class="go" id="solved" data-next hidden>Voir les suspects</button>
+</section>
+
+<section id="s2" hidden>
+  <h2 tabindex="-1">Trois suspects. À ton avis, qui a fait le coup ?</h2>
+  <div class="suspects" id="suspects"></div>
+  <p class="say" id="alibi" role="status"></p>
+</section>
+
+<section id="s3" hidden>
+  <h2 tabindex="-1" id="scanTitle">Simple vérification. Garde ton doigt posé ici.</h2>
+  <button class="scan" id="scan" aria-label="Scanner mon empreinte"></button>
+  <p id="scanSay" role="status" style="text-align:center;min-height:52px">Les innocentes n’ont rien à craindre.</p>
+  <ul class="match" id="match" hidden></ul>
+  <button class="go" id="caught" data-next hidden>Bon, j’avoue</button>
+</section>
+
+<section id="s4" hidden>
+  <div class="sheet">
+    <h2 tabindex="-1">Aveux complets</h2>
+    <p>Je soussignée Alyssa reconnais avoir volé le cœur de Faris, avec préméditation, un sourire et aucun remords. Je refuse de le rendre.</p>
+    <div class="pad"><span id="hint">Signe ici avec le doigt</span><canvas id="ink" role="img" aria-label="Zone de signature"></canvas></div>
+  </div>
+  <div class="pair"><button class="plain" id="clear">Effacer</button><button class="plain" id="auto">Signer pour moi</button></div>
+  <button class="go" id="sign" disabled>Signer mes aveux</button>
+</section>
+
+<section id="s5" hidden>
+  <h2 tabindex="-1">Affaire classée.</h2>
+  <img class="proof" id="proof" alt="Tes aveux signés, tamponnés « Coupable ». Peine : perpétuité aux côtés de Faris, à partir du 23 janvier 2027.">
+  <button class="go" id="send">Envoyer mes aveux à Faris</button>
+  <p id="sent" role="status"></p>
+  <h2>Déclaration de la victime</h2>
+  <div class="letter" id="letter"></div>
+  <button id="again">Rouvrir le dossier</button>
+</section>
+
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 60) : ms));
+const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Paris'}).format(new Date());
+const left = Math.round((Date.UTC(2027, 0, 23) - Date.parse(today)) / 864e5);
+
+/* ——— Textes à personnaliser ——— */
+// Position en % de la pièce, puis le texte de l'indice.
+const CLUES = [
+  [19, 23, 'Le cadre', 'Une photo de la suspecte. La victime jure qu’elle est là « pour la déco ».'],
+  [82.5, 22, 'Le calendrier', 'Le 23 janvier est entouré. Plusieurs fois. La victime semblait impatiente.'],
+  [78, 49, 'Le cintre', 'Il manque un pull. La suspecte dira qu’il lui va mieux. C’est probablement vrai.'],
+  [33, 86, 'Le téléphone', 'Dernier appel : « Mon amour ». Durée : beaucoup trop longue pour être innocente.'],
+];
+const SUSPECTS = [
+  ['cat', 'Le chat du voisin', '« Je dormais. »', 'Alibi confirmé : il dort depuis 2019.'],
+  ['bot', 'Le livreur', '« J’ai sonné, personne n’a ouvert. »', 'Il n’a volé aucun cœur. Le colis, en revanche, on cherche encore.'],
+  ['her', 'Alyssa', '« Moi ? J’ai juste souri. »', 'Juste souri. C’est donc comme ça qu’elle a fait.'],
+];
+const RESULTS = [['Sourire', 'identique'], ['Remords', 'aucun'], ['Correspondance', '100 %']];
+const LETTER = [
+  'On m’a demandé si je voulais porter plainte. J’ai ri.',
+  'On m’a demandé si je voulais récupérer mon cœur. J’ai dit non. Il n’a jamais été aussi bien gardé.',
+  'Alors emmène-le partout, même loin de moi. Surtout loin de moi : comme ça, il y a toujours un bout de nous qui est ensemble.',
+  left > 1 ? `Ta peine commence dans ${left} jours. J’ai demandé à la purger avec toi.` : left === 1 ? 'Ta peine commence demain. J’ai demandé à la purger avec toi.' : 'Ta peine a commencé. J’ai demandé à la purger avec toi.',
+  'Je t’aime, ma voleuse. Faris',
+];
+
+/* ——— Navigation ——— */
+let current = 0;
+function show(n) {
+  $('s' + current).hidden = true;
+  current = n;
+  $('s' + n).hidden = false;
+  scrollTo(0, 0);
+  $('s' + n).querySelector('h1,h2').focus({preventScroll: true});
+  if (n === 4) preparePad();
+}
+document.querySelectorAll('[data-next]').forEach(b => b.onclick = () => show(current + 1));
+function make(tag, text, parent) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  parent?.append(e);
+  return e;
+}
+
+/* ——— Lampe torche ——— */
+const scene = $('scene');
+let found = 0;
+const spots = CLUES.map(([x, y, name, text]) => {
+  const b = make('button', null, scene);
+  b.className = 'spot';
+  b.style.left = x + '%'; b.style.top = y + '%';
+  b.setAttribute('aria-label', 'Examiner : ' + name);
+  b.onclick = () => discover(spot);
+  b.onfocus = () => aim(x, y);
+  const spot = {x, y, text, b, done: false};
+  return spot;
+});
+function aim(x, y) {
+  $('dark').style.setProperty('--x', x + '%');
+  $('dark').style.setProperty('--y', y + '%');
+}
+function discover(spot) {
+  $('clue').textContent = spot.text;
+  if (spot.done) return;
+  spot.done = true;
+  spot.b.classList.add('found');
+  navigator.vibrate?.(30);
+  $('tally').textContent = `${++found} sur ${CLUES.length}`;
+  if (found === CLUES.length) {
+    scene.classList.add('lit');
+    $('solved').hidden = false;
+  }
+}
+let near = null, hold;
+function search(e) {
+  const box = scene.getBoundingClientRect();
+  const x = Math.max(0, Math.min(100, (e.clientX - box.left) / box.width * 100));
+  // Le doigt cache ce qu'il touche : la lumière se pose un peu au-dessus.
+  const lift = e.pointerType === 'touch' ? 38 : 0;
+  const y = Math.max(0, Math.min(100, (e.clientY - box.top - lift) / box.height * 100));
+  aim(x, y);
+  const hit = spots.find(s => Math.hypot((s.x - x) * box.width / 100, (s.y - y) * box.height / 100) < 36) || null;
+  if (hit === near) return;
+  near = hit;
+  clearTimeout(hold);
+  if (hit) hold = setTimeout(() => discover(hit), 280);
+}
+scene.onpointerdown = e => { try { scene.setPointerCapture(e.pointerId); } catch {} search(e); };
+scene.onpointermove = search;
+
+/* ——— Suspects ——— */
+const FACES = {
+  cat: '<path d="M14 24 12 8l13 8h10l13-8-2 16c5 22-37 22-32 0Z" fill="#d08a4e"/><path d="M20 27h7M33 27h7" stroke="#26222b" stroke-width="3" stroke-linecap="round"/><path d="M27 33h6l-3 3Z" fill="#26222b"/>',
+  bot: '<circle cx="30" cy="30" r="13" fill="#c98f6c"/><path d="M15 25c0-20 30-20 30 0h6v4H15Z" fill="#3f6b9c"/><circle cx="25" cy="32" r="2" fill="#26222b"/><circle cx="35" cy="32" r="2" fill="#26222b"/><path d="M14 58c0-18 32-18 32 0Z" fill="#3f6b9c"/>',
+  her: '<path d="M14 48c-4-52 36-52 32 0Z" fill="#33211c"/><path d="M14 60c0-18 32-18 32 0Z" fill="#a0394f"/><circle cx="30" cy="30" r="12" fill="#c98f6c"/><circle cx="25" cy="28" r="2" fill="#26222b"/><circle cx="35" cy="28" r="2" fill="#26222b"/><path d="M24 34c4 4 8 4 12 0" fill="none" stroke="#26222b" stroke-width="2" stroke-linecap="round"/>',
+};
+for (const [face, name, alibi, reply] of SUSPECTS) {
+  const b = make('button', null, $('suspects'));
+  b.innerHTML = `<svg viewBox="0 0 60 60" aria-hidden="true">${FACES[face]}</svg>`;
+  const t = make('span', null, b);
+  make('b', name, t);
+  make('small', alibi, t);
+  b.onclick = async () => {
+    $('alibi').textContent = reply;
+    if (face !== 'her') { b.disabled = true; return; }
+    for (const other of $('suspects').children) other.disabled = other !== b;
+    b.onclick = null;
+    await wait(2300);
+    show(3);
+  };
+}
+
+/* ——— Empreinte : rester appuyé ——— */
+const ridges = ['M63 88v34', 'M46 128c4-14 1-26 2-38 1-20 29-20 30 0 1 16 2 30-4 48', 'M30 118c4-12 0-24 2-36 4-38 58-38 62 0 2 22 1 40-6 62', 'M15 104c3-10 0-18 3-30 10-54 82-52 90 2 3 24 1 42-4 58', 'M24 38c20-34 66-32 84 4', 'M52 152c4-6 6-10 8-16', 'M70 162c4-8 6-12 8-20'].map(d => `<path d="${d}"/>`).join('');
+$('scan').innerHTML = `<svg viewBox="0 0 126 174">${ridges}</svg><svg class="hot" viewBox="0 0 126 174">${ridges}</svg>`;
+let pressing = 0, caught = false;
+function press(e) {
+  if (caught || pressing) return;
+  e.preventDefault();
+  try { $('scan').setPointerCapture(e.pointerId); } catch {}
+  pressing = performance.now();
+  $('scanSay').textContent = 'Analyse… ne bouge plus.';
+  requestAnimationFrame(fill);
+}
+function fill(now) {
+  if (!pressing) return;
+  const p = Math.max(0, Math.min(1, (now - pressing) / 2200));
+  $('scan').style.setProperty('--p', p * 100 + '%');
+  if (p === 1) convict(); else requestAnimationFrame(fill);
+}
+function release() {
+  if (caught || !pressing) return;
+  pressing = 0;
+  $('scan').style.setProperty('--p', '0%');
+  $('scanSay').textContent = 'Tu as retiré ton doigt. C’est noté au dossier. Recommence.';
+}
+async function convict() {
+  if (caught) return;
+  caught = true; pressing = 0;
+  $('scan').style.setProperty('--p', '100%');
+  navigator.vibrate?.([40, 60, 40]);
+  $('scanTitle').textContent = 'Inspectrice, on a un problème. C’est toi.';
+  $('scanSay').textContent = 'Le cœur a été volé par la personne chargée de le retrouver.';
+  $('match').hidden = false;
+  for (const [what, value] of RESULTS) {
+    const li = make('li', null, $('match'));
+    make('span', what, li); make('span', value, li);
+    await wait(650);
+  }
+  $('caught').hidden = false;
+  $('caught').scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'});
+}
+const scanner = $('scan');
+scanner.onpointerdown = press;
+scanner.onpointerup = scanner.onpointercancel = release;
+scanner.oncontextmenu = e => e.preventDefault();
+// Clavier et lecteur d'écran : une simple activation suffit.
+scanner.onclick = e => { if (e.detail === 0) convict(); };
+
+/* ——— Signature ——— */
+const ink = $('ink');
+let pen, last = null, drawn = 0;
+function preparePad() {
+  const r = Math.min(devicePixelRatio || 1, 3);
+  ink.width = ink.offsetWidth * r; ink.height = ink.offsetHeight * r;
+  pen = ink.getContext('2d');
+  pen.scale(r, r);
+  pen.lineWidth = 3; pen.lineCap = pen.lineJoin = 'round';
+  pen.strokeStyle = pen.fillStyle = '#1d2f7a';
+  drawn = 0;
+  $('sign').disabled = true;
+  $('hint').hidden = false;
+}
+const at = e => { const b = ink.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+ink.onpointerdown = e => { try { ink.setPointerCapture(e.pointerId); } catch {} last = at(e); $('hint').hidden = true; };
+ink.onpointermove = e => {
+  if (!last) return;
+  const p = at(e);
+  pen.beginPath(); pen.moveTo(...last); pen.lineTo(...p); pen.stroke();
+  drawn += Math.hypot(p[0] - last[0], p[1] - last[1]);
+  last = p;
+  $('sign').disabled = drawn < 60;
+};
+ink.onpointerup = ink.onpointercancel = () => last = null;
+$('clear').onclick = preparePad;
+$('auto').onclick = () => {
+  preparePad();
+  pen.font = '54px "Snell Roundhand","Savoye LET","Brush Script MT",cursive';
+  pen.fillText('Alyssa', 24, 88);
+  $('hint').hidden = true;
+  $('sign').disabled = false;
+};
+
+/* ——— Le document final, à garder ——— */
+let file, url;
+function wrap(c, text, x, y, width, line) {
+  let row = '';
+  for (const word of text.split(' ')) {
+    if (row && c.measureText(row + ' ' + word).width > width) { c.fillText(row, x, y); y += line; row = word; }
+    else row += (row ? ' ' : '') + word;
+  }
+  c.fillText(row, x, y);
+  return y + line;
+}
+function drawProof() {
+  const p = document.createElement('canvas'), c = p.getContext('2d'), type = '"American Typewriter","Courier New",monospace';
+  p.width = 1080; p.height = 1350;
+  c.fillStyle = '#d9b377'; c.fillRect(0, 0, 1080, 1350);
+  c.fillStyle = '#fbfaf7'; c.fillRect(50, 50, 980, 1250);
+  c.fillStyle = '#26222b';
+  c.font = `400 32px ${type}`; c.fillText('Affaire 2301', 110, 140);
+  c.font = `700 78px ${type}`; c.fillText('Aveux complets', 110, 240);
+  c.font = `400 40px ${type}`;
+  let y = wrap(c, 'Je soussignée Alyssa reconnais avoir volé le cœur de Faris, avec préméditation, un sourire et aucun remords. Je refuse de le rendre.', 110, 330, 860, 60);
+  c.drawImage(ink, 110, y - 10, 860, 860 * ink.height / ink.width);
+  y += 860 * ink.height / ink.width + 10;
+  c.fillRect(110, y, 860, 4);
+  c.font = `700 44px ${type}`; c.fillText('Peine : perpétuité', 110, y + 90);
+  c.font = `400 36px ${type}`;
+  wrap(c, 'À purger aux côtés de Faris, à partir du 23 janvier 2027. Câlins obligatoires. Aucune remise de peine.', 110, y + 150, 860, 52);
+  c.save();
+  c.translate(800, y - 60); c.rotate(-.2);
+  c.strokeStyle = c.fillStyle = '#b3262e'; c.globalAlpha = .82; c.lineWidth = 9;
+  c.strokeRect(-205, -62, 410, 124);
+  c.font = `700 66px ${type}`; c.textAlign = 'center'; c.fillText('COUPABLE', 0, 24);
+  c.restore();
+  return p;
+}
+$('sign').onclick = () => {
+  const p = drawProof();
+  $('proof').src = p.toDataURL('image/png');
+  p.toBlob(blob => {
+    file = new File([blob], 'aveux-alyssa.png', {type: 'image/png'});
+    url = URL.createObjectURL(blob);
+  }, 'image/png');
+  $('letter').replaceChildren();
+  LETTER.forEach(t => make('p', t, $('letter')));
+  show(5);
+};
+$('send').onclick = async () => {
+  if (!file) return;
+  try {
+    if (navigator.canShare?.({files: [file]})) {
+      await navigator.share({files: [file]});
+      $('sent').textContent = 'Transmis à la victime. Elle sourit encore.';
+      return;
+    }
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+  }
+  const a = make('a'); a.href = url; a.download = file.name; a.click();
+  $('sent').textContent = 'Image enregistrée. Sinon, appuie longuement dessus pour la garder et envoie-la-moi.';
+};
+$('again').onclick = () => location.reload();
+</script>
+</body>
+</html>

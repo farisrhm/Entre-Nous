@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4c34e">
+<title>Radio Nous</title>
+<style>
+:root{--wall:#f4c34e;--ink:#2b2118;--teal:#1b6a68;--deep:#114a4a;--dial:#fff3d0;--red:#d6402f;--round:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--wall);-webkit-text-size-adjust:100%;transition:background 1.2s}
+html.live{background:#123b45}
+body{color:var(--ink);font:500 17px/1.5 var(--round);min-height:100dvh;overflow-x:hidden}
+html.live body{color:#fdf4df}
+h1,h2{font-weight:800;line-height:1.1;text-wrap:balance}
+h1{font-size:40px}h2{font-size:29px}
+h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}
+section{min-height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))}
+button{font:700 17px/1.2 var(--round);min-height:54px;padding:14px 22px;border-radius:27px;border:0;background:var(--ink);color:#fff3d0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.98)}
+button:focus-visible,textarea:focus-visible,input:focus-visible+.knob{outline:3px solid var(--red);outline-offset:3px}
+html.live button{background:var(--wall);color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+
+#s1,#s2,#s3{padding-top:calc(66px + env(safe-area-inset-top))}
+
+/* Le poste */
+.radio{position:relative;background:var(--teal);border-radius:30px;padding:18px;box-shadow:0 10px 0 var(--deep),0 22px 26px #7a540033;margin-top:34px}
+.radio::before{content:"";position:absolute;right:46px;top:-64px;width:5px;height:70px;border-radius:3px;background:#5f5a50;transform:rotate(24deg);transform-origin:bottom;z-index:-1}
+.screen{background:var(--dial);border-radius:16px;padding:12px 14px 10px;overflow:hidden}
+.freq{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.freq small{font-size:15px;font-weight:700}
+canvas{display:block;width:100%;height:58px;margin:6px 0}
+.scale{position:relative;height:36px;border-top:2px solid var(--ink)}
+.scale i{position:absolute;top:0;width:2px;height:7px;background:var(--ink)}
+.scale span{position:absolute;top:11px;font-size:13px;font-weight:700;transform:translateX(-50%)}
+.scale b{position:absolute;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--teal);transform:translateX(-50%)}
+.needle{position:absolute;top:-10px;width:3px;height:42px;margin-left:-1.5px;background:var(--red);border-radius:2px}
+.deck{display:grid;grid-template-columns:1fr 156px;gap:16px;align-items:center;margin-top:18px}
+.grille{height:130px;border-radius:14px;background:radial-gradient(circle,#0c3a3a 3px,transparent 3.6px) 0 0/15px 15px}
+.knob{width:156px;height:156px;border-radius:50%;background:var(--red);position:relative;cursor:grab;touch-action:none;box-shadow:inset 0 0 0 9px #b63122,0 5px 0 #6d1c12;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.knob::after{content:"";position:absolute;left:50%;top:14px;width:9px;height:36px;margin-left:-4.5px;border-radius:5px;background:var(--dial);transform-origin:50% 64px;transform:rotate(var(--turn,0deg))}
+.hiddenRange{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sub{min-height:166px}
+.sub strong{display:block;font-size:21px;line-height:1.2;margin-bottom:6px}
+.sub p+p{margin-top:8px;font-weight:700}
+
+/* Clavier */
+.code{font-size:52px;font-weight:800;line-height:1;text-align:center;letter-spacing:4px;background:var(--dial);border-radius:16px;padding:22px 10px;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keys button{font-size:24px;min-height:62px;border-radius:16px}
+.keys .soft{background:none;color:var(--ink);font-size:16px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-5px)}}
+
+/* Direct */
+.air{display:inline-flex;align-items:center;gap:9px;font-weight:800;color:#fff;background:var(--red);align-self:flex-start;padding:7px 15px;border-radius:9px}
+.air::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+#wave2{height:80px}
+.speech{display:grid;gap:15px;font-size:20px;line-height:1.5}
+.speech p{opacity:.0;transition:opacity 1.2s}.speech p.on{opacity:1}
+#reply{display:grid;gap:12px;opacity:0;visibility:hidden;transition:opacity 1.2s;padding-top:10px}#reply.on{opacity:1;visibility:visible}
+label{font-weight:800;font-size:21px}
+textarea{font:500 17px/1.45 var(--round);width:100%;min-height:104px;padding:14px;border-radius:16px;border:0;background:#fdf4df;color:var(--ink);resize:vertical}
+textarea::placeholder{color:#6f6250}
+#mute{position:absolute;z-index:2;right:16px;top:calc(12px + env(safe-area-inset-top));min-height:44px;padding:8px 16px;font-size:15px}
+@media(max-width:350px){.deck{grid-template-columns:1fr 130px}.knob{width:130px;height:130px}.knob::after{transform-origin:50% 51px}h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<button id="mute" hidden aria-pressed="false">Couper le son</button>
+<main>
+
+<section id="s0">
+  <h1 tabindex="-1">Alyssa, on a retrouvé un vieux poste de radio.</h1>
+  <p>Il ne capte que des émissions qui parlent de nous. Personne ne sait pourquoi.</p>
+  <p>Mets le son, ou tes écouteurs si tu n’es pas seule.</p>
+  <button id="on">Allumer la radio</button>
+</section>
+
+<section id="s1" hidden>
+  <h2 tabindex="-1" id="task">Tourne le bouton rouge et trouve les 4 émissions.</h2>
+  <div class="radio">
+    <div class="screen">
+      <div class="freq"><span id="freq">88.0</span><small id="count">0 sur 4</small></div>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="scale" id="scale" aria-hidden="true"><div class="needle" id="needle"></div></div>
+    </div>
+    <div class="deck">
+      <div class="grille" aria-hidden="true"></div>
+      <div><input class="hiddenRange" id="range" type="range" min="88" max="108" step="0.1" value="88" aria-label="Fréquence"><div class="knob" id="knob" aria-hidden="true"></div></div>
+    </div>
+  </div>
+  <div class="sub" id="sub" role="status"><p>Krrrr… que des parasites par ici.</p></div>
+  <button id="more" hidden>Chercher la 5ᵉ émission</button>
+</section>
+
+<section id="s2" hidden>
+  <h2 tabindex="-1">Il reste une fréquence, absente du cadran.</h2>
+  <p id="riddle" role="status">Pour la trouver, compose la date où l’on se dira oui.</p>
+  <div class="code" id="code" role="status" aria-label="Fréquence composée">––.––</div>
+  <div class="keys" id="keys"></div>
+</section>
+
+<section id="s3" hidden>
+  <h2 tabindex="-1">Radio Nous, 23.01 FM</h2>
+  <span class="air">En direct, pour toi seule</span>
+  <canvas id="wave2" aria-hidden="true"></canvas>
+  <button id="voice" hidden>Écouter la voix de Faris</button>
+  <div class="speech" id="speech"></div>
+  <div id="reply">
+    <label for="words">À toi l’antenne. Une dédicace&nbsp;?</label>
+    <textarea id="words" maxlength="240" placeholder="Pour Faris, qui…"></textarea>
+    <button id="send" disabled>Envoyer ma dédicace</button>
+    <p id="sent" role="status"></p>
+  </div>
+</section>
+
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 60) : ms));
+// Espaces insécables avant la ponctuation française.
+const fr = t => String(t).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Paris'}).format(new Date());
+const left = Math.round((Date.UTC(2027, 0, 23) - Date.parse(today)) / 864e5);
+
+/* ——— Textes à personnaliser ——— */
+// Voix facultatives, à côté de cette page : meteo.mp3, trafic.mp3, flash.mp3, pub.mp3.
+const STATIONS = [
+  {at: 90.4, file: 'meteo.mp3', name: 'La météo du cœur', words: 'Grand soleil sur Alyssa. Risque élevé de sourire en fin de phrase. Les températures montent jusqu’au 23 janvier, où l’on attend une pluie de pétales.', tune: [523, 659, 784, 659, 587, 698, 880, 698], beat: .24, wave: 'triangle'},
+  {at: 95.7, file: 'trafic.mp3', name: 'Info trafic', words: 'Gros bouchon dans la tête de Faris : une pensée pour Alyssa toutes les huit secondes. Aucun itinéraire bis. On vous conseille de rester sur place, c’est joli.', tune: [392, 0, 392, 494, 0, 494, 440, 330], beat: .2, wave: 'square'},
+  {at: 100.9, file: 'flash.mp3', name: 'Flash spécial', words: 'Rebondissement dans l’affaire 2301. La voleuse de cœur a signé ses aveux. La victime demande à partager sa cellule, avec vue sur elle.', tune: [880, 880, 0, 659, 880, 0, 988, 0], beat: .17, wave: 'square'},
+  {at: 105.6, file: 'pub.mp3', name: 'Page de publicité', words: 'Vous dormez loin de votre moitié ? Essayez l’Oreiller. Ne parle pas, ne ronfle pas, ne pique pas la couette. Franchement décevant. Vivement le 23 janvier.', tune: [330, 415, 494, 659, 554, 494, 415, 370], beat: .27, wave: 'sine'},
+];
+const SPEECH = [
+  'Ici Faris, en direct de l’endroit où tu me manques le plus : partout.',
+  'Il n’y a qu’une seule auditrice sur cette fréquence. C’est la seule que je voulais.',
+  'Quand tu es loin, je ne cherche pas la bonne station. Je cherche ta voix. Même fatiguée, même quand le réseau coupe, même au douzième « allô ? ».',
+  left > 1 ? `Plus que ${left} jours. En attendant, garde cette fréquence : j’émets pour toi, tout le temps.` : left === 1 ? 'Plus qu’un jour. En attendant, garde cette fréquence : j’émets pour toi, tout le temps.' : 'On y est. Garde quand même cette fréquence : j’émettrai toujours pour toi.',
+  'Je t’aime. Faris',
+];
+// Facultatif : place un enregistrement nommé « voix.m4a » à côté de cette page.
+const VOICE = 'voix.m4a';
+
+function make(tag, text, parent) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = fr(text);
+  parent?.append(e);
+  return e;
+}
+let current = 0;
+function show(n) {
+  $('s' + current).hidden = true;
+  current = n;
+  $('s' + n).hidden = false;
+  scrollTo(0, 0);
+  $('s' + n).querySelector('h1,h2').focus({preventScroll: true});
+}
+
+/* ——— Son : tout est joué par la page ——— */
+let audio, master, hiss, music, bed, booth, talking, player;
+/* iPhone : sans ceci, le bouton silencieux coupe tout le son de la page. */
+let quiet;
+function unlockSound() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  // iOS plus ancien : un fichier muet joué en boucle fait passer la page en mode « lecture ».
+  if (!navigator.audioSession && !quiet && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) {
+    const n = 8000, v = new DataView(new ArrayBuffer(44 + n));
+    const word = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+    word(0, 'RIFF'); v.setUint32(4, 36 + n, true); word(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true);
+    v.setUint16(32, 1, true); v.setUint16(34, 8, true); word(36, 'data'); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    quiet = new Audio(URL.createObjectURL(new Blob([v], {type: 'audio/wav'})));
+    quiet.loop = true;
+  }
+  quiet?.play().catch(() => {});
+}
+// Après un appel ou un changement d'application, le premier toucher relance le son.
+for (const type of ['touchend', 'click']) document.addEventListener(type, () => {
+  if (audio && audio.state !== 'running') { unlockSound(); audio.resume().catch(() => {}); }
+}, true);
+function startAudio() {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context || audio) return;
+  unlockSound();
+  audio = new Context();
+  audio.resume();
+  master = audio.createGain(); master.gain.value = .8; master.connect(audio.destination);
+  music = audio.createGain(); music.gain.value = 0; music.connect(master);
+  bed = audio.createGain(); bed.connect(music);
+  // Les voix passent par un filtre de vieux poste.
+  const low = audio.createBiquadFilter(); booth = audio.createBiquadFilter();
+  booth.type = 'highpass'; booth.frequency.value = 260;
+  low.type = 'lowpass'; low.frequency.value = 4200;
+  booth.connect(low).connect(music);
+  STATIONS.forEach(loadVoice);
+  hiss = audio.createGain(); hiss.gain.value = 0; hiss.connect(master);
+  const buffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate), data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const noise = audio.createBufferSource(), soft = audio.createBiquadFilter();
+  noise.buffer = buffer; noise.loop = true;
+  soft.type = 'bandpass'; soft.frequency.value = 1700; soft.Q.value = .5;
+  noise.connect(soft).connect(hiss); noise.start();
+  $('mute').hidden = false;
+}
+async function loadVoice(station) {
+  try {
+    const response = await fetch(station.file);
+    if (!response.ok) return;
+    station.clip = await audio.decodeAudioData(await response.arrayBuffer());
+    // La voix est arrivée alors que l'émission est déjà captée.
+    if (locking === station && station.done && !talking) talk(station);
+  } catch {
+    // Sans fichier, l'émission garde sa musique et son texte.
+  }
+}
+function hush() {
+  if (!talking) return;
+  const source = talking;
+  talking = null;
+  source.stop();
+  level(bed, 1, .3);
+}
+function talk(station) {
+  hush();
+  if (!audio || !station.clip) return;
+  const source = audio.createBufferSource();
+  source.buffer = station.clip;
+  source.connect(booth);
+  source.onended = () => { if (talking === source) { talking = null; level(bed, 1, .3); } };
+  talking = source;
+  level(bed, .22, .1);
+  source.start();
+}
+function level(node, value, time = .12) {
+  if (audio) node.gain.setTargetAtTime(value, audio.currentTime, time);
+}
+function note(freq, at, length, wave, loud) {
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = wave; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(loud, at + .02);
+  g.gain.exponentialRampToValueAtTime(.001, at + length);
+  o.connect(g).connect(bed); o.start(at); o.stop(at + length + .05);
+}
+function play(notes, beat, wave) {
+  clearInterval(player);
+  if (!audio || !notes) return;
+  let i = 0, next = audio.currentTime + .05;
+  const loud = wave === 'square' ? .07 : .22;
+  player = setInterval(() => {
+    // Après une mise en pause du téléphone, on repart de maintenant.
+    if (next < audio.currentTime - .3) next = audio.currentTime;
+    while (next < audio.currentTime + .25) {
+      for (const f of [notes[i++ % notes.length]].flat()) if (f) note(f, next, beat * (wave === 'music' ? 5 : 1.6), wave === 'music' ? 'triangle' : wave, loud);
+      next += beat;
+    }
+  }, 60);
+}
+// Le Canon de Pachelbel, en boîte à musique.
+const CANON = [[147, 294, 370, 440], [110, 277, 330, 440], [123, 294, 370, 494], [92, 277, 370, 440], [98, 247, 294, 392], [147, 294, 370, 440], [98, 247, 294, 392], [110, 277, 330, 440]]
+  .flatMap(([low, a, b, c]) => [[low, a * 2], b * 2, c * 2, b * 2]);
+$('mute').onclick = () => {
+  const off = $('mute').getAttribute('aria-pressed') === 'false';
+  $('mute').setAttribute('aria-pressed', off);
+  $('mute').textContent = off ? 'Remettre le son' : 'Couper le son';
+  level(master, off ? 0 : .8, .03);
+  voice.muted = off;
+};
+document.addEventListener('visibilitychange', () => { if (!audio) return; if (document.hidden) { audio.suspend(); quiet?.pause(); } else { audio.resume().catch(() => {}); quiet?.play().catch(() => {}); } });
+
+/* ——— Onde affichée ——— */
+let signal = 0;
+function draw(now) {
+  const c = current === 3 ? $('wave2') : $('wave');
+  if (current === 1 || current === 3) {
+    const r = Math.min(devicePixelRatio || 1, 3), w = c.offsetWidth, h = c.offsetHeight;
+    if (c.width !== Math.round(w * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
+    const p = c.getContext('2d');
+    p.setTransform(r, 0, 0, r, 0, 0);
+    p.clearRect(0, 0, w, h);
+    p.lineWidth = 3; p.lineJoin = 'round';
+    p.strokeStyle = current === 3 ? '#f4c34e' : '#1b6a68';
+    p.beginPath();
+    const t = calm ? 0 : now / 260, s = current === 3 ? 1 : signal;
+    for (let x = 0; x <= w; x += 4) {
+      const clean = Math.sin(x / 17 + t) * Math.sin(x / 61 + t / 3) * h * .4;
+      const rough = (calm ? Math.sin(x * 7.3) / 2 : Math.random() - .5) * h * .7;
+      const y = h / 2 + clean * s + rough * (1 - s);
+      x ? p.lineTo(x, y) : p.moveTo(x, y);
+    }
+    p.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ——— Cadran ——— */
+let freq = 88, angle = 0, tuned = null, locking = null, timer;
+const spot = f => (f - 88) / 20 * 94 + 3 + '%';
+for (let f = 88; f <= 108; f++) {
+  make('i', null, $('scale')).style.left = spot(f);
+  if (f % 4 === 0) make('span', f, $('scale')).style.left = spot(f);
+}
+function tune(value) {
+  freq = Math.max(88, Math.min(108, value));
+  $('freq').textContent = freq.toFixed(1);
+  $('range').value = freq;
+  $('needle').style.left = spot(freq);
+  $('knob').style.setProperty('--turn', (freq - 88) / 20 * 600 + 'deg');
+  const near = STATIONS.reduce((a, b) => Math.abs(b.at - freq) < Math.abs(a.at - freq) ? b : a);
+  const gap = Math.abs(near.at - freq);
+  signal = Math.max(0, Math.min(1, 1.25 - gap / 1.1));
+  level(hiss, .16 * (1 - signal)); level(music, signal * signal);
+  if (gap < 1.3 && tuned !== near) { tuned = near; play(near.tune, near.beat, near.wave); }
+  if (gap >= .8) hush();
+  if (gap >= 1.3 && tuned) { tuned = null; clearInterval(player); }
+  const target = gap < .35 ? near : null;
+  if (target === locking) return;
+  locking = target;
+  clearTimeout(timer);
+  if (target) timer = setTimeout(() => hear(target), 450);
+}
+let heard = 0;
+function hear(station) {
+  if (!talking) talk(station);
+  $('sub').replaceChildren();
+  make('strong', station.name, $('sub'));
+  make('p', station.words, $('sub'));
+  if (station.done) return;
+  station.done = true;
+  heard++;
+  navigator.vibrate?.(25);
+  make('b', null, $('scale')).style.left = spot(station.at);
+  $('count').textContent = `${heard} sur ${STATIONS.length}`;
+  if (heard === STATIONS.length) {
+    $('task').textContent = 'Bizarre. Le poste capte encore quelque chose.';
+    $('more').hidden = false;
+    $('more').scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'});
+  }
+}
+const knob = $('knob');
+const turn = e => { const b = knob.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
+let grip = false;
+knob.onpointerdown = e => { grip = true; angle = turn(e); try { knob.setPointerCapture(e.pointerId); } catch {} };
+knob.onpointermove = e => {
+  if (!grip) return;
+  const now = turn(e), step = ((now - angle + 540) % 360) - 180;
+  angle = now;
+  tune(freq + step / 600 * 20);
+};
+knob.onpointerup = knob.onpointercancel = () => grip = false;
+$('range').oninput = e => tune(+e.target.value);
+
+$('on').onclick = () => { startAudio(); show(1); tune(88); };
+$('more').onclick = () => {
+  clearInterval(player); tuned = locking = null; clearTimeout(timer); hush();
+  level(music, 0); level(hiss, .05);
+  show(2);
+};
+
+/* ——— Fréquence secrète ——— */
+let typed = '';
+const HINTS = ['Que des parasites. Indice : le jour, puis le mois.', 'Toujours rien. Tu n’as quand même pas oublié la date ?', 'Bon : 23, puis 01. Je ne dirai rien à personne.'];
+let misses = 0, busy = false;
+const paint = () => { const d = typed.padEnd(4, '–'); $('code').textContent = d.slice(0, 2) + '.' + d.slice(2); };
+for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'Effacer']) {
+  if (!k) { make('span', '', $('keys')); continue; }
+  const b = make('button', k, $('keys'));
+  if (k === 'Effacer') { b.className = 'soft'; b.onclick = () => { if (!busy) { typed = typed.slice(0, -1); paint(); } }; continue; }
+  b.onclick = async () => {
+    if (busy) return;
+    typed += k; paint();
+    if (typed.length < 4) return;
+    busy = true;
+    await wait(450);
+    if (typed === '2301') return broadcast();
+    $('code').classList.add('shake');
+    $('riddle').textContent = fr(HINTS[Math.min(misses++, HINTS.length - 1)]);
+    await wait(450);
+    $('code').classList.remove('shake');
+    typed = ''; paint(); busy = false;
+  };
+}
+
+/* ——— Émission en direct ——— */
+const voice = new Audio();
+voice.preload = 'auto';
+voice.onloadedmetadata = voice.oncanplay = () => $('voice').hidden = false;
+// L'iPhone ne charge pas le son avant un toucher : on vérifie seulement que le fichier existe.
+fetch(VOICE, {method: 'HEAD'}).then(r => { if (r.ok) $('voice').hidden = false; }).catch(() => {});
+voice.src = VOICE;
+$('voice').onclick = () => {
+  if (!voice.paused) { voice.pause(); return; }
+  voice.play().catch(() => {});
+};
+voice.onplay = () => { $('voice').textContent = 'Mettre en pause'; level(music, .25); };
+voice.onpause = voice.onended = () => { $('voice').textContent = 'Écouter la voix de Faris'; level(music, 1); };
+async function broadcast() {
+  document.documentElement.classList.add('live');
+  document.querySelector('meta[name=theme-color]').content = '#123b45';
+  level(hiss, 0); level(music, 1, .8);
+  play(CANON, .34, 'music');
+  show(3);
+  const lines = SPEECH.map(t => make('p', t, $('speech')));
+  for (const line of lines) {
+    await wait(900);
+    line.classList.add('on');
+    line.scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'});
+    await wait(900 + line.textContent.length * 38);
+  }
+  $('reply').classList.add('on');
+  $('reply').scrollIntoView({block: 'end', behavior: calm ? 'auto' : 'smooth'});
+}
+$('words').oninput = () => $('send').disabled = !$('words').value.trim();
+$('send').onclick = async () => {
+  const text = fr(`📻 Dédicace en direct sur Radio Nous, 23.01 FM : « ${$('words').value.trim()} »`);
+  try {
+    if (navigator.share) {
+      await navigator.share({text});
+      $('sent').textContent = 'Bien reçu. L’animateur est tout ému.';
+      return;
+    }
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    $('sent').textContent = 'Dédicace copiée. Colle-la dans notre conversation.';
+  } catch {
+    $('sent').textContent = 'Fais une capture d’écran et envoie-la-moi.';
+  }
+};
+</script>
+</body>
+</html>

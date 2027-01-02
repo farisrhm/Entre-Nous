@@ -184,7 +184,7 @@ class UniverseSpaces extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               subtitle: const Text(
-                'Memory, puzzle et mots mêlés : choisissons notre jeu.',
+                'Mot mystère, memory, puzzle et mots mêlés.',
                 style: TextStyle(fontSize: 12),
               ),
               trailing: const Icon(Icons.arrow_forward, size: 18),

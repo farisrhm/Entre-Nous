@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#173f3a">
+<title>Le Musée de Nous</title>
+<style>
+:root{--ink:#191715;--card:#fbfaf6;--gold:#c99a3b;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--floor:21dvh}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#173f3a;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.45 var(--sans);color:var(--ink)}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h1:focus,h2:focus{outline:none}
+button{font:700 17px/1.2 var(--sans);letter-spacing:-.01em;min-height:52px;padding:13px 20px;border:0;border-radius:4px;background:var(--ink);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ffcf4a;outline-offset:3px}
+button.light{background:#e6e2d8;color:var(--ink)}
+button:disabled{opacity:.45}
+
+/* Billetterie */
+#desk{position:fixed;inset:0;z-index:5;background:#e9b93c;display:flex;flex-direction:column;justify-content:center;overflow:auto;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#desk.open{transform:translateY(-100%)}
+#desk>div{width:100%;max-width:400px;margin:auto;display:grid;gap:22px}
+#desk h1{font-size:clamp(58px,20vw,88px);letter-spacing:-.055em;line-height:.86}
+#ticket{background:var(--card);padding:18px 20px;display:grid;gap:10px;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+#ticket p{display:flex;justify-content:space-between;gap:16px}
+#ticket b{text-align:right}
+#desk .go{display:grid;gap:10px}
+#desk button.light{background:#f6dc93}
+
+/* Le parcours */
+header{position:fixed;z-index:2;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 18px 0;display:flex;justify-content:space-between;gap:14px;color:#fff;pointer-events:none;font-weight:700;line-height:1.25}
+header span:last-child{white-space:nowrap}
+#hall{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:none}
+#hall::-webkit-scrollbar{display:none}
+.bay{position:relative;flex:none;width:min(100vw,470px);height:100%;scroll-snap-align:center;background:var(--wall);display:flex;align-items:center;justify-content:center;padding:calc(62px + env(safe-area-inset-top)) 22px calc(var(--floor) + 26px)}
+.bay::before{content:"";position:absolute;inset:0 0 var(--floor);background:radial-gradient(ellipse 62% 56% at 50% 42%,#ffffff2b,#fff0)}
+.bay::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--floor);background:linear-gradient(#0003,#0000 24%),repeating-linear-gradient(90deg,#0000 0 77px,#6d4526 77px 78.4px),repeating-linear-gradient(#b07a48 0 21px,#a36e3f 21px 42px);border-top:12px solid var(--skirt)}
+.room0{--wall:#1d4f48;--skirt:#143833}.room1{--wall:#b4532f;--skirt:#833719}.room2{--wall:#23466e;--skirt:#16304e}.room3{--wall:#7b2236;--skirt:#541524}.room4{--wall:#ded9cc;--skirt:#bdb6a5}
+.bay.door{border-left:16px solid #0000001f}
+.panel{position:relative;z-index:1;color:#fff;max-width:330px;display:grid;gap:18px}
+.panel h2{font-size:clamp(46px,15vw,66px);letter-spacing:-.05em;line-height:.9}
+.room4 .panel{color:var(--ink)}
+.work{position:relative;z-index:1;background:none;padding:0;color:var(--ink);display:grid;justify-items:center;gap:16px;text-align:left;border-radius:0;font-weight:500}
+.frame{display:block;line-height:0;background:var(--card);box-shadow:0 14px 22px #0005}
+.frame img,.frame svg,.frame video{display:block;height:min(41dvh,340px);width:auto;max-width:calc(100vw - 84px)}
+.frame.black{border:11px solid #171412;padding:13px}
+.frame.oak{border:13px solid #b98549;border-color:#cb9a5d #a87339 #96642f #b98549}
+.frame.gold{border:20px solid;border-color:#edca70 #c6943a #a87927 #dcb255;outline:3px solid #8b631d;outline-offset:-9px}
+.frame.bare{background:none;box-shadow:none}
+.frame.wide img{height:auto;width:min(calc(100vw - 92px),350px)}
+.cartel{background:var(--card);padding:10px 14px;max-width:270px;box-shadow:0 2px 3px #0004;display:grid;gap:2px;line-height:1.25}
+.cartel b{font-size:17px;letter-spacing:-.015em}
+.cartel small{font-size:14.5px;color:#5a554c}
+.cartel i{font-style:normal;font-size:14.5px;font-weight:700;color:#9b2c1c;margin-top:3px}
+.seen .cartel i{color:#2c6a43}
+.stranger{position:relative;z-index:1;background:none;padding:0;border-radius:50%;box-shadow:0 12px 18px #0006}
+.stranger svg{display:block;width:min(50vw,215px);height:auto}
+.stranger.blink .lids{opacity:1}.lids{opacity:0}
+.sign{color:#fff;font-weight:700;position:relative;z-index:1}
+#nav{position:fixed;z-index:2;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:12px;pointer-events:none}
+#nav button{pointer-events:auto;min-width:64px;font-size:24px;padding:8px 18px;background:var(--card);color:var(--ink)}
+#nav #map{font-size:17px;padding:8px 20px}
+#rooms{display:grid;gap:9px}
+#rooms button{display:flex;justify-content:space-between;gap:12px;text-align:left;background:var(--wall);min-height:58px;align-items:center}
+#rooms .room4{color:var(--ink)}
+#film{width:100%;max-height:52dvh;background:#000}
+
+/* Fiche et salles fermées */
+dialog{border:0;padding:0;color:var(--ink);background:var(--card);max-width:none;max-height:none}
+dialog::backdrop{background:#14110ea6}
+#sheet{position:fixed;inset:auto 0 0;width:100%;max-width:480px;margin:0 auto;max-height:86dvh;overflow:auto;padding:26px 24px calc(22px + env(safe-area-inset-bottom));border-radius:10px 10px 0 0}
+#sheet[open]{display:grid;gap:14px;animation:rise .35s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+#sheet h2{font-size:32px;line-height:1.02}
+#sheet .tech{color:#5a554c}
+#sheet .text{font-size:19px;line-height:1.5;text-wrap:pretty}
+#sheet .row{display:grid;gap:10px;margin-top:4px}
+#listen{display:flex;gap:10px;align-items:center;justify-content:center}
+#listen::before{content:"";width:0;height:0;border:8px solid #0000;border-left:13px solid;border-right:0}
+#listen.on::before{width:13px;height:14px;border:0;border-left:4px solid;border-right:4px solid}
+.full{width:100vw;height:100dvh}
+.full[open]{display:flex;flex-direction:column;justify-content:safe center;overflow:auto;padding:calc(26px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+.full>div{width:100%;max-width:420px;margin:auto;display:grid;gap:18px}
+#secret{background:#0f2f4a;color:#fff}
+#secret h2{font-size:44px}
+#secret p{font-size:20px;line-height:1.5;text-wrap:pretty}
+#secret svg{width:130px;height:auto;justify-self:center}
+#secret button{background:#fff;color:#0f2f4a}
+#book h2{font-size:44px}
+#pad{width:100%;height:min(34dvh,270px);background:#fff;border:2px solid var(--ink);touch-action:none;display:block}
+#book .row{display:grid;grid-template-columns:auto 1fr;gap:10px}
+@media(max-height:620px){.frame img,.frame svg{height:38dvh}.frame.wide img{height:auto}.cartel small{display:none}.stranger svg{width:40vw}:root{--floor:17dvh}.cartel{padding:8px 11px}#desk>div{gap:14px}#desk h1{font-size:58px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header aria-hidden="true"><span id="where"></span><span id="count"></span></header>
+<main id="hall" aria-label="Le parcours du musée"></main>
+<nav id="nav" aria-label="Se déplacer"><button id="prev" aria-label="Œuvre précédente">←</button><button id="map">Plan</button><button id="next" aria-label="Œuvre suivante">→</button></nav>
+
+<div id="desk"><div>
+  <h1 tabindex="-1">Le Musée de Nous</h1>
+  <div id="ticket">
+    <p>Visiteuse <b>Alyssa, seule et unique</b></p>
+    <p>Collection <b>2026, au complet</b></p>
+    <p>Tarif <b>un bisou, à régler le 23</b></p>
+  </div>
+  <div class="go">
+    <button id="with">Entrer avec l’audioguide</button>
+    <button id="without" class="light">Visiter en silence</button>
+  </div>
+</div></div>
+
+<dialog id="sheet" aria-labelledby="t">
+  <h2 id="t" tabindex="-1"></h2><p class="tech" id="tech"></p><video id="film" controls playsinline hidden></video><p class="text" id="text"></p><p id="extra"></p>
+  <div class="row"><button id="listen">Écouter l’audioguide</button><button id="act" hidden></button><button id="close" class="light">Continuer la visite</button></div>
+</dialog>
+<dialog id="plan" class="full" aria-labelledby="pt"><div>
+  <h2 id="pt" tabindex="-1" style="font-size:44px">Plan du musée</h2><p id="tally"></p><div id="rooms"></div><button id="shut" class="light">Fermer le plan</button>
+</div></dialog>
+<dialog id="secret" class="full" aria-labelledby="st"><div>
+  <h2 id="st" tabindex="-1">La salle que personne ne visite</h2>
+  <div id="face"></div><div id="letter" style="display:grid;gap:14px"></div>
+  <button id="voice" hidden>Écouter la voix de Faris</button>
+  <button id="leave">Refermer doucement</button>
+</div></dialog>
+<dialog id="book" class="full" aria-labelledby="bt"><div>
+  <h2 id="bt" tabindex="-1">Le livre d’or</h2>
+  <p>Signe ici, avec ton doigt. Un petit mot, un cœur, un Serranidae : le musée accepte tout.</p>
+  <canvas id="pad" aria-label="Zone de signature"></canvas>
+  <div class="row"><button id="wipe" class="light">Effacer</button><button id="send" disabled>Envoyer à Faris</button></div>
+  <p id="sent" role="status"></p>
+  <button id="back" class="light">Retourner au musée</button>
+</div></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const fr = t => String(t).replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const day = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Paris'}).format(new Date());
+const left = Math.round((Date.UTC(2027, 0, 23) - Date.parse(day)) / 864e5);
+
+/* ——— Œuvres dessinées ——— */
+const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const ART = {
+  hinge: svg(300, 340, '<path fill="#f1e8d3" d="M0 0h300v340H0z"/><path d="M52-10C60 60 220 70 224 150S78 200 84 262s60 60 66 90" fill="none" stroke="#1d4f8f" stroke-width="13"/><path d="M236-10C228 60 70 66 72 146s150 60 146 116-50 60-56 90" fill="none" stroke="#e0a526" stroke-width="13"/><circle cx="145" cy="64" r="22" fill="#f1e8d3" stroke="#8a8272" stroke-width="5"/><path d="M137 56l16 16M153 56l-16 16" stroke="#8a8272" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="203" r="31" fill="#d3402b"/>'),
+  scooter: svg(300, 340, '<path fill="#bfe0d8" d="M0 0h300v340H0z"/><circle cx="226" cy="78" r="34" fill="#ffd35c"/><g fill="#3f8a63"><circle cx="40" cy="150" r="46"/><circle cx="106" cy="128" r="52"/><circle cx="182" cy="154" r="44"/><circle cx="258" cy="142" r="52"/></g><path fill="#2d6a4b" d="M0 168h300v92H0z"/><path fill="#58504a" d="M0 256h300v84H0z"/><path stroke="#f1e8d3" stroke-width="6" stroke-dasharray="34 22" d="M0 312h300"/><g fill="#1b1a19"><circle cx="88" cy="258" r="25"/><circle cx="220" cy="258" r="25"/></g><g fill="#d8d3c6"><circle cx="88" cy="258" r="10"/><circle cx="220" cy="258" r="10"/></g><path fill="#d3402b" d="M56 240c2-30 24-42 54-40l36 2 10 34h22l18-76 18 4-10 46c20 4 36 18 38 36h-24c-8-12-22-14-32-2l-6 14H118c-6-26-44-30-62-18z"/><path fill="#2a1a14" d="M82 190h66v12H82z"/><path stroke="#1b1a19" stroke-width="7" stroke-linecap="round" d="M194 160l-20-8"/><g><path fill="#77b53c" d="M90 192c-4-32 4-54 20-54s20 20 18 54z"/><circle cx="108" cy="120" r="17" fill="#fbfaf6"/><path fill="#e8b08a" d="M110 116h17c0 12-6 18-13 18z"/><path fill="#3a1d14" d="M94 126c-10 12-16 32-22 46 14-4 24-20 28-42z"/><path fill="#232c40" d="M122 194c-2-34 4-62 22-62s20 30 16 62z"/><path stroke="#232c40" stroke-width="12" stroke-linecap="round" d="M150 150l26 4"/><circle cx="146" cy="112" r="18" fill="#1d4f8f"/><path fill="#a96c45" d="M148 108h18c0 13-7 20-14 20z"/></g>'),
+  baiser: svg(300, 340, '<path fill="#33564c" d="M0 0h300v340H0z"/><path fill="#1f3a33" d="M36 306h228v20H36z"/><path fill="#a96c45" d="M58 306V74c0-26 18-44 46-44h46v276z"/><path fill="#e8b08a" d="M242 306V74c0-26-18-44-46-44h-46v276z"/><path fill="#3a1d14" d="M196 30c28 0 46 18 46 44v232h-20V98c0-26-26-40-72-42V30z"/><path fill="#7c4a2c" d="M58 74c0-26 18-44 46-44h46v12h-42c-22 0-36 14-36 34v24H58z"/><path stroke="#191715" stroke-width="4" d="M150 30v276"/><path fill="#fbfaf6" stroke="#191715" stroke-width="4" d="M150 82c-20 0-32 8-38 16 8 10 20 15 38 15s30-5 38-15c-6-8-18-16-38-16z"/><circle cx="150" cy="98" r="10" fill="#191715"/><path fill="#c8503e" stroke="#191715" stroke-width="4" d="M150 134c-12 0-20 5-24 10 5 7 13 10 24 10s19-3 24-10c-4-5-12-10-24-10z"/><path fill="#2a1a14" d="M72 138c8 24 26 38 50 42 10 0 20-4 26-10-16 0-28-8-32-22-14 2-32-2-44-10z"/><g fill="none" stroke="#191715" stroke-width="4"><path fill="#a96c45" d="M58 206h136c12 0 12 24 0 24H58"/><path fill="#e8b08a" d="M242 246H106c-12 0-12 24 0 24h136"/></g>'),
+  sport: svg(300, 340, '<path fill="#e6dcc4" d="M0 0h300v340H0z"/><circle cx="150" cy="166" r="118" fill="#f0c33f"/><path fill="#191715" d="M26 158h248v16H26z"/><g fill="#c9291f"><path d="M50 92h28v148H50zM222 92h28v148h-28z"/></g><g fill="#1f3f63"><path d="M84 116h20v100H84zM196 116h20v100h-20z"/></g><path fill="#a96c45" d="M116 146c0-9 15-9 15 0v38c0 10-15 10-15 0zM131 146c0-9 14-9 14 0v38c0 10-14 10-14 0z"/><path fill="#e8b08a" d="M155 146c0-9 14-9 14 0v38c0 10-14 10-14 0zM169 146c0-9 15-9 15 0v38c0 10-15 10-15 0z"/>'),
+  theatre: svg(300, 340, '<path fill="#1a1512" d="M0 0h300v340H0z"/><path fill="#ffe9a8" opacity=".9" d="M150 0l96 276H54z"/><path fill="#9a5f38" d="M0 276h300v64H0z"/><ellipse cx="150" cy="282" rx="96" ry="14" fill="#ffe9a8"/><g transform="rotate(-7 150 188)"><path fill="#1f3f63" d="M102 118h96a8 8 0 0 1 8 8v132a8 8 0 0 1-8 8h-96z"/><path fill="#16304e" d="M102 118h9v148h-9z"/><g fill="none" stroke="#e2b64c" stroke-width="4"><circle cx="157" cy="186" r="26"/><path d="M131 186h52M157 160c-16 16-16 36 0 52M157 160c16 16 16 36 0 52"/></g><path fill="#e2b64c" d="M126 134h62v9h-62zM138 232h38v7h-38z"/></g><path fill="#a91f26" d="M0 0h92c0 120-26 210-92 250zM300 0h-92c0 120 26 210 92 250z"/><path fill="#7f141b" d="M22 0h14c0 110-10 180-36 220v-26C14 140 22 80 22 0zM58 0h12c0 100-14 170-40 214l-8 8C48 150 58 90 58 0zM278 0h-14c0 110 10 180 36 220v-26C286 140 278 80 278 0zM242 0h-12c0 100 14 170 40 214l8 8C252 150 242 90 242 0z"/><path fill="#c42a31" d="M0 0h300v30c-16 18-34 18-50 0-16 18-34 18-50 0-16 18-34 18-50 0-16 18-34 18-50 0-16 18-34 18-50 0-16 18-34 18-50 0z"/>'),
+  parfum: svg(300, 340, '<path fill="#f3c9c4" d="M0 0h300v340H0z"/><path fill="#e8a49d" d="M0 262h300v78H0z"/><g fill="none" stroke="#fff5ee" stroke-width="9" stroke-linecap="round"><path d="M206 84c26-18 44 14 70-8M204 104c26-4 40 20 66 8M200 62c18-24 44-4 60-28"/></g><path fill="#fff5ee" d="M84 138h132c16 0 26 10 26 26v98c0 16-10 26-26 26H84c-16 0-26-10-26-26v-98c0-16 10-26 26-26z"/><path fill="#d77a34" d="M74 190c34-14 50 12 82 2s44-8 70-2v68c0 9-6 15-15 15H89c-9 0-15-6-15-15z"/><path fill="#f0a35a" d="M84 204h14v54H84z"/><path fill="#c99a3b" d="M126 106h48v32h-48z"/><path fill="#191715" d="M112 60h76v48h-76z"/><path fill="#fbfaf6" d="M116 208h68v36h-68z"/><path fill="#d3402b" d="M150 238c-16-9-17-22-8-23 4 0 7 2 8 6 1-4 4-6 8-6 9 1 8 14-8 23z"/>'),
+  canicule: svg(300, 340, '<path fill="#00000030" d="M6 250h296v20H6z"/><path fill="#ffc63f" d="M0 0h300v254H0z"/><path fill="#ff9c2e" d="M0 84c40-16 74 14 118 2s84-26 122-8 44 10 60 4v172H0z"/><path fill="#f4601f" d="M0 168c34-10 64 18 112 8s76-26 122-10 48 8 66 2v86c-10 0-10 26-20 26s-10-22-20-22-9 62-21 62-9-58-21-58-10 14-22 14-9-20-20-20-8 76-21 76-9-70-21-70-10 30-22 30-10-34-21-34-9 48-21 48-9-46-20-46-10 18-20 18-10-24-23-24z"/><circle cx="214" cy="58" r="26" fill="#fff0b8"/>'),
+  chute: svg(300, 340, '<path fill="#e9dfc8" d="M0 0h300v340H0z"/><path fill="#c9402c" d="M0 292h300v48H0z"/><path fill="#1f3f63" d="M22 206h162v34H22zM22 160h14v132H22zM170 226h14v66h-14z"/><path fill="#fffaf0" d="M38 190h42v16H38z"/><g fill="none" stroke="#191715" stroke-width="5" stroke-linecap="round"><path d="M118 78c52-22 104 2 120 56" stroke-dasharray="2 15"/></g><g fill="#a96c45"><circle cx="58" cy="182" r="15"/></g><path fill="#232c40" d="M72 174h62v20H72z"/><path fill="#4b5878" d="M116 112h11v70h-11zM134 112h11v70h-11z"/><g transform="translate(232 196) rotate(58)"><path fill="#77b53c" d="M-36-13h66l16-7v40l-16-7h-66z"/><circle cx="-52" r="16" fill="#e8b08a"/><path fill="#3a1d14" d="M-52-17c-26-4-42 10-44 34 14-8 20-4 30-2-10-10-4-24 14-32z"/><path fill="#e8b08a" d="M46-10h26v7H46zM46 4h26v7H46z"/></g><path fill="none" stroke="#191715" stroke-width="5" stroke-linecap="round" d="M196 276l-10-12M224 280v-4M262 276l10-12"/>'),
+  gants: svg(300, 340, '<path fill="#d8e6e4" d="M14 10h272v252H14z"/><path fill="#fff" opacity=".55" d="M40 10h46L14 150v-90zM112 10h20L14 242v-40z"/><path fill="#191715" d="M4 262h292v20H4zM26 282h248v58H26z"/><path fill="none" stroke="#191715" stroke-width="6" d="M14 264V10h272v254"/><path fill="none" stroke="#7d6b52" stroke-width="5" d="M104 92c4-44 88-46 92 0"/><g id="gant"><path fill="#c9291f" d="M62 130c0-30 22-44 48-44 30 0 44 20 44 48v44c0 14-10 20-22 20H92c-16 0-24-10-26-24z"/><path fill="#a51c15" d="M62 142c-20 0-24 34-6 42 14 6 26-4 26-18 0-12-6-24-20-24z"/><path fill="#fbfaf6" d="M86 198h56v36H86z"/><path fill="#c9291f" d="M86 210h56v10H86z"/><path fill="#ea6a5d" d="M88 104c8-8 22-8 30-4-10 0-20 4-26 12z"/></g><g transform="translate(302 0) scale(-1 1)"><path fill="#c9291f" d="M62 130c0-30 22-44 48-44 30 0 44 20 44 48v44c0 14-10 20-22 20H92c-16 0-24-10-26-24z"/><path fill="#a51c15" d="M62 142c-20 0-24 34-6 42 14 6 26-4 26-18 0-12-6-24-20-24z"/><path fill="#fbfaf6" d="M86 198h56v36H86z"/><path fill="#c9291f" d="M86 210h56v10H86z"/></g><path fill="#e2b64c" d="M104 298h92v26h-92z"/>'),
+  chemise: svg(300, 340, '<path fill="#e5dcc6" d="M14 10h272v304H14z"/><path fill="none" stroke="#191715" stroke-width="6" d="M14 10h272v304H14z"/><path fill="#fff6d2" d="M150 20l94 290H56z"/><path fill="none" stroke="#7d6b52" stroke-width="5" stroke-linecap="round" d="M150 62c-2-12 14-12 12-24-2-9-16-9-18 0M150 62l-52 30M150 62l52 30"/><path fill="#27344f" d="M118 78l-50 24-30 78 36 16 14-34v118h124V162l14 34 36-16-30-78-50-24-32 20z"/><path fill="#3b4b6d" d="M118 78l32 20-20 24-22-38zM182 78l-32 20 20 24 22-38z"/><path fill="none" stroke="#1a2438" stroke-width="3" d="M150 100v180"/><g fill="#e6dfcd"><circle cx="150" cy="134" r="4"/><circle cx="150" cy="168" r="4"/><circle cx="150" cy="202" r="4"/><circle cx="150" cy="236" r="4"/></g><path fill="none" stroke="#3b4b6d" stroke-width="4" d="M176 146h28v28h-28z"/>'),
+  vide: svg(300, 360, '<path fill="#fffdf4" d="M0 0h300v360H0z"/><path fill="#fff3c9" d="M150-60L300 360H0z"/><g fill="none" stroke="#d9cfae" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"><circle cx="112" cy="150" r="27"/><circle cx="188" cy="136" r="29"/><path d="M70 330c-4-70 6-136 42-136 24 0 34 26 38 54 4-34 14-64 40-64 42 0 46 76 42 146"/></g>'),
+};
+const PORTRAIT = `<svg viewBox="0 0 220 270" aria-hidden="true"><ellipse cx="110" cy="135" rx="109" ry="134" fill="#c99a3b"/><ellipse cx="110" cy="135" rx="101" ry="126" fill="#8b631d"/><ellipse cx="110" cy="135" rx="94" ry="119" fill="#2f4a3c"/><clipPath id="ID"><ellipse cx="110" cy="135" rx="94" ry="119"/></clipPath><g clip-path="url(#ID)"><path fill="#1d2436" d="M14 270c2-54 40-72 96-72s94 18 96 72z"/><path fill="#fbfaf6" d="M88 196l22 44 22-44z"/><path fill="#8f5836" d="M90 168h40v34l-20 16-20-16z"/><ellipse cx="62" cy="120" rx="9" ry="15" fill="#9a603c"/><ellipse cx="158" cy="120" rx="9" ry="15" fill="#9a603c"/><path fill="#a96c45" d="M62 110c0-42 20-62 48-62s48 20 48 62c0 48-20 80-48 80s-48-32-48-80z"/><path fill="#c48a61" d="M88 62c10-8 26-8 34-2-14 0-24 4-32 12z"/><path fill="#2a1a14" d="M66 136c6 10 20 8 28 2 8-5 24-5 32 0 8 6 22 8 28-2-2 36-20 58-44 58s-42-22-44-58z"/><path fill="#c8705e" d="M94 153c10 5 22 5 32 0-4 11-28 11-32 0z"/><path fill="none" stroke="#2a1a14" stroke-width="5" stroke-linecap="round" d="M76 98c6-5 16-5 21-1M123 97c6-4 16-4 21 1"/><path fill="none" stroke="#83502f" stroke-width="4" stroke-linecap="round" d="M110 112v18c-3 3-6 3-8 2"/><ellipse cx="87" cy="113" rx="11" ry="8" fill="#fff"/><ellipse cx="133" cy="113" rx="11" ry="8" fill="#fff"/><g class="eyes"><circle cx="87" cy="113" r="5.4" fill="#1a1210"/><circle cx="133" cy="113" r="5.4" fill="#1a1210"/></g><g class="lids"><ellipse cx="87" cy="113" rx="12" ry="9" fill="#a96c45"/><ellipse cx="133" cy="113" rx="12" ry="9" fill="#a96c45"/><path stroke="#2a1a14" stroke-width="3" fill="none" d="M76 115c6 5 16 5 22 0M122 115c6 5 16 5 22 0"/></g></g></svg>`;
+
+/* ——— Textes à personnaliser ———
+   Audioguide : dépose à côté de cette page un MP3 portant le nom « id » de l'œuvre
+   (accueil.mp3, rencontre.mp3…). Sans fichier, la voix du téléphone lit le texte. */
+const WELCOME = {id: 'accueil', text: 'Bienvenue au Musée de Nous. La collection est petite, mais le conservateur est très amoureux. Merci de ne pas courir, de ne pas nourrir le Serranidae, et de pleurer loin des tableaux.'};
+const TOUR = [
+  {room: 'Salle 1', name: 'Les débuts', intro: 'Tout a failli s’arrêter avant même de commencer. La preuve, dès la première œuvre.'},
+  {id: 'hinge', frame: 'black', title: 'Deux trajectoires, deux croisements', tech: 'Hinge. Hasard, suppression, re-hasard.', text: 'Première tentative : un match. Et puis plus rien, supprimés. N’importe qui aurait continué sa route. Mais les deux lignes se sont retrouvées, et elles ont matché une seconde fois. Le musée ne croit pas au hasard. Il croit aux deuxièmes matchs.'},
+  {id: 'scooter', frame: 'oak', title: 'Le Carrosse', tech: '28 mars 2026. Scooter, trompe-l’œil et bois de Vincennes.', text: 'Il est venu la chercher en scooter. Il y a eu des trompe-l’œil, puis le bois de Vincennes, et des heures entières à parler. Les arbres ont tout entendu. Ils refusent de témoigner, mais ils confirment : c’était déjà plié.'},
+  {stranger: true},
+  {id: 'serranidae', frame: 'oak', photo: 'aquarium.jpg', alt: 'Alyssa devant un aquarium, le doigt pointé', title: 'La Jeune Femme au Serranidae', tech: 'Mai 2026. Photographie et mystère marin.', text: 'Que montre-t-elle du doigt ? Nos experts ont rédigé quatre cents pages sur la question. Deux personnes seulement connaissent la réponse. Quand on les interroge, elles rient. Le musée a abandonné.'},
+  {id: 'disney', frame: 'black', photo: 'disney.jpg', alt: 'Faris et Alyssa pistolet laser en main, à Disneyland', title: '999 999 points', tech: '9 mai 2026. Pistolet laser et mauvaise foi.', text: 'Le score est authentique. Le musée n’a pas pu déterminer lequel des deux tireurs l’a obtenu : chacun a sa version. Notez la concentration, à gauche, et les yeux fermés, à droite. Le lendemain allait être un jour important.'},
+  {id: 'baiser', frame: 'gold', title: 'Le Premier Baiser', tech: '10 mai 2026. Un seul bloc de pierre.', text: 'Le sculpteur a tout taillé dans un seul bloc, parce qu’il n’a pas réussi à les séparer. Depuis ce 10 mai, personne n’y est arrivé. Le musée a cessé d’essayer.'},
+  {room: 'Salle 2', name: 'Les grandes épreuves', intro: 'Certaines œuvres peuvent provoquer des fous rires, des courbatures ou des bleus.'},
+  {id: 'rando', frame: 'oak', photo: 'rando.jpg', alt: 'Faris et Alyssa en randonnée, doigts levés, devant la forêt', title: 'Les Conquérants, juste avant la PLS', tech: 'Fontainebleau. Soleil, bosses et jambes en coton.', text: 'Ils sourient. C’est donc une photographie prise avant la fin. La suite n’est pas exposée, par respect pour les modèles, retrouvés en position latérale de sécurité. Le geste de la main s’adresse aux bosses.'},
+  {id: 'canicule', frame: 'bare', title: 'Sans titre (beaucoup trop chaud)', tech: 'Été 2026. Huile fondue.', text: 'À son arrivée, cette toile mesurait deux mètres. C’était avant la canicule. Le fabricant accuse la météo. Faris, lui, accuse Alyssa. L’enquête a conclu que les deux avaient raison.'},
+  {id: 'chute', frame: 'black', title: 'La Chute', tech: '2026. Matelas, confiance et gravité.', text: 'Première seconde : la grâce. Deuxième seconde : le doute. Troisième seconde : le sol. Les artistes n’avaient pas prévu cette fin. Le sol non plus.'},
+  {id: 'sport', frame: 'black', title: 'Les Athlètes', tech: '2026. Sueur, fonte et encouragements.', text: 'Lui compte ses répétitions. Elle compte aussi celles de lui. Les deux totaux ne sont jamais tombés d’accord. Le musée rappelle que se regarder dans le miroir entre deux séries fait partie de l’entraînement.'},
+  {id: 'gants', frame: 'bare', title: 'Les Gants d’Eddy', tech: 'Cuir, sueur et autorité naturelle.', text: 'Ces gants n’ont jamais servi contre Faris. À ce jour. Merci de ne pas toucher la vitrine, de ne pas parler trop fort, et de dire bonjour en passant.', sign: 'Le gardien est en pause. Il s’entraîne.'},
+  {id: 'chemise', frame: 'bare', title: 'La Chemise', tech: 'Coton, repassé une seule fois.', text: 'Selon la légende, Faris la portait le jour où il a affronté Eddy. On distingue encore, au niveau du col, une légère trace de panique. La chemise a survécu. Faris aussi.'},
+  {stranger: true},
+  {room: 'Salle 3', name: 'Les sorties', intro: 'Et les soirées où on n’est pas sortis du tout. Ce sont parfois les meilleures.'},
+  {id: 'gateau', frame: 'oak', photo: 'gateau.jpg', alt: 'Un bento cake décoré de gants de boxe, avec écrit Happy Birthday my soldier', title: 'Le Gâteau du soldat', tech: 'Crème, gants de boxe et amour en bento.', text: 'Commandé par Alyssa pour l’anniversaire de Faris, qu’elle a organisé elle-même. Les conservateurs voulaient le garder pour l’éternité. Le soldat avait faim. Il ne reste que cette photographie, et un très grand souvenir.'},
+  {id: 'pizza', frame: 'black', photo: 'pizza.jpg', alt: 'Alyssa se sert une part de pizza', title: 'La Cène, version pizza', tech: 'Deux boîtes, un canapé, un film.', text: 'Scène de la vie quotidienne, rejouée de très nombreuses fois. Observez le geste : précis, rapide, sans aucune hésitation. Observez aussi la deuxième boîte. Quant au film, personne n’est certain d’en avoir vu la fin.'},
+  {id: 'theatre', frame: 'gold', title: 'Passeport', tech: 'Un soir au théâtre. Velours rouge et trois coups.', text: 'Ils étaient venus voir une pièce. Pendant toute la soirée, il y en avait une deuxième, sur le siège d’à côté. Faris a beaucoup regardé la deuxième. Il recommande les deux.'},
+  {id: 'peinture', frame: 'oak', photo: 'peinture.jpg', alt: 'Deux toiles blanches, de la peinture et des pétales de rose', title: 'Atelier aux pétales', tech: 'Toiles, bougie et pétales de rose.', text: 'Les toiles sont encore blanches. C’est l’instant préféré du conservateur, celui où tout peut encore arriver. Pour ce qui est du résultat, le musée négocie toujours avec les deux artistes.'},
+  {id: 'elephant', frame: 'black', photo: 'elephant.jpg', alt: 'Faris et Alyssa devant un éléphant au musée', title: 'L’Éléphant qui n’a pas bougé', tech: 'Paris, le musée des animaux empaillés.', text: 'Il est resté parfaitement immobile pendant toute la visite. Un grand professionnel. Il a vu passer des millions de visiteurs, et il les a tous oubliés. Sauf deux.'},
+  {id: 'parfum', frame: 'gold', title: 'Sillage', tech: 'Musée du parfum. Notes de tête, notes de cœur.', text: 'Des fleurs rares, des essences précieuses, des flacons par centaines. Faris a tout senti, par politesse. Son parfum préféré n’était pas dans la collection. Il se tenait juste à côté de lui.'},
+  {room: 'Salle 4', name: 'Les chefs-d’œuvre', intro: 'La salle la plus surveillée du musée. Surtout par le conservateur.'},
+  {id: 'vaux', frame: 'gold', photo: 'vaux.jpg', alt: 'Faris et Alyssa se regardent dans la bibliothèque du château', title: 'Conversation à voix basse', tech: 'Vaux-le-Vicomte. Dorures, livres et silence.', text: 'Ils ont visité le château, puis ils sont revenus pour le 14 juillet. Des plafonds peints, un lustre, des siècles d’histoire. Et aucun des deux ne regarde le décor. On les comprend.'},
+  {id: 'canette', frame: 'oak', photo: 'canette.jpg', alt: 'Alyssa sourit, une canette à la main', title: 'La Joconde à la canette', tech: 'Lumière de fin de journée.', text: 'Le même sourire en coin. Le même mystère. Des générations de chercheurs se demanderont à quoi elle pensait. Faris a une théorie : elle venait d’avoir raison.'},
+  {id: 'grimace', frame: 'black', photo: 'grimace.jpg', alt: 'Alyssa fait une grimace, tête contre tête avec Faris', title: 'Étude de grimace, avec lunettes', tech: 'Clair-obscur et grand sérieux.', text: 'Deux écoles s’affrontent ici. À gauche, l’expressionnisme. À droite, un homme qui fait semblant de rester sérieux. Les experts estiment qu’il a tenu encore deux secondes.'},
+  {id: 'slow', frame: 'gold', photo: 'slow.jpg', alt: 'Faris et Alyssa dansent un slow', title: 'L’Élégance', tech: 'Un slow, au mariage des autres.', text: 'Le titre était déjà écrit sur l’œuvre : le musée n’a rien eu à faire. Ils dansent au mariage de quelqu’un d’autre. Regardez bien son sourire à lui. Il prend des notes pour le 23 janvier.'},
+  {stranger: true},
+  {id: 'fleurs', frame: 'oak', photo: 'fleurs.jpg', alt: 'Faris et Alyssa dans un ascenseur, elle tient un bouquet', title: 'Nature morte avec femme bien vivante', tech: 'Octobre 2026. Roses, miroir et ascenseur.', text: 'Les spécialistes admirent les roses. Les spécialistes ont tort. Regardez à droite. Voilà. Maintenant, vous comprenez pourquoi le photographe sourit.'},
+  {id: 'regard', frame: 'black wide', photo: 'voiture.jpg', alt: 'Faris et Alyssa se regardent en voiture', title: 'Le Regard', tech: 'Octobre 2026. Intérieur de voiture.', text: 'Préparer un mariage, ce sont des listes, des appels et des décisions. Et puis parfois, une voiture, et ce regard-là. Les historiens situent précisément à cet instant la disparition du stress.'},
+  {id: 'officiel', frame: 'gold', photo: 'officiel.jpg', alt: 'Faris embrasse Alyssa, qui lève deux doigts d’honneur', title: 'Portrait officiel du couple', tech: 'Paris. Tendresse et diplomatie.', text: 'Destiné aux ambassades et aux albums de famille. Une version plus convenable a été demandée. Le couple a répondu avec le même geste.'},
+  {id: 'rouge', frame: 'oak', photo: 'demande.jpg', alt: 'Faris et Alyssa se sourient sous un ballon en forme de cœur, dans une lumière rouge', title: 'Étude en rouge', tech: '19 décembre 2026. Lumière, ballon et film d’animation.', text: 'Un cœur, un costume, un petit film. Il avait tout préparé, sauf une chose : sa réaction à elle. C’est la plus belle partie du tableau, et la seule qu’il n’a pas écrite.'},
+  {id: 'soir', frame: 'gold', photo: 'nous.jpg', alt: 'Faris et Alyssa main dans la main au bord de l’eau, le soir', title: 'Deux silhouettes au bord du soir', tech: 'Été 2026. Pièce maîtresse de la collection.', text: 'Le Louvre a téléphoné. Orsay a téléphoné. Le musée a refusé toutes les offres. Il y a des œuvres qu’on ne vend pas. On les épouse.'},
+  {room: 'Salle 5', name: 'À venir', intro: 'Cette salle sent encore la peinture fraîche.'},
+  {id: 'final', frame: 'gold', art: 'vide', title: 'Sans titre, pour l’instant', tech: '23 janvier 2027. Œuvre en cours.', text: 'Le cadre est prêt. La lumière est réglée. Il ne manque que les deux artistes. Vernissage le 23 janvier. Tenue élégante exigée, larmes autorisées.',
+   extra: left > 1 ? `Ouverture au public dans ${left} jours.` : left === 1 ? 'Ouverture au public demain.' : left === 0 ? 'C’est aujourd’hui.' : 'Œuvre terminée. Elle est magnifique.'},
+  {exit: true},
+];
+const BLINKS = [
+  ['Portrait d’un inconnu', 'Cette œuvre ne figure pas au catalogue. Le musée ne sait pas qui l’a accrochée ici. Attends… il vient de cligner des yeux ?'],
+  ['Encore lui', 'Le gardien jure que ce tableau n’était pas là hier. Il a le même regard que tout à l’heure. C’est toi qu’il regarde.'],
+  ['Il te suit depuis l’entrée', 'Le cadre bouge un peu quand on l’effleure. On dirait qu’il y a une porte derrière.'],
+];
+// La salle secrète : le mot de Faris. Un enregistrement « voix.m4a » ajoute un bouton pour l'écouter.
+const LETTER = [
+  'Tu m’as trouvé.',
+  'Oui, c’est moi qui te regarde depuis l’entrée. Pour être honnête, je te regarde depuis le 28 mars.',
+  'On peut accrocher n’importe quoi sur ces murs. Moi, c’est toujours toi que je viendrai voir.',
+  'Je t’aime. Le conservateur',
+];
+
+/* ——— Construction du parcours ——— */
+const make = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = fr(text); parent?.append(e); return e; };
+const WORKS = TOUR.filter(w => w.id), seen = new Set(), found = new Set();
+let room = -1, where = [];
+TOUR.forEach((w, n) => {
+  if (w.room) room++;
+  const bay = make('section', `bay room${room}${w.room && room ? ' door' : ''}`, null, $('hall'));
+  where.push(room); w.bay = bay;
+  if (w.room) { const p = make('div', 'panel', null, bay); make('p', '', w.room, p); make('h2', '', w.name, p); make('p', '', w.intro, p); return; }
+  if (w.stranger) {
+    const b = make('button', 'stranger', null, bay);
+    b.innerHTML = PORTRAIT.replaceAll('ID', 'oval' + n); b.setAttribute('aria-label', 'Portrait d’un inconnu'); b.onclick = () => meet(w, b); return;
+  }
+  if (w.exit) {
+    const p = make('div', 'panel', null, bay);
+    make('h2', '', 'Sortie', p); make('p', '', 'La boutique est fermée : la visiteuse a déjà emporté le cœur du conservateur.', p);
+    make('button', '', 'Signer le livre d’or', p).onclick = () => { $('book').showModal(); pad(); };
+    w.again = make('button', 'light', 'Retrouver l’inconnu du musée', p); w.again.onclick = () => go(TOUR.findIndex(t => t.stranger && !found.has(t)));
+    return;
+  }
+  const b = make('button', 'work', null, bay), f = make('span', 'frame ' + w.frame, null, b);
+  if (w.photo) { const i = make('img', '', null, f); i.src = w.photo; i.alt = w.alt; i.draggable = false; } else f.innerHTML = ART[w.art || w.id];
+  const c = make('span', 'cartel', null, b); make('b', '', w.title, c); make('small', '', w.tech, c); w.state = make('i', '', 'Toucher pour en savoir plus', c);
+  b.onclick = () => open(w, b);
+  if (w.sign) { b.style.marginTop = '-34px'; const s = make('p', 'sign', w.sign, bay); s.style.cssText = `position:absolute;bottom:calc(var(--floor) + 14px);font-size:14px`; }
+});
+
+/* ——— Vidéos ——— Un fichier « id.mp4 » (sport.mp4, slow.mp4…) remplace l'image dans le cadre. */
+for (const w of WORKS) fetch(w.id + '.mp4', {method: 'HEAD'}).then(r => {
+  if (!r.ok) return;
+  const v = document.createElement('video');
+  v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'metadata'; v.src = w.id + '.mp4#t=0.1'; v.setAttribute('aria-label', w.title);
+  w.bay.querySelector('.frame').replaceChildren(v); w.video = v; update();
+}).catch(() => {});
+$('film').onplay = () => { if (talking) hush(); };
+
+/* ——— Audioguide ——— */
+const player = new Audio(), files = {};
+let guide = false, talking = false, speaking = null, cut = -999;
+for (const id of [WELCOME.id, ...WORKS.map(w => w.id)]) fetch(id + '.mp3', {method: 'HEAD'}).then(r => { files[id] = r.ok; }).catch(() => {});
+fetch('voix.m4a', {method: 'HEAD'}).then(r => { $('voice').hidden = !r.ok; }).catch(() => {});
+function label(on) {
+  talking = on;
+  $('listen').classList.toggle('on', on); $('listen').lastChild.textContent = on ? 'Mettre en pause' : 'Écouter l’audioguide';
+  $('voice').textContent = on ? 'Mettre en pause' : 'Écouter la voix de Faris';
+}
+function hush() { speaking = null; player.pause(); if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); cut = performance.now(); } label(false); }
+function robot(w) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(w.text); u.lang = 'fr-FR'; u.rate = .95;
+  const v = speechSynthesis.getVoices().find(v => v.lang.startsWith('fr')); if (v) u.voice = v;
+  speaking = u; u.onend = u.onerror = () => { if (speaking === u) label(false); };
+  label(true);
+  // Juste après une interruption, certains navigateurs avalent la phrase suivante.
+  if (performance.now() - cut > 150) speechSynthesis.speak(u); else setTimeout(() => { if (speaking === u) speechSynthesis.speak(u); }, 160);
+}
+function speak(w) {
+  hush();
+  if (files[w.id] === false) return robot(w);
+  player.src = w.id + '.mp3'; label(true);
+  player.play().catch(e => { if (e.name !== 'AbortError') robot(w); });
+}
+player.onended = () => label(false);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
+
+/* ——— Fiches ——— */
+let shown, act;
+function sheet({title, tech, text, extra, button, listen, video}) {
+  $('t').textContent = fr(title); $('tech').textContent = fr(tech || ''); $('tech').hidden = !tech; $('text').textContent = fr(text);
+  $('extra').textContent = fr(extra || ''); $('extra').hidden = !extra; $('listen').hidden = !listen;
+  $('act').hidden = !button; act = button?.[1]; if (button) $('act').textContent = button[0];
+  $('film').hidden = !video; if (video) $('film').src = video.src; for (const w of WORKS) w.video?.pause();
+  $('sheet').showModal(); $('sheet').scrollTop = 0; $('t').focus({preventScroll: true});
+}
+function open(w, b) {
+  shown = w; seen.add(w.id); b.classList.add('seen'); w.state.textContent = 'Vu, et approuvé';
+  sheet({...w, listen: true}); count(); save();
+  if (guide && !w.video) speak(w);
+}
+// La visite se garde : Alyssa peut revenir plus tard finir le musée.
+const strangers = TOUR.filter(w => w.stranger);
+function save() { try { localStorage.setItem('musee', JSON.stringify({seen: [...seen], found: [...found].map(w => strangers.indexOf(w))})); } catch {} }
+function restore() {
+  let old; try { old = JSON.parse(localStorage.getItem('musee')); } catch {}
+  for (const w of WORKS) if (old?.seen?.includes(w.id)) { seen.add(w.id); w.bay.querySelector('.work').classList.add('seen'); w.state.textContent = 'Vu, et approuvé'; }
+  for (const i of old?.found || []) if (strangers[i]) found.add(strangers[i]);
+}
+$('map').onclick = () => {
+  $('tally').textContent = `${seen.size} œuvre${seen.size > 1 ? 's' : ''} sur ${WORKS.length}, ${found.size} apparition${found.size > 1 ? 's' : ''} d’un inconnu sur 3.`;
+  $('rooms').replaceChildren(...TOUR.filter(w => w.room).map((w, r) => {
+    const b = make('button', 'room' + r), mine = WORKS.filter(o => where[TOUR.indexOf(o)] === r);
+    make('span', '', w.name, b); make('span', '', `${mine.filter(o => seen.has(o.id)).length}/${mine.length}`, b);
+    b.onclick = () => { $('plan').close(); $('hall').scrollLeft = center(w.bay); }; return b;
+  }));
+  $('plan').showModal(); $('pt').focus({preventScroll: true});
+};
+$('shut').onclick = () => $('plan').close();
+function meet(w, b) {
+  found.add(w); save(); b.classList.add('blink'); setTimeout(() => b.classList.remove('blink'), 420);
+  const n = found.size - 1, last = found.size === 3;
+  setTimeout(() => sheet({title: BLINKS[n][0], text: BLINKS[n][1], extra: last ? '' : `Apparitions repérées : ${found.size} sur 3`, button: last && ['Pousser le tableau', () => { $('sheet').close(); $('secret').showModal(); $('st').focus(); }]}), calm ? 0 : 520);
+  update();
+}
+$('listen').textContent = 'Écouter l’audioguide';
+$('listen').onclick = () => talking ? hush() : speak(shown);
+$('act').onclick = () => act?.();
+$('close').onclick = () => $('sheet').close();
+$('sheet').onclose = () => { hush(); $('film').pause(); $('film').removeAttribute('src'); $('film').load(); update(); };
+$('sheet').onclick = e => { if (e.target === $('sheet') && e.clientY < $('sheet').getBoundingClientRect().top) $('sheet').close(); };
+$('face').innerHTML = PORTRAIT.replaceAll('ID', 'ovals'); $('face').style.textAlign = 'center';
+LETTER.forEach(t => make('p', '', t, $('letter')));
+$('voice').onclick = () => { if (talking) return hush(); player.src = 'voix.m4a'; label(true); player.play().catch(() => label(false)); };
+$('leave').onclick = () => $('secret').close();
+$('secret').onclose = hush;
+
+/* ——— Déplacements ——— */
+let at = 0;
+const center = b => b.offsetLeft + b.offsetWidth / 2 - innerWidth / 2;
+function go(n) { n = Math.max(0, Math.min(TOUR.length - 1, n)); $('hall').scrollTo({left: center(TOUR[n].bay), behavior: calm ? 'auto' : 'smooth'}); }
+function count() { $('count').textContent = `${seen.size} sur ${WORKS.length} œuvres`; }
+function update() {
+  const x = $('hall').scrollLeft;
+  at = TOUR.reduce((best, w, i) => Math.abs(center(w.bay) - x) < Math.abs(center(TOUR[best].bay) - x) ? i : best, 0);
+  const r = where[at], title = TOUR.filter(w => w.room)[r];
+  $('where').textContent = title.name;
+  document.querySelector('header').style.color = r === 4 ? '#191715' : '#fff';
+  document.querySelector('meta[name=theme-color]').content = ['#1d4f48', '#b4532f', '#23466e', '#7b2236', '#ded9cc'][r];
+  $('prev').disabled = at === 0; $('next').disabled = at === TOUR.length - 1;
+  TOUR[TOUR.length - 1].again.hidden = found.size >= 3;
+  // Seule la vidéo regardée tourne.
+  for (const w of WORKS) if (w.video) { if (TOUR[at] === w && !document.querySelector('dialog[open]')) w.video.play().catch(() => {}); else w.video.pause(); }
+  // Les yeux du portrait suivent la visiteuse.
+  for (const w of TOUR) if (w.stranger) {
+    const dx = Math.max(-1, Math.min(1, (x - center(w.bay)) / (innerWidth * .55)));
+    w.bay.querySelector('.eyes').style.transform = `translate(${dx * 5.5}px,${1 - Math.abs(dx)}px)`;
+  }
+}
+let waiting;
+$('hall').addEventListener('scroll', () => { if (!waiting) waiting = requestAnimationFrame(() => { waiting = 0; update(); }); }, {passive: true});
+$('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);
+addEventListener('resize', () => { $('hall').scrollLeft = center(TOUR[at].bay); update(); });
+addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || !$('desk').hidden) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } });
+
+function enter(withGuide) {
+  guide = withGuide;
+  if (guide) speak(WELCOME);
+  $('hall').inert = $('nav').inert = false;
+  $('desk').classList.add('open'); setTimeout(() => { $('desk').hidden = true; }, calm ? 30 : 950);
+}
+$('hall').inert = $('nav').inert = true;
+$('with').onclick = () => enter(true); $('without').onclick = () => enter(false);
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+/* ——— Livre d'or ——— */
+let ink = null, strokes = [];
+function pad() {
+  const c = $('pad'), r = Math.min(devicePixelRatio || 1, 3);
+  c.width = c.clientWidth * r; c.height = c.clientHeight * r;
+  const p = c.getContext('2d'); p.scale(r, r); paint(p, 1, 0, 0);
+  $('bt').focus({preventScroll: true});
+}
+function paint(p, k, ox, oy) {
+  p.strokeStyle = p.fillStyle = '#1d3f8f'; p.lineWidth = 3.4 * k; p.lineCap = p.lineJoin = 'round';
+  for (const s of strokes) { p.beginPath(); s.forEach(([x, y], i) => i ? p.lineTo(ox + x * k, oy + y * k) : p.moveTo(ox + x * k, oy + y * k)); if (s.length === 1) p.lineTo(ox + s[0][0] * k + .1, oy + s[0][1] * k); p.stroke(); }
+}
+const redraw = () => { const c = $('pad'), p = c.getContext('2d'); p.clearRect(0, 0, c.width, c.height); paint(p, 1, 0, 0); $('send').disabled = !strokes.length; };
+$('pad').onpointerdown = e => { e.preventDefault(); try { $('pad').setPointerCapture(e.pointerId); } catch {} ink = [[e.offsetX, e.offsetY]]; strokes.push(ink); redraw(); };
+$('pad').onpointermove = e => { if (ink) { ink.push([e.offsetX, e.offsetY]); redraw(); } };
+$('pad').onpointerup = $('pad').onpointercancel = () => ink = null;
+$('wipe').onclick = () => { strokes = []; redraw(); $('sent').textContent = ''; };
+$('back').onclick = () => $('book').close();
+function card() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
+  const p = c.getContext('2d'), w = $('pad').clientWidth, h = $('pad').clientHeight, k = Math.min(920 / w, 640 / h);
+  p.fillStyle = '#e9b93c'; p.fillRect(0, 0, 1080, 1080); p.fillStyle = '#fbfaf6'; p.fillRect(50, 250, 980, 700);
+  p.fillStyle = '#191715'; p.textBaseline = 'alphabetic'; p.font = '800 104px "Helvetica Neue",Helvetica,Arial,sans-serif'; p.fillText('Le livre d’or', 50, 170);
+  p.font = '700 36px "Helvetica Neue",Helvetica,Arial,sans-serif'; p.fillText(`Le Musée de Nous, ${new Date(day + 'T12:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`, 50, 1020);
+  paint(p, k, 540 - w * k / 2, 600 - h * k / 2);
+  const bytes = atob(c.toDataURL('image/png').split(',')[1]);
+  return new File([Uint8Array.from(bytes, b => b.charCodeAt(0))], 'livre-d-or.png', {type: 'image/png'});
+}
+$('send').onclick = async () => {
+  const file = card(), text = fr(`🏛️ J’ai visité le Musée de Nous : ${seen.size} œuvre${seen.size > 1 ? 's' : ''} sur ${WORKS.length}${found.size >= 3 ? ', et une salle secrète' : ''}.`);
+  try {
+    if (navigator.canShare?.({files: [file]})) { await navigator.share({files: [file], text}); $('sent').textContent = 'Le conservateur va l’encadrer.'; return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+  $('sent').textContent = 'Ta page est enregistrée. Envoie-la-moi dans notre conversation.';
+};
+restore(); count(); update();
+</script>
+</body>
+</html>

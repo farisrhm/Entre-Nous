@@ -36,6 +36,11 @@ void main() {
         ('quiz', '2026-12-18', '/universe/quiz?day=2026-12-18'),
         ('cinema', '-123', '/universe/cinema'),
         ('moment', '2026-12-29', '/universe/moments'),
+        (
+          'word_game',
+          '8f14e45f-ceea-4672-a5b1-1b2c3d4e5f60',
+          '/universe/word-game/8f14e45f-ceea-4672-a5b1-1b2c3d4e5f60',
+        ),
       ]) {
         expect(
           PushTarget.parse({

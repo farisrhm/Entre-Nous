@@ -2,6 +2,9 @@ import '../core/widgets/christmas_snow.dart';
 import '../features/our_film/presentation/our_film_page.dart';
 import '../features/daily_quiz/presentation/quiz_home.dart';
 import '../features/daily_quiz/presentation/quiz_play.dart';
+import '../features/word_game/presentation/word_game_compose.dart';
+import '../features/word_game/presentation/word_game_page.dart';
+import '../features/word_game/presentation/word_game_play.dart';
 import '../features/cinema/presentation/cinema_page.dart';
 import '../features/signs/presentation/signs_page.dart';
 import 'dart:async';
@@ -86,6 +89,22 @@ final routerProvider = Provider<GoRouter>((ref) {
           return day != null && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day)
               ? QuizPlay(day: day)
               : const QuizHome();
+        },
+      ),
+      GoRoute(
+        path: '/universe/word-game',
+        builder: (_, _) => const WordGamePage(),
+      ),
+      GoRoute(
+        path: '/universe/word-game/new',
+        builder: (_, _) => const WordGameCompose(),
+      ),
+      GoRoute(
+        path: '/universe/word-game/:id',
+        builder: (_, state) {
+          final id = state.pathParameters['id']!;
+          // Une autre notification ouvre une autre partie, pas la même page.
+          return WordGamePlay(key: ValueKey(id), id: id);
         },
       ),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),

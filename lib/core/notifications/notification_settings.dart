@@ -73,6 +73,7 @@ class _NotificationSettingsPanelState
               ('quiz', 'Notre quiz : participation et révélation'),
               ('cinema', 'Notre cinéma : ajouts et choix à deux'),
               ('moment', 'L’instant de nous : signal et révélation'),
+              ('word_game', 'Le mot mystère : nouveau mot et résultat'),
             ])
               if (service.preferences.containsKey(item.$1))
                 SwitchListTile(

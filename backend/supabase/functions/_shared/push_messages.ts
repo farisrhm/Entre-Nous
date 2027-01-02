@@ -19,6 +19,22 @@ export function pushMessage(
         title: "Votre instant est dévoilé",
         body: `${name} a envoyé sa photo. Découvrez vos deux regards.`,
       };
+    // The word and its hint never reach this file: see 018_word_game.sql.
+    case "word_game":
+      return {
+        title: "Un mot mystère pour toi 🌼",
+        body: `${name} a caché un mot. À toi de le retrouver, lettre par lettre.`,
+      };
+    case "word_game_done":
+      return (variant as { won?: unknown } | undefined)?.won === true
+        ? {
+          title: "Ton mot est démasqué 🌼",
+          body: `${name} a trouvé. Viens voir en combien d’essais.`,
+        }
+        : {
+          title: "Ton mot a résisté 🌙",
+          body: `${name} n’a plus de pétales. Viens voir ses essais.`,
+        };
     case "quiz_turn":
       return {
         title: "À toi de jouer",

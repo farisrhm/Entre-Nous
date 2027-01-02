@@ -24,7 +24,7 @@ Deno.serve(async (req: Request) => {
       const { data, error } = await admin.from(
         "wedding_notification_preferences",
       ).select(
-        "enabled,thought,memory,dua,letter,voucher,sign,quiz,cinema,moment,quiz_reminder,cinema_reminder,quiz_reminder_time,cinema_reminder_time",
+        "enabled,thought,memory,dua,letter,voucher,sign,quiz,cinema,moment,word_game,quiz_reminder,cinema_reminder,quiz_reminder_time,cinema_reminder_time",
       ).eq(
         "user_id",
         user.id,
@@ -49,6 +49,7 @@ Deno.serve(async (req: Request) => {
           quiz: true,
           cinema: true,
           moment: true,
+          word_game: true,
           quiz_reminder: false,
           cinema_reminder: false,
         },

@@ -65,7 +65,13 @@ class _NotificationBridgeState extends ConsumerState<NotificationBridge>
     service?.consume();
     try {
       if (target.kind == 'moment') ref.invalidate(momentsProvider);
-      if (['sign', 'cinema', 'quiz', 'moment'].contains(target.kind)) {
+      if ([
+        'sign',
+        'cinema',
+        'quiz',
+        'moment',
+        'word_game',
+      ].contains(target.kind)) {
         widget.router.go(target.path);
         return;
       }

@@ -22,9 +22,15 @@ class GamesPage extends StatelessWidget {
           const SectionHeading(
             'UNE PARENTHÈSE À DEUX',
             'Un peu de jeu,\nbeaucoup de nous.',
-            'Retrouver nos photos, assembler un souvenir ou chercher les mots qui nous ressemblent.',
+            'Deviner un mot caché, retrouver nos photos, assembler un souvenir ou chercher les mots qui nous ressemblent.',
           ),
           for (final game in const [
+            (
+              'Le mot mystère',
+              'Cache-moi un mot, je le devine. Sept pétales, sept chances.',
+              Icons.local_florist_outlined,
+              '/universe/word-game',
+            ),
             (
               'Notre Memory',
               'Un petit coffret de photos. Des paires à retrouver.',

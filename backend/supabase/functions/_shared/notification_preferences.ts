@@ -9,6 +9,7 @@ const categories = [
   "quiz",
   "cinema",
   "moment",
+  "word_game",
   "quiz_reminder",
   "cinema_reminder",
 ];

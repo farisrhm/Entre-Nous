@@ -152,6 +152,8 @@ Deno.serve(async (req: Request) => {
         ? "cinema"
         : job.event === "moment_ready"
         ? "moment"
+        : job.event === "word_game_done"
+        ? "word_game"
         : job.event === "letter_ready"
         ? "letter"
         : job.event === "sign_reply"
